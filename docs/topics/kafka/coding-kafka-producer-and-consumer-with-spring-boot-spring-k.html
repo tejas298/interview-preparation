@@ -28,11 +28,10 @@
     <button class="nav-link" id="theme-toggle-m" type="button">Toggle theme</button>
   </div>
 </header>
-<main id="main"><section class="page-hero compact" style="--tc:#475569"><div class="container">
-        <nav class="crumbs"><a href="../../index.html">Home</a> / <a href="../../topics/kafka.html">Kafka</a> / <span>Q4</span></nav>
-        <div class="q-badges"><span class="badge coding"></> Coding</span><span class="badge lvl lvl-intermediate">Intermediate</span></div><h1 class="q-title">Coding: Kafka producer and consumer with Spring Boot (spring-kafka)</h1><p class="lead">Configuration, KafkaTemplate, @KafkaListener, manual acks, retries and a dead-letter topic.</p></div></section>
-      <section class="section tight"><div class="container q-layout">
+<main id="main"><section class="section q-page"><div class="container q-layout">
         <aside class="q-side"><h4>Kafka</h4><nav><a href="../../topics/kafka/what-is-apache-kafka-and-how-is-its-architecture-organised.html" class="" data-url="kafka/what-is-apache-kafka-and-how-is-its-architecture-organised"><span class="num">1</span><span>What is Apache Kafka and how is its architecture organised?</span></a><a href="../../topics/kafka/explain-partitions-consumer-groups-and-rebalancing.html" class="" data-url="kafka/explain-partitions-consumer-groups-and-rebalancing"><span class="num">2</span><span>Explain partitions, consumer groups and rebalancing</span></a><a href="../../topics/kafka/kafka-delivery-semantics-at-most-once-at-least-once-and-exac.html" class="" data-url="kafka/kafka-delivery-semantics-at-most-once-at-least-once-and-exac"><span class="num">3</span><span>Kafka delivery semantics: at-most-once, at-least-once and exactly-once</span></a><a href="../../topics/kafka/coding-kafka-producer-and-consumer-with-spring-boot-spring-k.html" class="active" data-url="kafka/coding-kafka-producer-and-consumer-with-spring-boot-spring-k"><span class="num">4</span><span>Coding: Kafka producer and consumer with Spring Boot (spring-kafka)</span></a><a href="../../topics/kafka/kafka-vs-rabbitmq-vs-sqs-when-would-you-choose-each.html" class="" data-url="kafka/kafka-vs-rabbitmq-vs-sqs-when-would-you-choose-each"><span class="num">5</span><span>Kafka vs RabbitMQ vs SQS – when would you choose each?</span></a></nav></aside>
+        <div class="q-main"><header class="q-head" style="--tc:#475569"><nav class="crumbs"><a href="../../index.html">Home</a> / <a href="../../topics/kafka.html">Kafka</a> / <span>Q4</span></nav>
+        <div class="q-badges"><span class="badge coding"></> Coding</span><span class="badge lvl lvl-intermediate">Intermediate</span></div><h1 class="q-title">Coding: Kafka producer and consumer with Spring Boot (spring-kafka)</h1><p class="lead">Configuration, KafkaTemplate, @KafkaListener, manual acks, retries and a dead-letter topic.</p></header>
         <article class="prose"><h2 id="application-yml">application.yml</h2>
 <div class="code"><div class="code-bar"><span>yaml</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-yaml">spring:
   kafka:
@@ -100,7 +99,7 @@
 <p>Poison messages that keep failing are moved to the <strong>DLT</strong> so a bad record doesn't block the partition. Monitor consumer <strong>lag</strong> (<code>kafka-consumer-groups.sh --describe</code>) to detect slow consumers.</p>
           <div class="q-actions"><button class="btn btn-primary" id="mark-done" type="button" data-url="kafka/coding-kafka-producer-and-consumer-with-spring-boot-spring-k">✓ MARK AS COMPLETED</button><a class="btn btn-ghost" href="../../topics/kafka.html">ALL KAFKA QUESTIONS</a></div>
           <div class="pager"><a href="../../topics/kafka/kafka-delivery-semantics-at-most-once-at-least-once-and-exac.html"><small>← Previous</small><span>Kafka delivery semantics: at-most-once, at-least-once and exactly-once</span></a><a class="next" href="../../topics/kafka/kafka-vs-rabbitmq-vs-sqs-when-would-you-choose-each.html"><small>Next →</small><span>Kafka vs RabbitMQ vs SQS – when would you choose each?</span></a></div>
-        </article></div></section></main>
+        </article></div></div></section></main>
 <footer class="site-footer">
   <div class="container footer-grid">
     <div><a href="../../index.html" class="brand"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>

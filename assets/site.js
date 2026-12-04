@@ -122,7 +122,7 @@
 /* keep the active question visible in long sidebars */
 (function () {
   var side = document.querySelector('.q-side'), a = side && side.querySelector('a.active');
-  if (side && a) side.scrollTop = Math.max(0, a.offsetTop - 70); /* active item near the top, a little context above */
+  if (side && a) side.scrollTop = 0; /* list always starts from the first question */
   if (a && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
   if (a) window.scrollTo(0, 0); /* every question opens at the top */
 })();

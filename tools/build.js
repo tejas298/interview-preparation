@@ -303,15 +303,14 @@ function topicPages() {
       const prev = t.questions[i - 1], next = t.questions[i + 1];
       let lastG = '';
       const side = t.questions.map((x) => { const gh = t.groups.length > 1 && x.group !== lastG ? `<h5>${esc(x.group)}</h5>` : ''; lastG = x.group; return gh + `<a href="${r}topics/${t.id}/${x.slug}.html" class="${x === q ? 'active' : ''}" data-url="${t.id}/${x.slug}"><span class="num">${x.n}</span><span>${esc(x.title)}</span></a>`; }).join('');
-      const b = `<section class="page-hero compact" style="--tc:${t.color}"><div class="container">
-        <nav class="crumbs"><a href="${r}index.html">Home</a> / <a href="${r}topics/${t.id}.html">${t.name}</a> / <span>Q${q.n}</span></nav>
-        <div class="q-badges">${badge(q)}</div><h1 class="q-title">${esc(q.title)}</h1><p class="lead">${esc(q.summary)}</p></div></section>
-      <section class="section tight"><div class="container q-layout">
+      const b = `<section class="section q-page"><div class="container q-layout">
         <aside class="q-side"><h4>${t.name}</h4><nav>${side}</nav></aside>
+        <div class="q-main"><header class="q-head" style="--tc:${t.color}"><nav class="crumbs"><a href="${r}index.html">Home</a> / <a href="${r}topics/${t.id}.html">${t.name}</a> / <span>Q${q.n}</span></nav>
+        <div class="q-badges">${badge(q)}</div><h1 class="q-title">${esc(q.title)}</h1><p class="lead">${esc(q.summary)}</p></header>
         <article class="prose">${q.html}
           <div class="q-actions"><button class="btn btn-primary" id="mark-done" type="button" data-url="${t.id}/${q.slug}">✓ MARK AS COMPLETED</button><a class="btn btn-ghost" href="${r}topics/${t.id}.html">ALL ${t.name.toUpperCase()} QUESTIONS</a></div>
           <div class="pager">${prev ? `<a href="${r}topics/${t.id}/${prev.slug}.html"><small>← Previous</small><span>${esc(prev.title)}</span></a>` : '<span></span>'}${next ? `<a class="next" href="${r}topics/${t.id}/${next.slug}.html"><small>Next →</small><span>${esc(next.title)}</span></a>` : '<span></span>'}</div>
-        </article></div></section>`;
+        </article></div></div></section>`;
       write(`topics/${t.id}/${q.slug}.html`, layout({ title: `${q.title} – ${t.name} Interview Question`, desc: q.summary, root: r, page: `topics/${t.id}/${q.slug}.html`, body: b }));
     });
   }

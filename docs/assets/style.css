@@ -158,3 +158,6 @@ hr{border:0;border-top:1px solid var(--border);margin:2rem 0}
 .chip-search{max-width:260px;margin-left:.6rem;padding:.5rem 1rem;border-radius:999px}
 .q-side h5{margin:1rem 0 .3rem .4rem;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .prose h3:first-child{margin-top:.6rem}
+
+.q-page{padding-top:120px}.q-main{min-width:0}.q-head{margin-bottom:1.5rem}.q-head .crumbs{margin-bottom:1rem}.q-head .lead{margin-top:.6rem}
+.q-page .q-side{top:112px;max-height:calc(100vh - 130px)}
