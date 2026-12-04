@@ -6,16 +6,16 @@ Component scanning is an automatic mechanism in the Spring Framework that search
 # How does Spring resolve dependencies?
 @ theory | Beginner | Spring Boot simplifies dependency management by using a centralized version management system that removes the need for developers to manually configure and align compatible library versions. | Spring Framework
 
-Spring Boot simplifies dependency management by using a centralized version management system that removes the need for developers to manually configure and align compatible library versions. [[1](https://www.geeksforgeeks.org/springboot/spring-boot-dependency-management/)]
+Spring Boot simplifies dependency management by using a centralized version management system that removes the need for developers to manually configure and align compatible library versions.
 
 It achieves this through two core mechanisms: **BOM (Bill of Materials)** and **Starter Dependencies**.
 
 # Circular dependency in Spring?
-@ theory | Intermediate | A circular dependency in Spring occurs when two or more beans depend on each other, creating a closed loop (e.g., Bean A → Bean B → Bean A). | Spring Framework
+@ theory | Beginner | A circular dependency in Spring occurs when two or more beans depend on each other, creating a closed loop (e.g., Bean A → Bean B → Bean A). | Spring Framework
 
-A **circular dependency** in Spring occurs when two or more beans depend on each other, creating a closed loop (e.g., Bean A → Bean B → Bean A). [[1](https://www.geeksforgeeks.org/java/circular-dependencies-in-spring/),[ 2](https://learncodewithdurgesh.com/tutorials/spring-boot-tutorials/circular-dependency-in-spring-boot)]
+A **circular dependency** in Spring occurs when two or more beans depend on each other, creating a closed loop (e.g., Bean A → Bean B → Bean A).
 
-When this happens—especially during constructor injection—Spring cannot determine which bean to instantiate first. As a result, the application fails to start and throws a **BeanCurrentlyInCreationException**. Starting with **Spring Boot 2.6**, circular dependencies are **prohibited by default** to enforce fail-fast behavior. [[1](https://medium.com/@kasib/circular-dependency-in-spring-boot-49a661e0dea8),[ 2](https://www.linkedin.com/pulse/circular-dependencies-spring-boot-terala-chittibabu-2yqnc),[ 3](https://oneuptime.com/blog/post/2025-12-22-spring-circular-reference-errors/view),[ 4](https://www.geeksforgeeks.org/java/circular-dependencies-in-spring/),[ 5](https://learncodewithdurgesh.com/tutorials/spring-boot-tutorials/circular-dependency-in-spring-boot)]
+When this happens—especially during constructor injection—Spring cannot determine which bean to instantiate first. As a result, the application fails to start and throws a **BeanCurrentlyInCreationException**. Starting with **Spring Boot 2.6**, circular dependencies are **prohibited by default** to enforce fail-fast behavior.
 
 # Spring AOP?
 @ theory | Beginner | Spring AOP allows you to add behavior around method execution without modifying the method's business logic. | Spring Framework
@@ -32,19 +32,19 @@ Without AOP, you might write logging code in every method. With AOP, you define 
 In Aspect-Oriented Programming (AOP), a **proxy** is a wrapper object that sits between a client and the real target object. Instead of calling the business logic directly, the client interacts with the proxy. The proxy intercepts method calls to execute cross-cutting concerns (such as logging, security, or transactions) before or after delegating the call to the actual target method
 
 # JDK dynamic proxy vs CGLIB?
-@ theory | Intermediate | JDK Dynamic Proxies (Default for Interface-Based Beans) Built directly into the Java Reflection API (java.lang.reflect.Proxy). | Spring Framework
+@ theory | Beginner | JDK Dynamic Proxies (Default for Interface-Based Beans) Built directly into the Java Reflection API (java.lang.reflect.Proxy). | Spring Framework
 
 **JDK Dynamic Proxies (Default for Interface-Based Beans)**
 
 1.  Built directly into the Java Reflection API (java.lang.reflect.Proxy).
 2.  The target object **must implement an interface**.
-3.  The proxy implements the same interface(s) and intercepts method calls via an InvocationHandler. [[1](https://docs.spring.io/spring-framework/reference/core/aop/proxying.html),[ 2](https://vrnsky.medium.com/spring-aop-under-the-hood-how-proxies-work-9499fec7f0a2),[ 3](https://bravenewgeek.com/proxies-why-theyre-useful-and-how-theyre-implemented/),[ 4](https://www.youtube.com/watch?v=vmM0-DPZKhs&t=2)]
+3.  The proxy implements the same interface(s) and intercepts method calls via an InvocationHandler.
 
 **CGLIB Proxies (Default for Class-Based Beans or No Interface)**
 
 1.  Used when the target object does not implement any interface.
 2.  Creates a **runtime subclass** of the target class and overrides its methods to inject the advice.
-3.  Cannot proxy final classes or final methods. [[1](https://www.youtube.com/watch?v=vmM0-DPZKhs&t=2),[ 2](https://docs.spring.io/spring-framework/reference/core/aop/proxying.html),[ 3](https://vrnsky.medium.com/spring-aop-under-the-hood-how-proxies-work-9499fec7f0a2),[ 4](https://jcs.ep.jhu.edu/legacy-ejava-springboot/coursedocs/content/html_single/aop-notes.html)]
+3.  Cannot proxy final classes or final methods.
 
 # What is Aspect?
 @ theory | Beginner | A module containing cross-cutting logic, such as logging | Spring Framework
@@ -65,7 +65,7 @@ A module containing cross-cutting logic, such as logging
 # Pointcut?
 @ theory | Intermediate | A pointcut is a predicate or an expression in[ Aspect-Oriented Programming (AOP)](https://en.wikipedia.org/wiki/Aspect-oriented_programming) that matches specif | Spring Framework
 
-A **pointcut** is a predicate or an expression in[ Aspect-Oriented Programming (AOP)](https://en.wikipedia.org/wiki/Aspect-oriented_programming) that matches specific join points (points in the execution flow of a program, such as method executions). [[1](https://stackoverflow.com/questions/15447397/spring-aop-whats-the-difference-between-joinpoint-and-pointcut),[ 2](https://en.wikipedia.org/wiki/Pointcut),[ 3](https://dev.to/anh_trntun_4732cf3d299/what-is-the-difference-between-joint-point-and-point-cuts-in-spring-aop-156h)]
+A **pointcut** is a predicate or an expression in[ Aspect-Oriented Programming (AOP)](https://en.wikipedia.org/wiki/Aspect-oriented_programming) that matches specific join points (points in the execution flow of a program, such as method executions).
 
 It tells the AOP framework *where* and *when* to run extra code known as **advice** (such as logging, security checks, or transaction management) without modifying the actual business logic.
 
@@ -142,7 +142,7 @@ Both can inject configuration, but @ConfigurationProperties is generally better 
 @Value("${payment.timeout}")
 ```
 
-# How do you handle globa lexceptions?
+# How do you handle global exceptions?
 @ theory | Beginner | I use @RestControllerAdvice with @ExceptionHandler methods to handle exceptions centrally and return consistent error responses. | Spring Boot
 
 I use @RestControllerAdvice with @ExceptionHandler methods to handle exceptions centrally and return consistent error responses.

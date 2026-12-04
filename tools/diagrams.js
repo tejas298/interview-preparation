@@ -189,4 +189,23 @@ D['aws-vpc'] = svg(800, 460,
   arrow(330, 182, 210, 224) + arrow(470, 182, 590, 224) + arrow(366, 390, 434, 390, 'sync replication', true),
   'AWS VPC with public and private subnets across two availability zones');
 
+D['spring-proxy'] = svg(780, 290,
+  box(10, 104, 110, 56, 'Caller\n(controller)', 'muted') + arrow(120, 132, 168, 132, 'method()') +
+  group(168, 30, 360, 232, 'Spring proxy (generated at runtime)') +
+  box(190, 62, 150, 52, 'Before advice\nbegin tx · log · auth', 'accent') +
+  box(190, 184, 150, 52, 'After advice\ncommit · cache · log', 'accent') +
+  arrow(340, 88, 600, 120, 'proceed()') + arrow(600, 160, 340, 210, 'return / throw') +
+  box(600, 100, 170, 70, 'Target bean\n(your real class)', 'ok') +
+  box(560, 214, 210, 52, 'this.other() = direct call\nbypasses the proxy', 'warn') + arrow(685, 170, 685, 212, 'self-invocation', true),
+  'A Spring proxy wraps the target bean and applies advice around each call');
+
+D['tx-lifecycle'] = svg(780, 260,
+  box(10, 100, 100, 54, 'Caller', 'muted') + arrow(110, 127, 150, 127) +
+  box(150, 84, 160, 86, 'Transaction proxy\nTransactionInterceptor\nopen connection\nbegin transaction', 'accent') + arrow(310, 127, 360, 127, 'proceed') +
+  box(360, 100, 150, 54, 'Your @Transactional\nmethod', 'ok') +
+  arrow(510, 112, 580, 62, 'returns') + arrow(510, 142, 580, 192, 'throws') +
+  box(580, 36, 190, 54, 'COMMIT\n(also: checked exception)', 'ok') + box(580, 166, 190, 54, 'ROLLBACK\n(RuntimeException / Error)', 'warn') +
+  label(390, 244, 'Commit or rollback happens in the proxy, after your method has finished'),
+  'Lifecycle of a Spring declarative transaction');
+
 module.exports = D;

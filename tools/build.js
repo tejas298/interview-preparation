@@ -129,6 +129,23 @@ for (const t of topics) {
   const imp = path.join(ROOT, 'content', 'import', `${t.id}.md`);
   if (fs.existsSync(main)) entries.push(...parseEntries(fs.readFileSync(main, 'utf8'), 'In-depth guides'));
   if (fs.existsSync(imp)) entries.push(...parseEntries(fs.readFileSync(imp, 'utf8'), 'Q&A bank'));
+  // Hand-written replacements for thin imported answers: content/override/<topic>.md (matched by title)
+  const ovPath = path.join(ROOT, 'content', 'override', `${t.id}.md`);
+  const overrides = new Map();
+  if (fs.existsSync(ovPath)) for (const o of parseEntries(fs.readFileSync(ovPath, 'utf8'), '')) overrides.set(o.title.toLowerCase(), o);
+  const matched = new Set();
+  for (let i = 0; i < entries.length; i++) {
+    const o = overrides.get(entries[i].title.toLowerCase());
+    if (!o) continue;
+    matched.add(o.title.toLowerCase());
+    const oldMeta = entries[i].body.find((l) => l.startsWith('@ ')) || '';
+    const oldGroup = oldMeta.slice(2).split('|')[3];
+    const mi = o.body.findIndex((l) => l.startsWith('@ '));
+    const parts = o.body[mi].slice(2).split('|').map((x) => x.trim());
+    if (parts.length < 4 && oldGroup) parts.push(oldGroup.trim());
+    entries[i].body = ['@ ' + parts.join(' | '), ...o.body.slice(mi + 1)];
+  }
+  for (const k of overrides.keys()) if (!matched.has(k)) throw new Error(`Override has no matching question in ${t.id}: ${k}`);
   const used = new Set();
   t.questions = entries.map((e, idx) => {
     const metaIdx = e.body.findIndex((l) => l.startsWith('@ '));

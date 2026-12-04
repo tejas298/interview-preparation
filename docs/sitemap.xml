@@ -95,7 +95,7 @@
   <url><loc>https://example.com/topics/spring-boot/spring-boot-actuator.html</loc></url>
   <url><loc>https://example.com/topics/spring-boot/profiles.html</loc></url>
   <url><loc>https://example.com/topics/spring-boot/value-vs-configurationproperties.html</loc></url>
-  <url><loc>https://example.com/topics/spring-boot/how-do-you-handle-globa-lexceptions.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/how-do-you-handle-global-exceptions.html</loc></url>
   <url><loc>https://example.com/topics/spring-boot/controlleradvice-vs-restcontrolleradvice.html</loc></url>
   <url><loc>https://example.com/topics/spring-boot/how-do-you-implement-validation.html</loc></url>
   <url><loc>https://example.com/topics/spring-boot/what-is-transactional.html</loc></url>

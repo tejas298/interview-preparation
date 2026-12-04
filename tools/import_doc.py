@@ -31,6 +31,11 @@ raw = raw.replace('\r', '')
 raw = re.sub(r'\n(ynchronization controls)', r'\nS\1', raw)  # dropped first letter in source
 
 
+def strip_citations(s):
+    # remove [[1](url),[ 2](url)] style source citations
+    return re.sub(r'\s*\[\[\s*\d+\s*\]\(.*?\)(?:\s*,\s*\[\s*\d+\s*\]\(.*?\))*\]', '', s)
+
+
 def unescape(s):
     return re.sub(r'\\([\\`*_{}\[\]()#+\-.!|<>~"\'&:$%^=/])', r'\1', s)
 
@@ -210,7 +215,8 @@ for sec in sections:
         qs.append({'title': t, 'body': []})
     answered = 0
     for q in qs:
-        body = finish(clean_body(q['body']))
+        q['title'] = q['title'].replace('globa lexceptions', 'global exceptions')
+        body = strip_citations(finish(clean_body(q['body'])))
         text_only = re.sub(r'\W+', '', body)
         if len(text_only) < 40:
             unanswered[sec['title']].append(q['title']); continue
