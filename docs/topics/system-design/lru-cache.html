@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LRU cache? – System Design &amp; APIs Interview Question | InterviewPrep Hub</title>
-<meta name="description" content="LRU stands for Least Recently Used. It's an eviction policy: when the cache is full, it removes the entry that hasn't been accessed for the longest time, on the">
+<meta name="description" content="The Least Recently Used eviction policy, the HashMap + doubly linked list design for O(1) operations, and two Java implementations.">
 <link rel="canonical" href="https://example.com/topics/system-design/lru-cache.html">
-<meta property="og:title" content="LRU cache? – System Design &amp; APIs Interview Question | InterviewPrep Hub"><meta property="og:description" content="LRU stands for Least Recently Used. It's an eviction policy: when the cache is full, it removes the entry that hasn't been accessed for the longest time, on the"><meta property="og:type" content="website">
+<meta property="og:title" content="LRU cache? – System Design &amp; APIs Interview Question | InterviewPrep Hub"><meta property="og:description" content="The Least Recently Used eviction policy, the HashMap + doubly linked list design for O(1) operations, and two Java implementations."><meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -30,10 +30,60 @@
 </header>
 <main id="main"><section class="page-hero compact" style="--tc:#0ea5e9"><div class="container">
         <nav class="crumbs"><a href="../../index.html">Home</a> / <a href="../../topics/system-design.html">System Design & APIs</a> / <span>Q16</span></nav>
-        <div class="q-badges"><span class="badge theory">Theory</span><span class="badge lvl lvl-beginner">Beginner</span></div><h1 class="q-title">LRU cache?</h1><p class="lead">LRU stands for Least Recently Used. It's an eviction policy: when the cache is full, it removes the entry that hasn't been accessed for the longest time, on the</p></div></section>
+        <div class="q-badges"><span class="badge coding"></> Coding</span><span class="badge lvl lvl-intermediate">Intermediate</span></div><h1 class="q-title">LRU cache?</h1><p class="lead">The Least Recently Used eviction policy, the HashMap + doubly linked list design for O(1) operations, and two Java implementations.</p></div></section>
       <section class="section tight"><div class="container q-layout">
         <aside class="q-side"><h4>System Design & APIs</h4><nav><h5>REST API</h5><a href="../../topics/system-design/rest-principles.html" class="" data-url="system-design/rest-principles"><span class="num">1</span><span>REST principles?</span></a><a href="../../topics/system-design/get-vs-post-vs-put-vs-patch.html" class="" data-url="system-design/get-vs-post-vs-put-vs-patch"><span class="num">2</span><span>GET vs POST vs PUT vs PATCH?</span></a><a href="../../topics/system-design/put-vs-patch.html" class="" data-url="system-design/put-vs-patch"><span class="num">3</span><span>PUT vs PATCH?</span></a><a href="../../topics/system-design/http-status-codes.html" class="" data-url="system-design/http-status-codes"><span class="num">4</span><span>HTTP status codes?</span></a><a href="../../topics/system-design/401-vs-403.html" class="" data-url="system-design/401-vs-403"><span class="num">5</span><span>401 vs 403?</span></a><a href="../../topics/system-design/400-vs-404.html" class="" data-url="system-design/400-vs-404"><span class="num">6</span><span>400 vs 404?</span></a><a href="../../topics/system-design/idempotency.html" class="" data-url="system-design/idempotency"><span class="num">7</span><span>Idempotency?</span></a><a href="../../topics/system-design/pagination.html" class="" data-url="system-design/pagination"><span class="num">8</span><span>Pagination?</span></a><a href="../../topics/system-design/sorting-filtering.html" class="" data-url="system-design/sorting-filtering"><span class="num">9</span><span>Sorting/filtering?</span></a><a href="../../topics/system-design/api-versioning.html" class="" data-url="system-design/api-versioning"><span class="num">10</span><span>API versioning?</span></a><a href="../../topics/system-design/rate-limiting.html" class="" data-url="system-design/rate-limiting"><span class="num">11</span><span>Rate limiting?</span></a><a href="../../topics/system-design/request-validation.html" class="" data-url="system-design/request-validation"><span class="num">12</span><span>Request validation?</span></a><a href="../../topics/system-design/global-exception-handling.html" class="" data-url="system-design/global-exception-handling"><span class="num">13</span><span>Global exception handling?</span></a><a href="../../topics/system-design/how-do-you-design-a-production-ready-rest-api.html" class="" data-url="system-design/how-do-you-design-a-production-ready-rest-api"><span class="num">14</span><span>How do you design a production-ready REST API?</span></a><h5>Caching</h5><a href="../../topics/system-design/what-is-caching.html" class="" data-url="system-design/what-is-caching"><span class="num">15</span><span>What is caching?</span></a><a href="../../topics/system-design/lru-cache.html" class="active" data-url="system-design/lru-cache"><span class="num">16</span><span>LRU cache?</span></a><a href="../../topics/system-design/local-cache-vs-redis.html" class="" data-url="system-design/local-cache-vs-redis"><span class="num">17</span><span>Local cache vs Redis?</span></a><a href="../../topics/system-design/redis-data-structures.html" class="" data-url="system-design/redis-data-structures"><span class="num">18</span><span>Redis data structures?</span></a><a href="../../topics/system-design/cache-aside-pattern.html" class="" data-url="system-design/cache-aside-pattern"><span class="num">19</span><span>Cache-aside pattern?</span></a><a href="../../topics/system-design/write-through-vs-write-behind.html" class="" data-url="system-design/write-through-vs-write-behind"><span class="num">20</span><span>Write-through vs write-behind?</span></a><a href="../../topics/system-design/cache-invalidation.html" class="" data-url="system-design/cache-invalidation"><span class="num">21</span><span>Cache invalidation?</span></a><a href="../../topics/system-design/ttl.html" class="" data-url="system-design/ttl"><span class="num">22</span><span>TTL?</span></a><a href="../../topics/system-design/cache-stampede.html" class="" data-url="system-design/cache-stampede"><span class="num">23</span><span>Cache stampede?</span></a><a href="../../topics/system-design/cache-penetration.html" class="" data-url="system-design/cache-penetration"><span class="num">24</span><span>Cache penetration?</span></a><a href="../../topics/system-design/cache-eviction-policies.html" class="" data-url="system-design/cache-eviction-policies"><span class="num">25</span><span>Cache eviction policies?</span></a><a href="../../topics/system-design/when-should-you-not-use-caching.html" class="" data-url="system-design/when-should-you-not-use-caching"><span class="num">26</span><span>When should you NOT use caching?</span></a></nav></aside>
-        <article class="prose"><p>LRU stands for Least Recently Used. It's an eviction policy: when the cache is full, it removes the entry that hasn't been accessed for the longest time, on the assumption that recently used data is likely to be used again. It's typically implemented with a hash map plus a doubly linked list, which gives O(1) for both get and put. In Java, you can build a simple one using LinkedHashMap with access order enabled and overriding removeEldestEntry. Libraries like Caffeine and Redis (with allkeys-lru) also support LRU-style eviction.</p>
+        <article class="prose"><h2 id="what-it-is">What it is</h2>
+<p>An <strong>LRU (Least Recently Used)</strong> cache has a fixed capacity. When full, it evicts the entry that has <strong>not been used for the longest time</strong>, assuming recent data is likely to be needed again.</p>
+<h2 id="required-operations">Required operations</h2>
+<p><code>get(key)</code> and <code>put(key, value)</code> must both run in <strong>O(1)</strong>. Every access moves the entry to the &quot;most recent&quot; end.</p>
+<h2 id="design">Design</h2>
+<ul><li><strong>HashMap</strong> <code>key → node</code> for O(1) lookup.</li><li><strong>Doubly linked list</strong> ordered by recency: head = most recent, tail = least recent. A doubly linked list lets you unlink any node in O(1).</li></ul>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-text"><span class="tk-t">HEAD</span> &lt;-&gt; [<span class="tk-t">C</span>] &lt;-&gt; [<span class="tk-t">A</span>] &lt;-&gt; [<span class="tk-t">B</span>] &lt;-&gt; <span class="tk-t">TAIL</span>      get(<span class="tk-t">A</span>) moves <span class="tk-t">A</span> to the front; eviction removes <span class="tk-t">B</span>
+ most recent                  least recent</code></pre></div>
+<h2 id="easy-java-version-linkedhashmap">Easy Java version: LinkedHashMap</h2>
+<div class="code"><div class="code-bar"><span>java</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-java"><span class="tk-k">class</span> <span class="tk-t">LRUCache</span>&lt;<span class="tk-t">K</span>, <span class="tk-t">V</span>&gt; <span class="tk-k">extends</span> <span class="tk-t">LinkedHashMap</span>&lt;<span class="tk-t">K</span>, <span class="tk-t">V</span>&gt; {
+    <span class="tk-k">private</span> <span class="tk-k">final</span> <span class="tk-k">int</span> capacity;
+
+    <span class="tk-t">LRUCache</span>(<span class="tk-k">int</span> capacity) {
+        <span class="tk-k">super</span>(capacity, <span class="tk-n">0.75f</span>, <span class="tk-k">true</span>);              <span class="tk-c">// true = access order</span>
+        <span class="tk-k">this</span>.capacity = capacity;
+    }
+
+    <span class="tk-a">@Override</span>
+    <span class="tk-k">protected</span> <span class="tk-k">boolean</span> removeEldestEntry(<span class="tk-t">Map</span>.<span class="tk-t">Entry</span>&lt;<span class="tk-t">K</span>, <span class="tk-t">V</span>&gt; eldest) {
+        <span class="tk-k">return</span> size() &gt; capacity;                  <span class="tk-c">// evict the least recently used</span>
+    }
+}</code></pre></div>
+<h2 id="from-scratch-interview-version">From scratch (interview version)</h2>
+<div class="code"><div class="code-bar"><span>java</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-java"><span class="tk-k">class</span> <span class="tk-t">LRUCache</span> {
+    <span class="tk-k">private</span> <span class="tk-k">static</span> <span class="tk-k">class</span> <span class="tk-t">Node</span> { <span class="tk-k">int</span> <span class="tk-k">key</span>, <span class="tk-k">val</span>; <span class="tk-t">Node</span> prev, next; <span class="tk-t">Node</span>(<span class="tk-k">int</span> k, <span class="tk-k">int</span> v) { <span class="tk-k">key</span> = k; <span class="tk-k">val</span> = v; } }
+    <span class="tk-k">private</span> <span class="tk-k">final</span> <span class="tk-k">int</span> capacity;
+    <span class="tk-k">private</span> <span class="tk-k">final</span> <span class="tk-t">Map</span>&lt;<span class="tk-t">Integer</span>, <span class="tk-t">Node</span>&gt; map = <span class="tk-k">new</span> <span class="tk-t">HashMap</span>&lt;&gt;();
+    <span class="tk-k">private</span> <span class="tk-k">final</span> <span class="tk-t">Node</span> head = <span class="tk-k">new</span> <span class="tk-t">Node</span>(<span class="tk-n">0</span>, <span class="tk-n">0</span>), tail = <span class="tk-k">new</span> <span class="tk-t">Node</span>(<span class="tk-n">0</span>, <span class="tk-n">0</span>);
+
+    <span class="tk-t">LRUCache</span>(<span class="tk-k">int</span> capacity) { <span class="tk-k">this</span>.capacity = capacity; head.next = tail; tail.prev = head; }
+
+    <span class="tk-k">int</span> get(<span class="tk-k">int</span> <span class="tk-k">key</span>) {
+        <span class="tk-t">Node</span> n = map.get(<span class="tk-k">key</span>);
+        <span class="tk-k">if</span> (n == <span class="tk-k">null</span>) <span class="tk-k">return</span> -<span class="tk-n">1</span>;
+        remove(n); addFront(n);
+        <span class="tk-k">return</span> n.<span class="tk-k">val</span>;
+    }
+
+    <span class="tk-k">void</span> put(<span class="tk-k">int</span> <span class="tk-k">key</span>, <span class="tk-k">int</span> <span class="tk-k">val</span>) {
+        <span class="tk-t">Node</span> n = map.get(<span class="tk-k">key</span>);
+        <span class="tk-k">if</span> (n != <span class="tk-k">null</span>) { n.<span class="tk-k">val</span> = <span class="tk-k">val</span>; remove(n); addFront(n); <span class="tk-k">return</span>; }
+        <span class="tk-k">if</span> (map.size() == capacity) { <span class="tk-t">Node</span> lru = tail.prev; remove(lru); map.remove(lru.<span class="tk-k">key</span>); }
+        n = <span class="tk-k">new</span> <span class="tk-t">Node</span>(<span class="tk-k">key</span>, <span class="tk-k">val</span>);
+        map.put(<span class="tk-k">key</span>, n); addFront(n);
+    }
+
+    <span class="tk-k">private</span> <span class="tk-k">void</span> remove(<span class="tk-t">Node</span> n) { n.prev.next = n.next; n.next.prev = n.prev; }
+    <span class="tk-k">private</span> <span class="tk-k">void</span> addFront(<span class="tk-t">Node</span> n) { n.next = head.next; n.prev = head; head.next.prev = n; head.next = n; }
+}</code></pre></div>
+<h2 id="notes">Notes</h2>
+<ul><li>Not thread-safe: wrap with <code>Collections.synchronizedMap</code> or use a library.</li><li>Production options: <strong>Caffeine</strong> (Window TinyLFU, excellent), Redis <code>maxmemory-policy allkeys-lru</code>.</li></ul>
           <div class="q-actions"><button class="btn btn-primary" id="mark-done" type="button" data-url="system-design/lru-cache">✓ MARK AS COMPLETED</button><a class="btn btn-ghost" href="../../topics/system-design.html">ALL SYSTEM DESIGN & APIS QUESTIONS</a></div>
           <div class="pager"><a href="../../topics/system-design/what-is-caching.html"><small>← Previous</small><span>What is caching?</span></a><a class="next" href="../../topics/system-design/local-cache-vs-redis.html"><small>Next →</small><span>Local cache vs Redis?</span></a></div>
         </article></div></section></main>
