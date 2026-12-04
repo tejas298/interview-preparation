@@ -114,27 +114,40 @@ function markdown(src) {
 
 /* ---------------------------------------------------------------- content load */
 const topics = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'topics.json'), 'utf8'));
-for (const t of topics) {
-  const raw = fs.readFileSync(path.join(ROOT, 'content', `${t.id}.md`), 'utf8').replace(/\r/g, '');
+function parseEntries(raw, defaultGroup) {
   const entries = []; let cur = null, fence = false;
-  for (const line of raw.split('\n')) {
+  for (const line of raw.replace(/\r/g, '').split('\n')) {
     if (line.startsWith('```')) fence = !fence;
-    if (!fence && line.startsWith('# ')) { cur = { title: line.slice(2).trim(), body: [] }; entries.push(cur); }
+    if (!fence && line.startsWith('# ')) { cur = { title: line.slice(2).trim(), body: [], defaultGroup }; entries.push(cur); }
     else if (cur) cur.body.push(line);
   }
+  return entries;
+}
+for (const t of topics) {
+  const entries = [];
+  const main = path.join(ROOT, 'content', `${t.id}.md`);
+  const imp = path.join(ROOT, 'content', 'import', `${t.id}.md`);
+  if (fs.existsSync(main)) entries.push(...parseEntries(fs.readFileSync(main, 'utf8'), 'In-depth guides'));
+  if (fs.existsSync(imp)) entries.push(...parseEntries(fs.readFileSync(imp, 'utf8'), 'Q&A bank'));
+  const used = new Set();
   t.questions = entries.map((e, idx) => {
     const metaIdx = e.body.findIndex((l) => l.startsWith('@ '));
     if (metaIdx < 0) throw new Error(`Missing "@ type | level | summary" line in ${t.id}: ${e.title}`);
-    const [type, level, summary] = e.body[metaIdx].slice(2).split('|').map((x) => x.trim());
+    const [type, level, summary, group] = e.body[metaIdx].slice(2).split('|').map((x) => x.trim());
     if (!['theory', 'coding'].includes(type)) throw new Error(`Bad type "${type}" in ${t.id}: ${e.title}`);
     const body = e.body.slice(metaIdx + 1).join('\n').trim();
-    return { n: idx + 1, title: e.title, slug: slugify(e.title).slice(0, 60), type, level, summary, body, html: markdown(body), topic: t };
+    const title = e.title.charAt(0).toUpperCase() + e.title.slice(1);
+    let slug = slugify(title).slice(0, 60), k = 2;
+    while (used.has(slug)) slug = slugify(title).slice(0, 56) + '-' + k++;
+    used.add(slug);
+    return { n: idx + 1, title, slug, type, level, summary, group: group || e.defaultGroup, body, html: markdown(body), topic: t };
   });
+  t.groups = [...new Set(t.questions.map((q) => q.group))];
 }
 
 /* -------------------------------------------------------------------- layout */
 const NAV = [['index.html', 'Home'], ['topics.html', 'Topics'], ['about.html', 'About Us'], ['search.html', 'Search']];
-const ICONS = { java: '☕', 'spring-boot': '🍃', angular: '🅰️', react: '⚛️', microservices: '🧩', kafka: '📨', aws: '☁️' };
+const ICONS = { java: '☕', 'spring-boot': '🍃', angular: '🅰️', react: '⚛️', microservices: '🧩', kafka: '📨', aws: '☁️', 'system-design': '🏗️', leadership: '🧭' };
 
 function layout({ title, desc, root, page, body, canonical }) {
   const fullTitle = page === 'index.html' ? `${CONFIG.name} – Java, Spring Boot, Angular, React, Kafka, AWS Interview Questions` : `${title} | ${CONFIG.name}`;
@@ -263,15 +276,16 @@ function topicPages() {
       <div class="topic-hero"><div class="topic-icon big">${ICONS[t.id] || '★'}</div><div><h1>${t.name} Interview Questions</h1><p class="lead">${esc(t.intro)}</p></div></div>
       <div class="chips" data-topic="${t.id}" data-total="${t.questions.length}">
         <button class="chip active" data-filter="all">All (${t.questions.length})</button><button class="chip" data-filter="theory">Theory (${th})</button><button class="chip" data-filter="coding">Coding (${t.questions.length - th})</button>
-        <span class="topic-progress" data-progress></span></div>
+        <input type="search" class="chip-search" id="q-filter" placeholder="Filter ${t.questions.length} questions…" aria-label="Filter questions"><span class="topic-progress" data-progress></span></div>
     </div></section>
-    <section class="section tight"><div class="container grid grid-2">${t.questions.map((q) => qCard(q, root)).join('')}</div></section>`;
+    <section class="section tight"><div class="container">${t.groups.map((g) => `<div class="q-group"><h2 class="group-title">${esc(g)} <small>${t.questions.filter((q) => q.group === g).length}</small></h2><div class="grid grid-2">${t.questions.filter((q) => q.group === g).map((q) => qCard(q, root)).join('')}</div></div>`).join('')}<p class="muted center" id="no-match" hidden>No questions match your filter.</p></div></section>`;
     write(`topics/${t.id}.html`, layout({ title: `${t.name} Interview Questions & Answers`, desc: `${t.questions.length} ${t.name} interview questions with detailed answers, code examples and diagrams. ${t.blurb}`, root, page: `topics/${t.id}.html`, body }));
 
     t.questions.forEach((q, i) => {
       const r = '../../';
       const prev = t.questions[i - 1], next = t.questions[i + 1];
-      const side = t.questions.map((x) => `<a href="${r}topics/${t.id}/${x.slug}.html" class="${x === q ? 'active' : ''}" data-url="${t.id}/${x.slug}"><span class="num">${x.n}</span><span>${esc(x.title)}</span></a>`).join('');
+      let lastG = '';
+      const side = t.questions.map((x) => { const gh = t.groups.length > 1 && x.group !== lastG ? `<h5>${esc(x.group)}</h5>` : ''; lastG = x.group; return gh + `<a href="${r}topics/${t.id}/${x.slug}.html" class="${x === q ? 'active' : ''}" data-url="${t.id}/${x.slug}"><span class="num">${x.n}</span><span>${esc(x.title)}</span></a>`; }).join('');
       const b = `<section class="page-hero compact" style="--tc:${t.color}"><div class="container">
         <nav class="crumbs"><a href="${r}index.html">Home</a> / <a href="${r}topics/${t.id}.html">${t.name}</a> / <span>Q${q.n}</span></nav>
         <div class="q-badges">${badge(q)}</div><h1 class="q-title">${esc(q.title)}</h1><p class="lead">${esc(q.summary)}</p></div></section>
@@ -289,7 +303,7 @@ function topicPages() {
 function search() {
   const idx = topics.flatMap((t) => t.questions.map((q) => ({
     t: q.title, s: q.summary, topic: t.name, type: q.type, level: q.level, u: `topics/${t.id}/${q.slug}.html`,
-    x: q.body.replace(/```[\s\S]*?```/g, ' ').replace(/[#>*`|\-\[\]()!]/g, ' ').replace(/\s+/g, ' ').slice(0, 1500),
+    x: q.body.replace(/```[\s\S]*?```/g, ' ').replace(/[#>*`|\-\[\]()!]/g, ' ').replace(/\s+/g, ' ').slice(0, 700),
   })));
   write('assets/search-index.json', JSON.stringify(idx));
   const body = `<section class="page-hero"><div class="container"><span class="eyebrow">Search</span><h1>Find a question</h1>

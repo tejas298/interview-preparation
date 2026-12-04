@@ -13,6 +13,64 @@
   <url><loc>https://example.com/topics/java/explain-synchronized-volatile-and-executorservice-in-java-co.html</loc></url>
   <url><loc>https://example.com/topics/java/coding-reverse-a-string-check-palindrome-and-find-first-non-.html</loc></url>
   <url><loc>https://example.com/topics/java/coding-implement-an-lru-cache.html</loc></url>
+  <url><loc>https://example.com/topics/java/what-are-the-main-features-of-java.html</loc></url>
+  <url><loc>https://example.com/topics/java/jdk-vs-jre-vs-jvm.html</loc></url>
+  <url><loc>https://example.com/topics/java/how-does-jvm-work.html</loc></url>
+  <url><loc>https://example.com/topics/java/explain-stack-vs-heap-memory.html</loc></url>
+  <url><loc>https://example.com/topics/java/what-is-garbage-collection.html</loc></url>
+  <url><loc>https://example.com/topics/java/what-are-different-gc-algorithms.html</loc></url>
+  <url><loc>https://example.com/topics/java/what-is-a-memory-leak-in-java.html</loc></url>
+  <url><loc>https://example.com/topics/java/vs-equals.html</loc></url>
+  <url><loc>https://example.com/topics/java/why-should-hashcode-be-overridden-when-equals-is-overridden.html</loc></url>
+  <url><loc>https://example.com/topics/java/explain-the-string-class-and-string-pool.html</loc></url>
+  <url><loc>https://example.com/topics/java/why-is-string-immutable.html</loc></url>
+  <url><loc>https://example.com/topics/java/string-vs-stringbuilder-vs-stringbuffer.html</loc></url>
+  <url><loc>https://example.com/topics/java/what-are-wrapper-classes.html</loc></url>
+  <url><loc>https://example.com/topics/java/autoboxing-and-unboxing.html</loc></url>
+  <url><loc>https://example.com/topics/java/what-is-final.html</loc></url>
+  <url><loc>https://example.com/topics/java/final-finally-finalize.html</loc></url>
+  <url><loc>https://example.com/topics/java/checked-vs-unchecked-exceptions.html</loc></url>
+  <url><loc>https://example.com/topics/java/throw-vs-throws.html</loc></url>
+  <url><loc>https://example.com/topics/java/can-we-have-multiple-catch-blocks.html</loc></url>
+  <url><loc>https://example.com/topics/java/can-finally-block-be-skipped.html</loc></url>
+  <url><loc>https://example.com/topics/java/what-are-java-8-features.html</loc></url>
+  <url><loc>https://example.com/topics/java/what-is-a-functional-interface.html</loc></url>
+  <url><loc>https://example.com/topics/java/what-is-a-lambda-expression.html</loc></url>
+  <url><loc>https://example.com/topics/java/predicate-vs-function-vs-consumer-vs-supplier.html</loc></url>
+  <url><loc>https://example.com/topics/java/what-is-stream-api.html</loc></url>
+  <url><loc>https://example.com/topics/java/map-vs-flatmap.html</loc></url>
+  <url><loc>https://example.com/topics/java/filter-vs-map.html</loc></url>
+  <url><loc>https://example.com/topics/java/findfirst-vs-findany.html</loc></url>
+  <url><loc>https://example.com/topics/java/foreach-vs-foreachordered.html</loc></url>
+  <url><loc>https://example.com/topics/java/intermediate-vs-terminal-operations.html</loc></url>
+  <url><loc>https://example.com/topics/java/what-is-parallel-streams.html</loc></url>
+  <url><loc>https://example.com/topics/java/what-is-lazy-evaluation-in-streams.html</loc></url>
+  <url><loc>https://example.com/topics/java/sequential-vs-parallel-streams.html</loc></url>
+  <url><loc>https://example.com/topics/java/when-should-you-avoid-parallel-streams.html</loc></url>
+  <url><loc>https://example.com/topics/java/optional-why-and-how-to-use-it.html</loc></url>
+  <url><loc>https://example.com/topics/java/method-references.html</loc></url>
+  <url><loc>https://example.com/topics/java/default-and-static-methods-in-interfaces.html</loc></url>
+  <url><loc>https://example.com/topics/java/what-changed-in-java-17.html</loc></url>
+  <url><loc>https://example.com/topics/java/what-are-records.html</loc></url>
+  <url><loc>https://example.com/topics/java/what-are-sealed-classes.html</loc></url>
+  <url><loc>https://example.com/topics/java/process-vs-thread.html</loc></url>
+  <url><loc>https://example.com/topics/java/what-is-multithreading.html</loc></url>
+  <url><loc>https://example.com/topics/java/thread-lifecycle.html</loc></url>
+  <url><loc>https://example.com/topics/java/runnable-vs-callable.html</loc></url>
+  <url><loc>https://example.com/topics/java/start-vs-run.html</loc></url>
+  <url><loc>https://example.com/topics/java/sleep-vs-wait.html</loc></url>
+  <url><loc>https://example.com/topics/java/notify-vs-notifyall.html</loc></url>
+  <url><loc>https://example.com/topics/java/what-is-synchronization.html</loc></url>
+  <url><loc>https://example.com/topics/java/what-is-a-race-condition.html</loc></url>
+  <url><loc>https://example.com/topics/java/why-is-count-not-thread-safe.html</loc></url>
+  <url><loc>https://example.com/topics/java/synchronized-method-vs-synchronized-block.html</loc></url>
+  <url><loc>https://example.com/topics/java/what-is-volatile.html</loc></url>
+  <url><loc>https://example.com/topics/java/volatile-vs-synchronized.html</loc></url>
+  <url><loc>https://example.com/topics/java/atomicinteger-vs-synchronized.html</loc></url>
+  <url><loc>https://example.com/topics/java/what-is-reentrantlock.html</loc></url>
+  <url><loc>https://example.com/topics/java/reentrantlock-vs-synchronized.html</loc></url>
+  <url><loc>https://example.com/topics/java/what-is-deadlock.html</loc></url>
+  <url><loc>https://example.com/topics/java/how-do-you-identify-prevent-deadlocks.html</loc></url>
   <url><loc>https://example.com/topics/spring-boot.html</loc></url>
   <url><loc>https://example.com/topics/spring-boot/how-does-spring-boot-auto-configuration-work.html</loc></url>
   <url><loc>https://example.com/topics/spring-boot/walk-through-the-lifecycle-of-an-http-request-in-spring-boot.html</loc></url>
@@ -22,6 +80,41 @@
   <url><loc>https://example.com/topics/spring-boot/how-does-transactional-work-and-what-are-its-pitfalls.html</loc></url>
   <url><loc>https://example.com/topics/spring-boot/how-do-you-manage-configuration-with-profiles-and-applicatio.html</loc></url>
   <url><loc>https://example.com/topics/spring-boot/what-is-spring-boot-actuator-and-how-do-you-secure-a-rest-ap.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/what-is-component-scanning.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/how-does-spring-resolve-dependencies.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/circular-dependency-in-spring.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/spring-aop.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/what-are-proxies.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/jdk-dynamic-proxy-vs-cglib.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/what-is-aspect.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/advice-types.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/pointcut.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/what-does-springbootapplication-contain.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/auto-configuration.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/starter-dependencies.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/spring-boot-actuator.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/profiles.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/value-vs-configurationproperties.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/how-do-you-handle-globa-lexceptions.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/controlleradvice-vs-restcontrolleradvice.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/how-do-you-implement-validation.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/what-is-transactional.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/where-should-transactional-be-placed.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/what-is-rollback.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/checked-vs-unchecked-exception-rollback.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/rollbackfor.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/transaction-propagation.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/required-vs-requires-new.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/transaction-isolation-levels.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/dirty-read.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/non-repeatable-read.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/phantom-read.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/self-invocation-problem-with-transactional.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/what-happens-if-transactional-is-on-a-private-method.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/can-you-use-transactional-on-a-controller.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/distributed-transactions.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/two-phase-commit.html</loc></url>
+  <url><loc>https://example.com/topics/spring-boot/saga-pattern.html</loc></url>
   <url><loc>https://example.com/topics/angular.html</loc></url>
   <url><loc>https://example.com/topics/angular/explain-angular-data-binding-and-the-component-template-rela.html</loc></url>
   <url><loc>https://example.com/topics/angular/what-are-angular-lifecycle-hooks-and-in-what-order-do-they-r.html</loc></url>
@@ -61,6 +154,42 @@
   <url><loc>https://example.com/topics/aws/auto-scaling-and-elastic-load-balancing-how-do-they-deliver-.html</loc></url>
   <url><loc>https://example.com/topics/aws/sqs-vs-sns-vs-eventbridge-messaging-on-aws.html</loc></url>
   <url><loc>https://example.com/topics/aws/coding-aws-lambda-handler-in-java-and-s3-upload-with-the-aws.html</loc></url>
+  <url><loc>https://example.com/topics/system-design.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/rest-principles.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/get-vs-post-vs-put-vs-patch.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/put-vs-patch.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/http-status-codes.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/401-vs-403.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/400-vs-404.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/idempotency.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/pagination.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/sorting-filtering.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/api-versioning.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/rate-limiting.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/request-validation.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/global-exception-handling.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/how-do-you-design-a-production-ready-rest-api.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/what-is-caching.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/lru-cache.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/local-cache-vs-redis.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/redis-data-structures.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/cache-aside-pattern.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/write-through-vs-write-behind.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/cache-invalidation.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/ttl.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/cache-stampede.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/cache-penetration.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/cache-eviction-policies.html</loc></url>
+  <url><loc>https://example.com/topics/system-design/when-should-you-not-use-caching.html</loc></url>
+  <url><loc>https://example.com/topics/leadership.html</loc></url>
+  <url><loc>https://example.com/topics/leadership/how-do-you-divide-work-among-developers.html</loc></url>
+  <url><loc>https://example.com/topics/leadership/how-do-you-estimate-a-feature.html</loc></url>
+  <url><loc>https://example.com/topics/leadership/how-do-you-handle-an-unrealistic-deadline.html</loc></url>
+  <url><loc>https://example.com/topics/leadership/how-do-you-handle-a-developer-who-is-struggling.html</loc></url>
+  <url><loc>https://example.com/topics/leadership/how-do-you-handle-disagreements-between-developers.html</loc></url>
+  <url><loc>https://example.com/topics/leadership/how-do-you-conduct-code-reviews.html</loc></url>
+  <url><loc>https://example.com/topics/leadership/what-makes-good-code.html</loc></url>
+  <url><loc>https://example.com/topics/leadership/how-do-you-ensure-coding-standards.html</loc></url>
   <url><loc>https://example.com/search.html</loc></url>
   <url><loc>https://example.com/about.html</loc></url>
   <url><loc>https://example.com/contact.html</loc></url>

@@ -1,9 +1,65 @@
 [
-  {"id":"java","name":"Java","color":"#e76f00","blurb":"Core Java, collections, JVM internals, concurrency and classic coding problems.","intro":"From JVM memory and HashMap internals to streams, concurrency and the coding problems interviewers love."},
-  {"id":"spring-boot","name":"Spring Boot","color":"#16a34a","blurb":"Auto-configuration, DI, REST APIs, JPA, transactions and production features.","intro":"How Spring Boot really works under the hood, plus the REST, JPA and exception-handling code you will be asked to write."},
-  {"id":"angular","name":"Angular","color":"#dd0031","blurb":"Components, DI, change detection, RxJS, signals, forms and interceptors.","intro":"Modern Angular (standalone components and signals) explained with the RxJS and forms patterns interviewers expect."},
-  {"id":"react","name":"React","color":"#0891b2","blurb":"Virtual DOM, hooks, performance, state management and custom hooks.","intro":"Understand reconciliation and hooks deeply, then practise the custom-hook and data-fetching code questions."},
-  {"id":"microservices","name":"Microservices","color":"#7c3aed","blurb":"Architecture, gateways, discovery, sagas, resilience and messaging.","intro":"Architecture-level answers with diagrams — plus working Resilience4j, Feign and gateway configuration."},
-  {"id":"kafka","name":"Kafka","color":"#475569","blurb":"Brokers, partitions, consumer groups, delivery guarantees and Spring Kafka.","intro":"Everything from partitions and offsets to exactly-once semantics, with producer and consumer code."},
-  {"id":"aws","name":"AWS","color":"#f59e0b","blurb":"Compute, storage, networking, IAM, serverless and messaging services.","intro":"The AWS services and design trade-offs asked in developer and architect interviews, with a VPC diagram and SDK code."}
+ {
+  "id": "java",
+  "name": "Java",
+  "color": "#e76f00",
+  "blurb": "Core Java, collections, JVM internals, concurrency and classic coding problems.",
+  "intro": "From JVM memory and HashMap internals to streams, concurrency and the coding problems interviewers love."
+ },
+ {
+  "id": "spring-boot",
+  "name": "Spring Boot",
+  "color": "#16a34a",
+  "blurb": "Auto-configuration, DI, REST APIs, JPA, transactions and production features.",
+  "intro": "How Spring Boot really works under the hood, plus the REST, JPA and exception-handling code you will be asked to write."
+ },
+ {
+  "id": "angular",
+  "name": "Angular",
+  "color": "#dd0031",
+  "blurb": "Components, DI, change detection, RxJS, signals, forms and interceptors.",
+  "intro": "Modern Angular (standalone components and signals) explained with the RxJS and forms patterns interviewers expect."
+ },
+ {
+  "id": "react",
+  "name": "React",
+  "color": "#0891b2",
+  "blurb": "Virtual DOM, hooks, performance, state management and custom hooks.",
+  "intro": "Understand reconciliation and hooks deeply, then practise the custom-hook and data-fetching code questions."
+ },
+ {
+  "id": "microservices",
+  "name": "Microservices",
+  "color": "#7c3aed",
+  "blurb": "Architecture, gateways, discovery, sagas, resilience and messaging.",
+  "intro": "Architecture-level answers with diagrams — plus working Resilience4j, Feign and gateway configuration."
+ },
+ {
+  "id": "kafka",
+  "name": "Kafka",
+  "color": "#475569",
+  "blurb": "Brokers, partitions, consumer groups, delivery guarantees and Spring Kafka.",
+  "intro": "Everything from partitions and offsets to exactly-once semantics, with producer and consumer code."
+ },
+ {
+  "id": "aws",
+  "name": "AWS",
+  "color": "#f59e0b",
+  "blurb": "Compute, storage, networking, IAM, serverless and messaging services.",
+  "intro": "The AWS services and design trade-offs asked in developer and architect interviews, with a VPC diagram and SDK code."
+ },
+ {
+  "id": "system-design",
+  "name": "System Design & APIs",
+  "color": "#0ea5e9",
+  "blurb": "REST API design, caching strategies and system design interview answers.",
+  "intro": "Design REST APIs properly, choose the right caching strategy, and reason about system-design trade-offs."
+ },
+ {
+  "id": "leadership",
+  "name": "Team Lead & Leadership",
+  "color": "#db2777",
+  "blurb": "Handling incidents, risk communication, delivery and people-management questions.",
+  "intro": "Behavioural and leadership questions for senior engineers and team leads, with structured answers."
+ }
 ]

@@ -45,14 +45,24 @@
   if (md) md.addEventListener('click', function () { var d = getDone(), u = md.getAttribute('data-url'); if (d[u]) delete d[u]; else d[u] = 1; setDone(d); paint(); });
   paint();
 
-  /* topic filter chips */
+  /* topic filter chips + text filter */
+  var activeType = 'all', fbox = doc.getElementById('q-filter');
+  function applyFilter() {
+    var term = fbox ? fbox.value.trim().toLowerCase() : '', shown = 0;
+    $$('.q-card').forEach(function (q) {
+      var ok = (activeType === 'all' || q.getAttribute('data-type') === activeType) && (!term || q.textContent.toLowerCase().indexOf(term) >= 0);
+      q.style.display = ok ? '' : 'none'; if (ok) shown++;
+    });
+    $$('.q-group').forEach(function (g) { g.style.display = $$('.q-card', g).some(function (c) { return c.style.display !== 'none'; }) ? '' : 'none'; });
+    var nm = doc.getElementById('no-match'); if (nm) nm.hidden = shown > 0;
+  }
   $$('.chip').forEach(function (c) {
     c.addEventListener('click', function () {
       $$('.chip').forEach(function (x) { x.classList.toggle('active', x === c); });
-      var f = c.getAttribute('data-filter');
-      $$('.q-card').forEach(function (q) { q.style.display = (f === 'all' || q.getAttribute('data-type') === f) ? '' : 'none'; });
+      activeType = c.getAttribute('data-filter'); applyFilter();
     });
   });
+  if (fbox) fbox.addEventListener('input', applyFilter);
 
   /* copy buttons */
   $$('.copy-btn').forEach(function (b) {
@@ -107,4 +117,10 @@
       location.href = 'mailto:' + cf.getAttribute('data-mailto') + '?subject=' + encodeURIComponent('[InterviewPrep] ' + f.get('subject')) + '&body=' + encodeURIComponent(body);
     });
   }
+})();
+
+/* keep the active question visible in long sidebars */
+(function () {
+  var side = document.querySelector('.q-side'), a = side && side.querySelector('a.active');
+  if (side && a) side.scrollTop = Math.max(0, a.offsetTop - side.clientHeight / 3);
 })();

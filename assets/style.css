@@ -151,3 +151,10 @@ hr{border:0;border-top:1px solid var(--border);margin:2rem 0}
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 .reveal.is-visible{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.blob{animation:none}html{scroll-behavior:auto}}
+
+/* grouped topic page */
+.q-group{margin-bottom:3rem}.group-title{font-size:1.35rem;margin-bottom:1.1rem;padding-bottom:.6rem;border-bottom:1px solid var(--border)}
+.group-title small{font-size:.75rem;color:var(--muted);font-weight:600;margin-left:.4rem;padding:.15rem .6rem;border-radius:999px;background:var(--accent-soft)}
+.chip-search{max-width:260px;margin-left:.6rem;padding:.5rem 1rem;border-radius:999px}
+.q-side h5{margin:1rem 0 .3rem .4rem;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.prose h3:first-child{margin-top:.6rem}
