@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why is String immutable and what is the String pool? – Java Interview Question | InterviewPrep Hub</title>
+<meta name="description" content="Immutability benefits, string literals vs new String(), intern() and StringBuilder.">
+<link rel="canonical" href="https://example.com/topics/java/why-is-string-immutable-and-what-is-the-string-pool.html">
+<meta property="og:title" content="Why is String immutable and what is the String pool? – Java Interview Question | InterviewPrep Hub"><meta property="og:description" content="Immutability benefits, string literals vs new String(), intern() and StringBuilder."><meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>try{if(localStorage.theme==='dark'||(!localStorage.theme&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-root="../../">
+<header class="site-header">
+  <div class="glass-panel header-bar">
+    <a href="../../index.html" class="brand" aria-label="InterviewPrep Hub home"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+    <nav class="nav-desktop" aria-label="Main"><a href="../../index.html" class="nav-link">Home</a><a href="../../topics.html" class="nav-link">Topics</a><a href="../../about.html" class="nav-link">About Us</a><a href="../../search.html" class="nav-link">Search</a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
+      <a href="../../contact.html" class="btn btn-primary btn-sm">CONTACT</a>
+    </nav>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+  <div class="glass-panel mobile-menu" id="mobile-menu" hidden>
+    <a href="../../index.html" class="nav-link">Home</a><a href="../../topics.html" class="nav-link">Topics</a><a href="../../about.html" class="nav-link">About Us</a><a href="../../search.html" class="nav-link">Search</a><a href="../../contact.html" class="nav-link">Contact</a>
+    <button class="nav-link" id="theme-toggle-m" type="button">Toggle theme</button>
+  </div>
+</header>
+<main id="main"><section class="page-hero compact" style="--tc:#e76f00"><div class="container">
+        <nav class="crumbs"><a href="../../index.html">Home</a> / <a href="../../topics/java.html">Java</a> / <span>Q5</span></nav>
+        <div class="q-badges"><span class="badge theory">Theory</span><span class="badge lvl lvl-beginner">Beginner</span></div><h1 class="q-title">Why is String immutable and what is the String pool?</h1><p class="lead">Immutability benefits, string literals vs new String(), intern() and StringBuilder.</p></div></section>
+      <section class="section tight"><div class="container q-layout">
+        <aside class="q-side"><h4>Java</h4><nav><a href="../../topics/java/what-is-the-difference-between-jdk-jre-and-jvm.html" class="" data-url="java/what-is-the-difference-between-jdk-jre-and-jvm"><span class="num">1</span><span>What is the difference between JDK, JRE and JVM?</span></a><a href="../../topics/java/explain-the-jvm-memory-model-and-how-garbage-collection-work.html" class="" data-url="java/explain-the-jvm-memory-model-and-how-garbage-collection-work"><span class="num">2</span><span>Explain the JVM memory model and how garbage collection works</span></a><a href="../../topics/java/how-does-hashmap-work-internally.html" class="" data-url="java/how-does-hashmap-work-internally"><span class="num">3</span><span>How does HashMap work internally?</span></a><a href="../../topics/java/explain-the-equals-and-hashcode-contract.html" class="" data-url="java/explain-the-equals-and-hashcode-contract"><span class="num">4</span><span>Explain the equals() and hashCode() contract</span></a><a href="../../topics/java/why-is-string-immutable-and-what-is-the-string-pool.html" class="active" data-url="java/why-is-string-immutable-and-what-is-the-string-pool"><span class="num">5</span><span>Why is String immutable and what is the String pool?</span></a><a href="../../topics/java/explain-the-java-collections-hierarchy-and-when-to-use-each.html" class="" data-url="java/explain-the-java-collections-hierarchy-and-when-to-use-each"><span class="num">6</span><span>Explain the Java Collections hierarchy and when to use each</span></a><a href="../../topics/java/how-do-streams-and-lambdas-work-show-common-operations.html" class="" data-url="java/how-do-streams-and-lambdas-work-show-common-operations"><span class="num">7</span><span>How do Streams and lambdas work? Show common operations</span></a><a href="../../topics/java/explain-synchronized-volatile-and-executorservice-in-java-co.html" class="" data-url="java/explain-synchronized-volatile-and-executorservice-in-java-co"><span class="num">8</span><span>Explain synchronized, volatile and ExecutorService in Java concurrency</span></a><a href="../../topics/java/coding-reverse-a-string-check-palindrome-and-find-first-non-.html" class="" data-url="java/coding-reverse-a-string-check-palindrome-and-find-first-non-"><span class="num">9</span><span>Coding: Reverse a string, check palindrome and find first non-repeating character</span></a><a href="../../topics/java/coding-implement-an-lru-cache.html" class="" data-url="java/coding-implement-an-lru-cache"><span class="num">10</span><span>Coding: Implement an LRU cache</span></a></nav></aside>
+        <article class="prose"><h2 id="why-immutable">Why immutable?</h2>
+<ul><li><strong>Security</strong> – Strings are used for class names, file paths, URLs and credentials; they cannot be altered after validation.</li><li><strong>Thread safety</strong> – immutable objects can be shared freely without synchronisation.</li><li><strong>Caching of hashCode</strong> – the hash is computed once, making Strings ideal <code>HashMap</code> keys.</li><li><strong>String pool</strong> – literals can be shared safely only if nobody can mutate them.</li></ul>
+<h2 id="string-pool">String pool</h2>
+<div class="code"><div class="code-bar"><span>java</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-java"><span class="tk-t">String</span> a = <span class="tk-s">&quot;java&quot;</span>;
+<span class="tk-t">String</span> b = <span class="tk-s">&quot;java&quot;</span>;
+<span class="tk-t">String</span> c = <span class="tk-k">new</span> <span class="tk-t">String</span>(<span class="tk-s">&quot;java&quot;</span>);
+
+<span class="tk-t">System</span>.out.println(a == b);          <span class="tk-c">// true  – same pooled instance</span>
+<span class="tk-t">System</span>.out.println(a == c);          <span class="tk-c">// false – c is a new heap object</span>
+<span class="tk-t">System</span>.out.println(a.equals(c));     <span class="tk-c">// true  – same characters</span>
+<span class="tk-t">System</span>.out.println(a == c.intern()); <span class="tk-c">// true  – intern() returns the pooled copy</span></code></pre></div>
+<p>The pool lives on the <strong>heap</strong> (moved from PermGen in Java 7). Always compare content with <code>equals()</code>, never <code>==</code>.</p>
+<h2 id="string-vs-stringbuilder-vs-stringbuffer">String vs StringBuilder vs StringBuffer</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Mutable</th><th>Thread safe</th><th>Use for</th></tr></thead><tbody><tr><td><code>String</code></td><td>No</td><td>Yes (immutable)</td><td>Constants, keys</td></tr><tr><td><code>StringBuilder</code></td><td>Yes</td><td>No</td><td>String building in a single thread (loops!)</td></tr><tr><td><code>StringBuffer</code></td><td>Yes</td><td>Yes (synchronised)</td><td>Legacy; rarely needed</td></tr></tbody></table></div>
+<p>Concatenating with <code>+=</code> in a loop creates a new String each iteration (O(n²)); use <code>StringBuilder</code>.</p>
+          <div class="q-actions"><button class="btn btn-primary" id="mark-done" type="button" data-url="java/why-is-string-immutable-and-what-is-the-string-pool">✓ MARK AS COMPLETED</button><a class="btn btn-ghost" href="../../topics/java.html">ALL JAVA QUESTIONS</a></div>
+          <div class="pager"><a href="../../topics/java/explain-the-equals-and-hashcode-contract.html"><small>← Previous</small><span>Explain the equals() and hashCode() contract</span></a><a class="next" href="../../topics/java/explain-the-java-collections-hierarchy-and-when-to-use-each.html"><small>Next →</small><span>Explain the Java Collections hierarchy and when to use each</span></a></div>
+        </article></div></section></main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a href="../../index.html" class="brand"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+      <p class="muted small">Detailed theory answers, hands-on coding solutions and diagrams for developers preparing for Java, Spring Boot, Angular, React, Microservices, Kafka and AWS interviews.</p></div>
+    <div><h4>Topics</h4><a href="../../topics/java.html">Java</a><a href="../../topics/spring-boot.html">Spring Boot</a><a href="../../topics/angular.html">Angular</a><a href="../../topics/react.html">React</a><a href="../../topics/microservices.html">Microservices</a><a href="../../topics/kafka.html">Kafka</a><a href="../../topics/aws.html">AWS</a></div>
+    <div><h4>Company</h4><a href="../../about.html">About Us</a><a href="../../contact.html">Contact Us</a><a href="../../search.html">Search</a><a href="../../privacy.html">Privacy Policy</a><a href="../../terms.html">Terms of Use</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 InterviewPrep Hub. All rights reserved.</span><span class="muted">Built as a fast, static site — no tracking.</span></div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

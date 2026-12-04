@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kafka vs RabbitMQ vs SQS – when would you choose each? – Kafka Interview Question | InterviewPrep Hub</title>
+<meta name="description" content="Log-based streaming vs traditional brokers vs managed queues.">
+<link rel="canonical" href="https://example.com/topics/kafka/kafka-vs-rabbitmq-vs-sqs-when-would-you-choose-each.html">
+<meta property="og:title" content="Kafka vs RabbitMQ vs SQS – when would you choose each? – Kafka Interview Question | InterviewPrep Hub"><meta property="og:description" content="Log-based streaming vs traditional brokers vs managed queues."><meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>try{if(localStorage.theme==='dark'||(!localStorage.theme&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-root="../../">
+<header class="site-header">
+  <div class="glass-panel header-bar">
+    <a href="../../index.html" class="brand" aria-label="InterviewPrep Hub home"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+    <nav class="nav-desktop" aria-label="Main"><a href="../../index.html" class="nav-link">Home</a><a href="../../topics.html" class="nav-link">Topics</a><a href="../../about.html" class="nav-link">About Us</a><a href="../../search.html" class="nav-link">Search</a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
+      <a href="../../contact.html" class="btn btn-primary btn-sm">CONTACT</a>
+    </nav>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+  <div class="glass-panel mobile-menu" id="mobile-menu" hidden>
+    <a href="../../index.html" class="nav-link">Home</a><a href="../../topics.html" class="nav-link">Topics</a><a href="../../about.html" class="nav-link">About Us</a><a href="../../search.html" class="nav-link">Search</a><a href="../../contact.html" class="nav-link">Contact</a>
+    <button class="nav-link" id="theme-toggle-m" type="button">Toggle theme</button>
+  </div>
+</header>
+<main id="main"><section class="page-hero compact" style="--tc:#475569"><div class="container">
+        <nav class="crumbs"><a href="../../index.html">Home</a> / <a href="../../topics/kafka.html">Kafka</a> / <span>Q5</span></nav>
+        <div class="q-badges"><span class="badge theory">Theory</span><span class="badge lvl lvl-intermediate">Intermediate</span></div><h1 class="q-title">Kafka vs RabbitMQ vs SQS – when would you choose each?</h1><p class="lead">Log-based streaming vs traditional brokers vs managed queues.</p></div></section>
+      <section class="section tight"><div class="container q-layout">
+        <aside class="q-side"><h4>Kafka</h4><nav><a href="../../topics/kafka/what-is-apache-kafka-and-how-is-its-architecture-organised.html" class="" data-url="kafka/what-is-apache-kafka-and-how-is-its-architecture-organised"><span class="num">1</span><span>What is Apache Kafka and how is its architecture organised?</span></a><a href="../../topics/kafka/explain-partitions-consumer-groups-and-rebalancing.html" class="" data-url="kafka/explain-partitions-consumer-groups-and-rebalancing"><span class="num">2</span><span>Explain partitions, consumer groups and rebalancing</span></a><a href="../../topics/kafka/kafka-delivery-semantics-at-most-once-at-least-once-and-exac.html" class="" data-url="kafka/kafka-delivery-semantics-at-most-once-at-least-once-and-exac"><span class="num">3</span><span>Kafka delivery semantics: at-most-once, at-least-once and exactly-once</span></a><a href="../../topics/kafka/coding-kafka-producer-and-consumer-with-spring-boot-spring-k.html" class="" data-url="kafka/coding-kafka-producer-and-consumer-with-spring-boot-spring-k"><span class="num">4</span><span>Coding: Kafka producer and consumer with Spring Boot (spring-kafka)</span></a><a href="../../topics/kafka/kafka-vs-rabbitmq-vs-sqs-when-would-you-choose-each.html" class="active" data-url="kafka/kafka-vs-rabbitmq-vs-sqs-when-would-you-choose-each"><span class="num">5</span><span>Kafka vs RabbitMQ vs SQS – when would you choose each?</span></a></nav></aside>
+        <article class="prose"><h2 id="mental-models">Mental models</h2>
+<ul><li><strong>Kafka</strong> – a distributed <strong>log</strong>. Consumers <em>pull</em> and track their own offset; messages stay after being read and can be <strong>replayed</strong>.</li><li><strong>RabbitMQ</strong> – a <strong>smart broker</strong> with exchanges and queues (AMQP). Messages are <em>pushed</em> to consumers and <strong>removed once acknowledged</strong>.</li><li><strong>Amazon SQS</strong> – a fully managed <strong>queue</strong> service (standard: at-least-once, best-effort ordering; FIFO: ordered, exactly-once processing within limits). SNS adds fan-out pub/sub.</li></ul>
+<h2 id="comparison">Comparison</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Kafka</th><th>RabbitMQ</th><th>SQS</th></tr></thead><tbody><tr><td>Model</td><td>Partitioned commit log</td><td>Queues + exchanges</td><td>Managed queue</td></tr><tr><td>Retention</td><td>Time/size based, replayable</td><td>Until consumed</td><td>Up to 14 days, until deleted</td></tr><tr><td>Throughput</td><td>Millions msg/s</td><td>Tens of thousands/s</td><td>Virtually unlimited (managed)</td></tr><tr><td>Ordering</td><td>Per partition</td><td>Per queue</td><td>FIFO queues only</td></tr><tr><td>Routing</td><td>Topic + key</td><td>Rich (direct, topic, fanout, headers)</td><td>Simple</td></tr><tr><td>Consumers</td><td>Many independent groups</td><td>Competing consumers</td><td>Competing consumers</td></tr><tr><td>Ops effort</td><td>High (or use MSK/Confluent)</td><td>Medium</td><td>None</td></tr></tbody></table></div>
+<h2 id="when-to-choose">When to choose</h2>
+<ul><li><strong>Kafka</strong> – event streaming, event sourcing, replay, high throughput, stream processing, data pipelines.</li><li><strong>RabbitMQ</strong> – task/work queues, complex routing, per-message TTL/priority, low-latency RPC-style messaging.</li><li><strong>SQS/SNS</strong> – simple decoupling on AWS with zero operations.</li></ul>
+<h2 id="kafka-s-weak-spots">Kafka's weak spots</h2>
+<p>No per-message acknowledgement or priority, no built-in delayed delivery, partition count limits parallelism, and operating a cluster takes expertise.</p>
+          <div class="q-actions"><button class="btn btn-primary" id="mark-done" type="button" data-url="kafka/kafka-vs-rabbitmq-vs-sqs-when-would-you-choose-each">✓ MARK AS COMPLETED</button><a class="btn btn-ghost" href="../../topics/kafka.html">ALL KAFKA QUESTIONS</a></div>
+          <div class="pager"><a href="../../topics/kafka/coding-kafka-producer-and-consumer-with-spring-boot-spring-k.html"><small>← Previous</small><span>Coding: Kafka producer and consumer with Spring Boot (spring-kafka)</span></a><span></span></div>
+        </article></div></section></main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a href="../../index.html" class="brand"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+      <p class="muted small">Detailed theory answers, hands-on coding solutions and diagrams for developers preparing for Java, Spring Boot, Angular, React, Microservices, Kafka and AWS interviews.</p></div>
+    <div><h4>Topics</h4><a href="../../topics/java.html">Java</a><a href="../../topics/spring-boot.html">Spring Boot</a><a href="../../topics/angular.html">Angular</a><a href="../../topics/react.html">React</a><a href="../../topics/microservices.html">Microservices</a><a href="../../topics/kafka.html">Kafka</a><a href="../../topics/aws.html">AWS</a></div>
+    <div><h4>Company</h4><a href="../../about.html">About Us</a><a href="../../contact.html">Contact Us</a><a href="../../search.html">Search</a><a href="../../privacy.html">Privacy Policy</a><a href="../../terms.html">Terms of Use</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 InterviewPrep Hub. All rights reserved.</span><span class="muted">Built as a fast, static site — no tracking.</span></div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

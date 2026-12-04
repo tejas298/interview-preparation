@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context API vs Redux – how do you manage state in React? – React Interview Question | InterviewPrep Hub</title>
+<meta name="description" content="Local, lifted, context, and external stores, and how to choose.">
+<link rel="canonical" href="https://example.com/topics/react/context-api-vs-redux-how-do-you-manage-state-in-react.html">
+<meta property="og:title" content="Context API vs Redux – how do you manage state in React? – React Interview Question | InterviewPrep Hub"><meta property="og:description" content="Local, lifted, context, and external stores, and how to choose."><meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>try{if(localStorage.theme==='dark'||(!localStorage.theme&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-root="../../">
+<header class="site-header">
+  <div class="glass-panel header-bar">
+    <a href="../../index.html" class="brand" aria-label="InterviewPrep Hub home"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+    <nav class="nav-desktop" aria-label="Main"><a href="../../index.html" class="nav-link">Home</a><a href="../../topics.html" class="nav-link">Topics</a><a href="../../about.html" class="nav-link">About Us</a><a href="../../search.html" class="nav-link">Search</a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
+      <a href="../../contact.html" class="btn btn-primary btn-sm">CONTACT</a>
+    </nav>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+  <div class="glass-panel mobile-menu" id="mobile-menu" hidden>
+    <a href="../../index.html" class="nav-link">Home</a><a href="../../topics.html" class="nav-link">Topics</a><a href="../../about.html" class="nav-link">About Us</a><a href="../../search.html" class="nav-link">Search</a><a href="../../contact.html" class="nav-link">Contact</a>
+    <button class="nav-link" id="theme-toggle-m" type="button">Toggle theme</button>
+  </div>
+</header>
+<main id="main"><section class="page-hero compact" style="--tc:#0891b2"><div class="container">
+        <nav class="crumbs"><a href="../../index.html">Home</a> / <a href="../../topics/react.html">React</a> / <span>Q4</span></nav>
+        <div class="q-badges"><span class="badge theory">Theory</span><span class="badge lvl lvl-intermediate">Intermediate</span></div><h1 class="q-title">Context API vs Redux – how do you manage state in React?</h1><p class="lead">Local, lifted, context, and external stores, and how to choose.</p></div></section>
+      <section class="section tight"><div class="container q-layout">
+        <aside class="q-side"><h4>React</h4><nav><a href="../../topics/react/what-is-the-virtual-dom-and-how-does-reconciliation-work.html" class="" data-url="react/what-is-the-virtual-dom-and-how-does-reconciliation-work"><span class="num">1</span><span>What is the Virtual DOM and how does reconciliation work?</span></a><a href="../../topics/react/explain-usestate-and-useeffect-including-the-dependency-arra.html" class="" data-url="react/explain-usestate-and-useeffect-including-the-dependency-arra"><span class="num">2</span><span>Explain useState and useEffect – including the dependency array and cleanup</span></a><a href="../../topics/react/usememo-usecallback-and-react-memo-when-should-you-use-them.html" class="" data-url="react/usememo-usecallback-and-react-memo-when-should-you-use-them"><span class="num">3</span><span>useMemo, useCallback and React.memo – when should you use them?</span></a><a href="../../topics/react/context-api-vs-redux-how-do-you-manage-state-in-react.html" class="active" data-url="react/context-api-vs-redux-how-do-you-manage-state-in-react"><span class="num">4</span><span>Context API vs Redux – how do you manage state in React?</span></a><a href="../../topics/react/controlled-vs-uncontrolled-components-and-lifting-state-up.html" class="" data-url="react/controlled-vs-uncontrolled-components-and-lifting-state-up"><span class="num">5</span><span>Controlled vs uncontrolled components and lifting state up</span></a><a href="../../topics/react/coding-write-a-usedebounce-custom-hook-and-a-debounced-searc.html" class="" data-url="react/coding-write-a-usedebounce-custom-hook-and-a-debounced-searc"><span class="num">6</span><span>Coding: Write a useDebounce custom hook and a debounced search</span></a><a href="../../topics/react/coding-fetch-data-with-a-reusable-usefetch-hook-loading-erro.html" class="" data-url="react/coding-fetch-data-with-a-reusable-usefetch-hook-loading-erro"><span class="num">7</span><span>Coding: Fetch data with a reusable useFetch hook (loading, error, cancel)</span></a></nav></aside>
+        <article class="prose"><h2 id="kinds-of-state">Kinds of state</h2>
+<ol><li><strong>Local UI state</strong> – <code>useState</code> / <code>useReducer</code> inside a component.</li><li><strong>Lifted state</strong> – move to the nearest common parent and pass props.</li><li><strong>Shared / global client state</strong> – theme, auth user, cart → Context or a store.</li><li><strong>Server state</strong> – cached remote data → use <strong>TanStack Query</strong> / SWR, <em>not</em> Redux.</li><li><strong>URL state</strong> – filters and pagination belong in the query string.</li></ol>
+<h2 id="context">Context</h2>
+<div class="code"><div class="code-bar"><span>jsx</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-jsx"><span class="tk-k">const</span> <span class="tk-t">ThemeContext</span> = createContext(<span class="tk-s">'light'</span>);
+
+<span class="tk-k">function</span> <span class="tk-t">App</span>() {
+  <span class="tk-k">const</span> [theme, setTheme] = useState(<span class="tk-s">'light'</span>);
+  <span class="tk-k">const</span> value = useMemo(() =&gt; ({ theme, setTheme }), [theme]);   <span class="tk-c">// stable value</span>
+  <span class="tk-k">return</span> &lt;<span class="tk-t">ThemeContext</span>.<span class="tk-t">Provider</span> value={value}&gt;&lt;<span class="tk-t">Page</span> /&gt;&lt;/<span class="tk-t">ThemeContext</span>.<span class="tk-t">Provider</span>&gt;;
+}
+
+<span class="tk-k">const</span> { theme } = useContext(<span class="tk-t">ThemeContext</span>);   <span class="tk-c">// any descendant</span></code></pre></div>
+<p>Context avoids <strong>prop drilling</strong>, but <strong>every consumer re-renders</strong> whenever the value changes, so it suits rarely-changing data. Split contexts by concern.</p>
+<h2 id="redux-toolkit">Redux Toolkit</h2>
+<p>A predictable store: a single state tree changed only by dispatching <strong>actions</strong> handled by pure <strong>reducers</strong>. RTK removes boilerplate:</p>
+<div class="code"><div class="code-bar"><span>jsx</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-jsx"><span class="tk-k">const</span> cartSlice = createSlice({
+  name: <span class="tk-s">'cart'</span>,
+  initialState: { items: [] },
+  reducers: {
+    added: (state, action) =&gt; { state.items.push(action.payload); },   <span class="tk-c">// Immer allows &quot;mutation&quot;</span>
+    removed: (state, action) =&gt; { state.items = state.items.filter(i =&gt; i.id !== action.payload); },
+  },
+});</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th></th><th>Context + useReducer</th><th>Redux Toolkit / Zustand</th></tr></thead><tbody><tr><td>Setup</td><td>None</td><td>Library</td></tr><tr><td>Re-render control</td><td>Coarse</td><td>Fine-grained selectors</td></tr><tr><td>DevTools / middleware</td><td>No</td><td>Yes (time travel, thunks)</td></tr><tr><td>Best for</td><td>Small/medium shared state</td><td>Large apps, complex flows</td></tr></tbody></table></div>
+          <div class="q-actions"><button class="btn btn-primary" id="mark-done" type="button" data-url="react/context-api-vs-redux-how-do-you-manage-state-in-react">✓ MARK AS COMPLETED</button><a class="btn btn-ghost" href="../../topics/react.html">ALL REACT QUESTIONS</a></div>
+          <div class="pager"><a href="../../topics/react/usememo-usecallback-and-react-memo-when-should-you-use-them.html"><small>← Previous</small><span>useMemo, useCallback and React.memo – when should you use them?</span></a><a class="next" href="../../topics/react/controlled-vs-uncontrolled-components-and-lifting-state-up.html"><small>Next →</small><span>Controlled vs uncontrolled components and lifting state up</span></a></div>
+        </article></div></section></main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a href="../../index.html" class="brand"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+      <p class="muted small">Detailed theory answers, hands-on coding solutions and diagrams for developers preparing for Java, Spring Boot, Angular, React, Microservices, Kafka and AWS interviews.</p></div>
+    <div><h4>Topics</h4><a href="../../topics/java.html">Java</a><a href="../../topics/spring-boot.html">Spring Boot</a><a href="../../topics/angular.html">Angular</a><a href="../../topics/react.html">React</a><a href="../../topics/microservices.html">Microservices</a><a href="../../topics/kafka.html">Kafka</a><a href="../../topics/aws.html">AWS</a></div>
+    <div><h4>Company</h4><a href="../../about.html">About Us</a><a href="../../contact.html">Contact Us</a><a href="../../search.html">Search</a><a href="../../privacy.html">Privacy Policy</a><a href="../../terms.html">Terms of Use</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 InterviewPrep Hub. All rights reserved.</span><span class="muted">Built as a fast, static site — no tracking.</span></div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

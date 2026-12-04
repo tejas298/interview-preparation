@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding: Reverse a string, check palindrome and find first non-repeating character – Java Interview Question | InterviewPrep Hub</title>
+<meta name="description" content="Three classic string problems with clean O(n) solutions.">
+<link rel="canonical" href="https://example.com/topics/java/coding-reverse-a-string-check-palindrome-and-find-first-non-.html">
+<meta property="og:title" content="Coding: Reverse a string, check palindrome and find first non-repeating character – Java Interview Question | InterviewPrep Hub"><meta property="og:description" content="Three classic string problems with clean O(n) solutions."><meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>try{if(localStorage.theme==='dark'||(!localStorage.theme&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-root="../../">
+<header class="site-header">
+  <div class="glass-panel header-bar">
+    <a href="../../index.html" class="brand" aria-label="InterviewPrep Hub home"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+    <nav class="nav-desktop" aria-label="Main"><a href="../../index.html" class="nav-link">Home</a><a href="../../topics.html" class="nav-link">Topics</a><a href="../../about.html" class="nav-link">About Us</a><a href="../../search.html" class="nav-link">Search</a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
+      <a href="../../contact.html" class="btn btn-primary btn-sm">CONTACT</a>
+    </nav>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+  <div class="glass-panel mobile-menu" id="mobile-menu" hidden>
+    <a href="../../index.html" class="nav-link">Home</a><a href="../../topics.html" class="nav-link">Topics</a><a href="../../about.html" class="nav-link">About Us</a><a href="../../search.html" class="nav-link">Search</a><a href="../../contact.html" class="nav-link">Contact</a>
+    <button class="nav-link" id="theme-toggle-m" type="button">Toggle theme</button>
+  </div>
+</header>
+<main id="main"><section class="page-hero compact" style="--tc:#e76f00"><div class="container">
+        <nav class="crumbs"><a href="../../index.html">Home</a> / <a href="../../topics/java.html">Java</a> / <span>Q9</span></nav>
+        <div class="q-badges"><span class="badge coding"></> Coding</span><span class="badge lvl lvl-beginner">Beginner</span></div><h1 class="q-title">Coding: Reverse a string, check palindrome and find first non-repeating character</h1><p class="lead">Three classic string problems with clean O(n) solutions.</p></div></section>
+      <section class="section tight"><div class="container q-layout">
+        <aside class="q-side"><h4>Java</h4><nav><a href="../../topics/java/what-is-the-difference-between-jdk-jre-and-jvm.html" class="" data-url="java/what-is-the-difference-between-jdk-jre-and-jvm"><span class="num">1</span><span>What is the difference between JDK, JRE and JVM?</span></a><a href="../../topics/java/explain-the-jvm-memory-model-and-how-garbage-collection-work.html" class="" data-url="java/explain-the-jvm-memory-model-and-how-garbage-collection-work"><span class="num">2</span><span>Explain the JVM memory model and how garbage collection works</span></a><a href="../../topics/java/how-does-hashmap-work-internally.html" class="" data-url="java/how-does-hashmap-work-internally"><span class="num">3</span><span>How does HashMap work internally?</span></a><a href="../../topics/java/explain-the-equals-and-hashcode-contract.html" class="" data-url="java/explain-the-equals-and-hashcode-contract"><span class="num">4</span><span>Explain the equals() and hashCode() contract</span></a><a href="../../topics/java/why-is-string-immutable-and-what-is-the-string-pool.html" class="" data-url="java/why-is-string-immutable-and-what-is-the-string-pool"><span class="num">5</span><span>Why is String immutable and what is the String pool?</span></a><a href="../../topics/java/explain-the-java-collections-hierarchy-and-when-to-use-each.html" class="" data-url="java/explain-the-java-collections-hierarchy-and-when-to-use-each"><span class="num">6</span><span>Explain the Java Collections hierarchy and when to use each</span></a><a href="../../topics/java/how-do-streams-and-lambdas-work-show-common-operations.html" class="" data-url="java/how-do-streams-and-lambdas-work-show-common-operations"><span class="num">7</span><span>How do Streams and lambdas work? Show common operations</span></a><a href="../../topics/java/explain-synchronized-volatile-and-executorservice-in-java-co.html" class="" data-url="java/explain-synchronized-volatile-and-executorservice-in-java-co"><span class="num">8</span><span>Explain synchronized, volatile and ExecutorService in Java concurrency</span></a><a href="../../topics/java/coding-reverse-a-string-check-palindrome-and-find-first-non-.html" class="active" data-url="java/coding-reverse-a-string-check-palindrome-and-find-first-non-"><span class="num">9</span><span>Coding: Reverse a string, check palindrome and find first non-repeating character</span></a><a href="../../topics/java/coding-implement-an-lru-cache.html" class="" data-url="java/coding-implement-an-lru-cache"><span class="num">10</span><span>Coding: Implement an LRU cache</span></a></nav></aside>
+        <article class="prose"><h2 id="1-reverse-a-string">1. Reverse a string</h2>
+<div class="code"><div class="code-bar"><span>java</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-java"><span class="tk-k">static</span> <span class="tk-t">String</span> reverse(<span class="tk-t">String</span> s) {
+    <span class="tk-k">return</span> <span class="tk-k">new</span> <span class="tk-t">StringBuilder</span>(s).reverse().toString();
+}
+
+<span class="tk-c">// Without library helpers – two pointers</span>
+<span class="tk-k">static</span> <span class="tk-t">String</span> reverseManual(<span class="tk-t">String</span> s) {
+    <span class="tk-k">char</span>[] c = s.toCharArray();
+    <span class="tk-k">for</span> (<span class="tk-k">int</span> i = <span class="tk-n">0</span>, j = c.length - <span class="tk-n">1</span>; i &lt; j; i++, j--) {
+        <span class="tk-k">char</span> t = c[i]; c[i] = c[j]; c[j] = t;
+    }
+    <span class="tk-k">return</span> <span class="tk-k">new</span> <span class="tk-t">String</span>(c);
+}</code></pre></div>
+<p>Time O(n), space O(n) for the char array.</p>
+<h2 id="2-palindrome-check-ignoring-case-and-punctuation">2. Palindrome check (ignoring case and punctuation)</h2>
+<div class="code"><div class="code-bar"><span>java</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-java"><span class="tk-k">static</span> <span class="tk-k">boolean</span> isPalindrome(<span class="tk-t">String</span> s) {
+    <span class="tk-k">int</span> i = <span class="tk-n">0</span>, j = s.length() - <span class="tk-n">1</span>;
+    <span class="tk-k">while</span> (i &lt; j) {
+        <span class="tk-k">while</span> (i &lt; j &amp;&amp; !<span class="tk-t">Character</span>.isLetterOrDigit(s.charAt(i))) i++;
+        <span class="tk-k">while</span> (i &lt; j &amp;&amp; !<span class="tk-t">Character</span>.isLetterOrDigit(s.charAt(j))) j--;
+        <span class="tk-k">if</span> (<span class="tk-t">Character</span>.toLowerCase(s.charAt(i++)) != <span class="tk-t">Character</span>.toLowerCase(s.charAt(j--)))
+            <span class="tk-k">return</span> <span class="tk-k">false</span>;
+    }
+    <span class="tk-k">return</span> <span class="tk-k">true</span>;
+}
+<span class="tk-c">// isPalindrome(&quot;A man, a plan, a canal: Panama&quot;) -&gt; true</span></code></pre></div>
+<p>Time O(n), <strong>space O(1)</strong> – no extra string is created.</p>
+<h2 id="3-first-non-repeating-character">3. First non-repeating character</h2>
+<div class="code"><div class="code-bar"><span>java</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-java"><span class="tk-k">static</span> <span class="tk-k">char</span> firstUnique(<span class="tk-t">String</span> s) {
+    <span class="tk-t">Map</span>&lt;<span class="tk-t">Character</span>, <span class="tk-t">Integer</span>&gt; freq = <span class="tk-k">new</span> <span class="tk-t">LinkedHashMap</span>&lt;&gt;();
+    <span class="tk-k">for</span> (<span class="tk-k">char</span> ch : s.toCharArray()) freq.merge(ch, <span class="tk-n">1</span>, <span class="tk-t">Integer</span>::sum);
+    <span class="tk-k">for</span> (<span class="tk-k">var</span> e : freq.entrySet())
+        <span class="tk-k">if</span> (e.getValue() == <span class="tk-n">1</span>) <span class="tk-k">return</span> e.getKey();
+    <span class="tk-k">throw</span> <span class="tk-k">new</span> <span class="tk-t">NoSuchElementException</span>(<span class="tk-s">&quot;no unique character&quot;</span>);
+}
+<span class="tk-c">// firstUnique(&quot;swiss&quot;) -&gt; 'w'</span></code></pre></div>
+<p><code>LinkedHashMap</code> keeps insertion order so the first entry with count 1 is the answer. O(n) time.</p>
+<blockquote class="callout"><strong>Interview tip:</strong> State the complexity and edge cases (null, empty string, Unicode surrogate pairs) before you start coding.</blockquote>
+          <div class="q-actions"><button class="btn btn-primary" id="mark-done" type="button" data-url="java/coding-reverse-a-string-check-palindrome-and-find-first-non-">✓ MARK AS COMPLETED</button><a class="btn btn-ghost" href="../../topics/java.html">ALL JAVA QUESTIONS</a></div>
+          <div class="pager"><a href="../../topics/java/explain-synchronized-volatile-and-executorservice-in-java-co.html"><small>← Previous</small><span>Explain synchronized, volatile and ExecutorService in Java concurrency</span></a><a class="next" href="../../topics/java/coding-implement-an-lru-cache.html"><small>Next →</small><span>Coding: Implement an LRU cache</span></a></div>
+        </article></div></section></main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a href="../../index.html" class="brand"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+      <p class="muted small">Detailed theory answers, hands-on coding solutions and diagrams for developers preparing for Java, Spring Boot, Angular, React, Microservices, Kafka and AWS interviews.</p></div>
+    <div><h4>Topics</h4><a href="../../topics/java.html">Java</a><a href="../../topics/spring-boot.html">Spring Boot</a><a href="../../topics/angular.html">Angular</a><a href="../../topics/react.html">React</a><a href="../../topics/microservices.html">Microservices</a><a href="../../topics/kafka.html">Kafka</a><a href="../../topics/aws.html">AWS</a></div>
+    <div><h4>Company</h4><a href="../../about.html">About Us</a><a href="../../contact.html">Contact Us</a><a href="../../search.html">Search</a><a href="../../privacy.html">Privacy Policy</a><a href="../../terms.html">Terms of Use</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 InterviewPrep Hub. All rights reserved.</span><span class="muted">Built as a fast, static site — no tracking.</span></div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

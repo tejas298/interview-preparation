@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microservices Interview Questions &amp; Answers | InterviewPrep Hub</title>
+<meta name="description" content="7 Microservices interview questions with detailed answers, code examples and diagrams. Architecture, gateways, discovery, sagas, resilience and messaging.">
+<link rel="canonical" href="https://example.com/topics/microservices.html">
+<meta property="og:title" content="Microservices Interview Questions &amp; Answers | InterviewPrep Hub"><meta property="og:description" content="7 Microservices interview questions with detailed answers, code examples and diagrams. Architecture, gateways, discovery, sagas, resilience and messaging."><meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{if(localStorage.theme==='dark'||(!localStorage.theme&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <div class="glass-panel header-bar">
+    <a href="../index.html" class="brand" aria-label="InterviewPrep Hub home"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+    <nav class="nav-desktop" aria-label="Main"><a href="../index.html" class="nav-link">Home</a><a href="../topics.html" class="nav-link">Topics</a><a href="../about.html" class="nav-link">About Us</a><a href="../search.html" class="nav-link">Search</a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
+      <a href="../contact.html" class="btn btn-primary btn-sm">CONTACT</a>
+    </nav>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+  <div class="glass-panel mobile-menu" id="mobile-menu" hidden>
+    <a href="../index.html" class="nav-link">Home</a><a href="../topics.html" class="nav-link">Topics</a><a href="../about.html" class="nav-link">About Us</a><a href="../search.html" class="nav-link">Search</a><a href="../contact.html" class="nav-link">Contact</a>
+    <button class="nav-link" id="theme-toggle-m" type="button">Toggle theme</button>
+  </div>
+</header>
+<main id="main"><section class="page-hero" style="--tc:#7c3aed"><div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../topics.html">Topics</a> / <span>Microservices</span></nav>
+      <div class="topic-hero"><div class="topic-icon big">🧩</div><div><h1>Microservices Interview Questions</h1><p class="lead">Architecture-level answers with diagrams — plus working Resilience4j, Feign and gateway configuration.</p></div></div>
+      <div class="chips" data-topic="microservices" data-total="7">
+        <button class="chip active" data-filter="all">All (7)</button><button class="chip" data-filter="theory">Theory (5)</button><button class="chip" data-filter="coding">Coding (2)</button>
+        <span class="topic-progress" data-progress></span></div>
+    </div></section>
+    <section class="section tight"><div class="container grid grid-2"><a class="card q-card reveal" href="../topics/microservices/monolith-vs-microservices-what-are-the-trade-offs-and-the-ke.html" data-type="theory" data-url="microservices/monolith-vs-microservices-what-are-the-trade-offs-and-the-ke">
+  <div class="q-top"><span class="eyebrow">Microservices</span><span class="done-mark" aria-hidden="true">✓</span></div>
+  <h3>Monolith vs microservices – what are the trade-offs and the key building blocks?</h3><p class="muted">When to split a system, what you gain, what it costs, and the core components.</p><div class="q-badges"><span class="badge theory">Theory</span><span class="badge lvl lvl-beginner">Beginner</span></div></a><a class="card q-card reveal" href="../topics/microservices/what-is-an-api-gateway-and-how-do-service-discovery-and-load.html" data-type="theory" data-url="microservices/what-is-an-api-gateway-and-how-do-service-discovery-and-load">
+  <div class="q-top"><span class="eyebrow">Microservices</span><span class="done-mark" aria-hidden="true">✓</span></div>
+  <h3>What is an API Gateway and how do service discovery and load balancing work?</h3><p class="muted">Gateway responsibilities, client-side vs server-side discovery, and Spring Cloud Gateway config.</p><div class="q-badges"><span class="badge theory">Theory</span><span class="badge lvl lvl-intermediate">Intermediate</span></div></a><a class="card q-card reveal" href="../topics/microservices/how-do-microservices-communicate-synchronous-vs-asynchronous.html" data-type="theory" data-url="microservices/how-do-microservices-communicate-synchronous-vs-asynchronous">
+  <div class="q-top"><span class="eyebrow">Microservices</span><span class="done-mark" aria-hidden="true">✓</span></div>
+  <h3>How do microservices communicate? Synchronous vs asynchronous</h3><p class="muted">REST, gRPC, message brokers, and choosing between request/response and events.</p><div class="q-badges"><span class="badge theory">Theory</span><span class="badge lvl lvl-intermediate">Intermediate</span></div></a><a class="card q-card reveal" href="../topics/microservices/explain-the-saga-pattern-and-how-to-handle-distributed-trans.html" data-type="theory" data-url="microservices/explain-the-saga-pattern-and-how-to-handle-distributed-trans">
+  <div class="q-top"><span class="eyebrow">Microservices</span><span class="done-mark" aria-hidden="true">✓</span></div>
+  <h3>Explain the Saga pattern and how to handle distributed transactions</h3><p class="muted">Why 2PC is avoided, choreography vs orchestration, and compensating transactions.</p><div class="q-badges"><span class="badge theory">Theory</span><span class="badge lvl lvl-advanced">Advanced</span></div></a><a class="card q-card reveal" href="../topics/microservices/what-is-a-circuit-breaker-and-how-do-you-implement-resilienc.html" data-type="coding" data-url="microservices/what-is-a-circuit-breaker-and-how-do-you-implement-resilienc">
+  <div class="q-top"><span class="eyebrow">Microservices</span><span class="done-mark" aria-hidden="true">✓</span></div>
+  <h3>What is a Circuit Breaker and how do you implement resilience in microservices?</h3><p class="muted">CLOSED/OPEN/HALF-OPEN states, plus a working Resilience4j example with fallback, retry and timeout.</p><div class="q-badges"><span class="badge coding"></> Coding</span><span class="badge lvl lvl-intermediate">Intermediate</span></div></a><a class="card q-card reveal" href="../topics/microservices/explain-cqrs-event-sourcing-and-the-database-per-service-pat.html" data-type="theory" data-url="microservices/explain-cqrs-event-sourcing-and-the-database-per-service-pat">
+  <div class="q-top"><span class="eyebrow">Microservices</span><span class="done-mark" aria-hidden="true">✓</span></div>
+  <h3>Explain CQRS, Event Sourcing and the Database-per-Service pattern</h3><p class="muted">Separating reads from writes, storing events as the source of truth, and data ownership.</p><div class="q-badges"><span class="badge theory">Theory</span><span class="badge lvl lvl-advanced">Advanced</span></div></a><a class="card q-card reveal" href="../topics/microservices/coding-call-another-service-with-openfeign-and-propagate-err.html" data-type="coding" data-url="microservices/coding-call-another-service-with-openfeign-and-propagate-err">
+  <div class="q-top"><span class="eyebrow">Microservices</span><span class="done-mark" aria-hidden="true">✓</span></div>
+  <h3>Coding: Call another service with OpenFeign and propagate errors</h3><p class="muted">Declarative REST client with Eureka load balancing, timeouts, fallback and error decoding.</p><div class="q-badges"><span class="badge coding"></> Coding</span><span class="badge lvl lvl-intermediate">Intermediate</span></div></a></div></section></main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a href="../index.html" class="brand"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+      <p class="muted small">Detailed theory answers, hands-on coding solutions and diagrams for developers preparing for Java, Spring Boot, Angular, React, Microservices, Kafka and AWS interviews.</p></div>
+    <div><h4>Topics</h4><a href="../topics/java.html">Java</a><a href="../topics/spring-boot.html">Spring Boot</a><a href="../topics/angular.html">Angular</a><a href="../topics/react.html">React</a><a href="../topics/microservices.html">Microservices</a><a href="../topics/kafka.html">Kafka</a><a href="../topics/aws.html">AWS</a></div>
+    <div><h4>Company</h4><a href="../about.html">About Us</a><a href="../contact.html">Contact Us</a><a href="../search.html">Search</a><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms of Use</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 InterviewPrep Hub. All rights reserved.</span><span class="muted">Built as a fast, static site — no tracking.</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

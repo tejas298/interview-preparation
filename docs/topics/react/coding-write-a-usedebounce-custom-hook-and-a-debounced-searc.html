@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding: Write a useDebounce custom hook and a debounced search – React Interview Question | InterviewPrep Hub</title>
+<meta name="description" content="A reusable hook with cleanup, used to avoid firing an API call on every keystroke.">
+<link rel="canonical" href="https://example.com/topics/react/coding-write-a-usedebounce-custom-hook-and-a-debounced-searc.html">
+<meta property="og:title" content="Coding: Write a useDebounce custom hook and a debounced search – React Interview Question | InterviewPrep Hub"><meta property="og:description" content="A reusable hook with cleanup, used to avoid firing an API call on every keystroke."><meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>try{if(localStorage.theme==='dark'||(!localStorage.theme&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-root="../../">
+<header class="site-header">
+  <div class="glass-panel header-bar">
+    <a href="../../index.html" class="brand" aria-label="InterviewPrep Hub home"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+    <nav class="nav-desktop" aria-label="Main"><a href="../../index.html" class="nav-link">Home</a><a href="../../topics.html" class="nav-link">Topics</a><a href="../../about.html" class="nav-link">About Us</a><a href="../../search.html" class="nav-link">Search</a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
+      <a href="../../contact.html" class="btn btn-primary btn-sm">CONTACT</a>
+    </nav>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+  <div class="glass-panel mobile-menu" id="mobile-menu" hidden>
+    <a href="../../index.html" class="nav-link">Home</a><a href="../../topics.html" class="nav-link">Topics</a><a href="../../about.html" class="nav-link">About Us</a><a href="../../search.html" class="nav-link">Search</a><a href="../../contact.html" class="nav-link">Contact</a>
+    <button class="nav-link" id="theme-toggle-m" type="button">Toggle theme</button>
+  </div>
+</header>
+<main id="main"><section class="page-hero compact" style="--tc:#0891b2"><div class="container">
+        <nav class="crumbs"><a href="../../index.html">Home</a> / <a href="../../topics/react.html">React</a> / <span>Q6</span></nav>
+        <div class="q-badges"><span class="badge coding"></> Coding</span><span class="badge lvl lvl-intermediate">Intermediate</span></div><h1 class="q-title">Coding: Write a useDebounce custom hook and a debounced search</h1><p class="lead">A reusable hook with cleanup, used to avoid firing an API call on every keystroke.</p></div></section>
+      <section class="section tight"><div class="container q-layout">
+        <aside class="q-side"><h4>React</h4><nav><a href="../../topics/react/what-is-the-virtual-dom-and-how-does-reconciliation-work.html" class="" data-url="react/what-is-the-virtual-dom-and-how-does-reconciliation-work"><span class="num">1</span><span>What is the Virtual DOM and how does reconciliation work?</span></a><a href="../../topics/react/explain-usestate-and-useeffect-including-the-dependency-arra.html" class="" data-url="react/explain-usestate-and-useeffect-including-the-dependency-arra"><span class="num">2</span><span>Explain useState and useEffect – including the dependency array and cleanup</span></a><a href="../../topics/react/usememo-usecallback-and-react-memo-when-should-you-use-them.html" class="" data-url="react/usememo-usecallback-and-react-memo-when-should-you-use-them"><span class="num">3</span><span>useMemo, useCallback and React.memo – when should you use them?</span></a><a href="../../topics/react/context-api-vs-redux-how-do-you-manage-state-in-react.html" class="" data-url="react/context-api-vs-redux-how-do-you-manage-state-in-react"><span class="num">4</span><span>Context API vs Redux – how do you manage state in React?</span></a><a href="../../topics/react/controlled-vs-uncontrolled-components-and-lifting-state-up.html" class="" data-url="react/controlled-vs-uncontrolled-components-and-lifting-state-up"><span class="num">5</span><span>Controlled vs uncontrolled components and lifting state up</span></a><a href="../../topics/react/coding-write-a-usedebounce-custom-hook-and-a-debounced-searc.html" class="active" data-url="react/coding-write-a-usedebounce-custom-hook-and-a-debounced-searc"><span class="num">6</span><span>Coding: Write a useDebounce custom hook and a debounced search</span></a><a href="../../topics/react/coding-fetch-data-with-a-reusable-usefetch-hook-loading-erro.html" class="" data-url="react/coding-fetch-data-with-a-reusable-usefetch-hook-loading-erro"><span class="num">7</span><span>Coding: Fetch data with a reusable useFetch hook (loading, error, cancel)</span></a></nav></aside>
+        <article class="prose"><h2 id="the-hook">The hook</h2>
+<div class="code"><div class="code-bar"><span>jsx</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-jsx"><span class="tk-k">import</span> { useEffect, useState } <span class="tk-k">from</span> <span class="tk-s">'react'</span>;
+
+<span class="tk-k">export</span> <span class="tk-k">function</span> useDebounce(value, delay = <span class="tk-n">400</span>) {
+  <span class="tk-k">const</span> [debounced, setDebounced] = useState(value);
+
+  useEffect(() =&gt; {
+    <span class="tk-k">const</span> id = setTimeout(() =&gt; setDebounced(value), delay);
+    <span class="tk-k">return</span> () =&gt; clearTimeout(id);          <span class="tk-c">// reset the timer if value changes again</span>
+  }, [value, delay]);
+
+  <span class="tk-k">return</span> debounced;
+}</code></pre></div>
+<h2 id="using-it">Using it</h2>
+<div class="code"><div class="code-bar"><span>jsx</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-jsx"><span class="tk-k">function</span> <span class="tk-t">Search</span>() {
+  <span class="tk-k">const</span> [query, setQuery] = useState(<span class="tk-s">''</span>);
+  <span class="tk-k">const</span> debounced = useDebounce(query, <span class="tk-n">400</span>);
+  <span class="tk-k">const</span> [results, setResults] = useState([]);
+
+  useEffect(() =&gt; {
+    <span class="tk-k">if</span> (debounced.length &lt; <span class="tk-n">2</span>) { setResults([]); <span class="tk-k">return</span>; }
+    <span class="tk-k">const</span> controller = <span class="tk-k">new</span> <span class="tk-t">AbortController</span>();
+
+    fetch(<span class="tk-s">`/api/search?q=${encodeURIComponent(debounced)}`</span>, { signal: controller.signal })
+      .then(r =&gt; r.json())
+      .then(setResults)
+      .<span class="tk-k">catch</span>(e =&gt; { <span class="tk-k">if</span> (e.name !== <span class="tk-s">'AbortError'</span>) console.error(e); });
+
+    <span class="tk-k">return</span> () =&gt; controller.abort();         <span class="tk-c">// cancel the in-flight request</span>
+  }, [debounced]);
+
+  <span class="tk-k">return</span> (
+    &lt;&gt;
+      &lt;input value={query} onChange={e =&gt; setQuery(e.target.value)} placeholder=<span class="tk-s">&quot;Search…&quot;</span> /&gt;
+      &lt;ul&gt;{results.map(r =&gt; &lt;li <span class="tk-k">key</span>={r.id}&gt;{r.title}&lt;/li&gt;)}&lt;/ul&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+<h2 id="why-this-design">Why this design</h2>
+<ul><li>The input stays responsive (controlled by <code>query</code>), while the <strong>API call is driven by the debounced value</strong>.</li><li>Cleanup on every change prevents the old timeout from firing.</li><li><code>AbortController</code> avoids <strong>race conditions</strong> where an older, slower response overwrites a newer one.</li></ul>
+<h2 id="related-throttle-vs-debounce">Related: throttle vs debounce</h2>
+<p><strong>Debounce</strong> waits until activity stops (search box, resize end). <strong>Throttle</strong> allows at most one call per interval (scroll handlers).</p>
+          <div class="q-actions"><button class="btn btn-primary" id="mark-done" type="button" data-url="react/coding-write-a-usedebounce-custom-hook-and-a-debounced-searc">✓ MARK AS COMPLETED</button><a class="btn btn-ghost" href="../../topics/react.html">ALL REACT QUESTIONS</a></div>
+          <div class="pager"><a href="../../topics/react/controlled-vs-uncontrolled-components-and-lifting-state-up.html"><small>← Previous</small><span>Controlled vs uncontrolled components and lifting state up</span></a><a class="next" href="../../topics/react/coding-fetch-data-with-a-reusable-usefetch-hook-loading-erro.html"><small>Next →</small><span>Coding: Fetch data with a reusable useFetch hook (loading, error, cancel)</span></a></div>
+        </article></div></section></main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a href="../../index.html" class="brand"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+      <p class="muted small">Detailed theory answers, hands-on coding solutions and diagrams for developers preparing for Java, Spring Boot, Angular, React, Microservices, Kafka and AWS interviews.</p></div>
+    <div><h4>Topics</h4><a href="../../topics/java.html">Java</a><a href="../../topics/spring-boot.html">Spring Boot</a><a href="../../topics/angular.html">Angular</a><a href="../../topics/react.html">React</a><a href="../../topics/microservices.html">Microservices</a><a href="../../topics/kafka.html">Kafka</a><a href="../../topics/aws.html">AWS</a></div>
+    <div><h4>Company</h4><a href="../../about.html">About Us</a><a href="../../contact.html">Contact Us</a><a href="../../search.html">Search</a><a href="../../privacy.html">Privacy Policy</a><a href="../../terms.html">Terms of Use</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 InterviewPrep Hub. All rights reserved.</span><span class="muted">Built as a fast, static site — no tracking.</span></div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Interview Questions &amp; Answers | InterviewPrep Hub</title>
+<meta name="description" content="10 Java interview questions with detailed answers, code examples and diagrams. Core Java, collections, JVM internals, concurrency and classic coding problems.">
+<link rel="canonical" href="https://example.com/topics/java.html">
+<meta property="og:title" content="Java Interview Questions &amp; Answers | InterviewPrep Hub"><meta property="og:description" content="10 Java interview questions with detailed answers, code examples and diagrams. Core Java, collections, JVM internals, concurrency and classic coding problems."><meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{if(localStorage.theme==='dark'||(!localStorage.theme&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <div class="glass-panel header-bar">
+    <a href="../index.html" class="brand" aria-label="InterviewPrep Hub home"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+    <nav class="nav-desktop" aria-label="Main"><a href="../index.html" class="nav-link">Home</a><a href="../topics.html" class="nav-link">Topics</a><a href="../about.html" class="nav-link">About Us</a><a href="../search.html" class="nav-link">Search</a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
+      <a href="../contact.html" class="btn btn-primary btn-sm">CONTACT</a>
+    </nav>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+  <div class="glass-panel mobile-menu" id="mobile-menu" hidden>
+    <a href="../index.html" class="nav-link">Home</a><a href="../topics.html" class="nav-link">Topics</a><a href="../about.html" class="nav-link">About Us</a><a href="../search.html" class="nav-link">Search</a><a href="../contact.html" class="nav-link">Contact</a>
+    <button class="nav-link" id="theme-toggle-m" type="button">Toggle theme</button>
+  </div>
+</header>
+<main id="main"><section class="page-hero" style="--tc:#e76f00"><div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../topics.html">Topics</a> / <span>Java</span></nav>
+      <div class="topic-hero"><div class="topic-icon big">☕</div><div><h1>Java Interview Questions</h1><p class="lead">From JVM memory and HashMap internals to streams, concurrency and the coding problems interviewers love.</p></div></div>
+      <div class="chips" data-topic="java" data-total="10">
+        <button class="chip active" data-filter="all">All (10)</button><button class="chip" data-filter="theory">Theory (7)</button><button class="chip" data-filter="coding">Coding (3)</button>
+        <span class="topic-progress" data-progress></span></div>
+    </div></section>
+    <section class="section tight"><div class="container grid grid-2"><a class="card q-card reveal" href="../topics/java/what-is-the-difference-between-jdk-jre-and-jvm.html" data-type="theory" data-url="java/what-is-the-difference-between-jdk-jre-and-jvm">
+  <div class="q-top"><span class="eyebrow">Java</span><span class="done-mark" aria-hidden="true">✓</span></div>
+  <h3>What is the difference between JDK, JRE and JVM?</h3><p class="muted">The three layers of the Java platform and how a .java file becomes a running program.</p><div class="q-badges"><span class="badge theory">Theory</span><span class="badge lvl lvl-beginner">Beginner</span></div></a><a class="card q-card reveal" href="../topics/java/explain-the-jvm-memory-model-and-how-garbage-collection-work.html" data-type="theory" data-url="java/explain-the-jvm-memory-model-and-how-garbage-collection-work">
+  <div class="q-top"><span class="eyebrow">Java</span><span class="done-mark" aria-hidden="true">✓</span></div>
+  <h3>Explain the JVM memory model and how garbage collection works</h3><p class="muted">Heap, stack, Metaspace, generations and the main garbage collectors.</p><div class="q-badges"><span class="badge theory">Theory</span><span class="badge lvl lvl-intermediate">Intermediate</span></div></a><a class="card q-card reveal" href="../topics/java/how-does-hashmap-work-internally.html" data-type="theory" data-url="java/how-does-hashmap-work-internally">
+  <div class="q-top"><span class="eyebrow">Java</span><span class="done-mark" aria-hidden="true">✓</span></div>
+  <h3>How does HashMap work internally?</h3><p class="muted">Hashing, buckets, collisions, treeification, resizing and why equals/hashCode matter.</p><div class="q-badges"><span class="badge theory">Theory</span><span class="badge lvl lvl-intermediate">Intermediate</span></div></a><a class="card q-card reveal" href="../topics/java/explain-the-equals-and-hashcode-contract.html" data-type="theory" data-url="java/explain-the-equals-and-hashcode-contract">
+  <div class="q-top"><span class="eyebrow">Java</span><span class="done-mark" aria-hidden="true">✓</span></div>
+  <h3>Explain the equals() and hashCode() contract</h3><p class="muted">The rules, what breaks when they are violated, and a correct implementation.</p><div class="q-badges"><span class="badge theory">Theory</span><span class="badge lvl lvl-beginner">Beginner</span></div></a><a class="card q-card reveal" href="../topics/java/why-is-string-immutable-and-what-is-the-string-pool.html" data-type="theory" data-url="java/why-is-string-immutable-and-what-is-the-string-pool">
+  <div class="q-top"><span class="eyebrow">Java</span><span class="done-mark" aria-hidden="true">✓</span></div>
+  <h3>Why is String immutable and what is the String pool?</h3><p class="muted">Immutability benefits, string literals vs new String(), intern() and StringBuilder.</p><div class="q-badges"><span class="badge theory">Theory</span><span class="badge lvl lvl-beginner">Beginner</span></div></a><a class="card q-card reveal" href="../topics/java/explain-the-java-collections-hierarchy-and-when-to-use-each.html" data-type="theory" data-url="java/explain-the-java-collections-hierarchy-and-when-to-use-each">
+  <div class="q-top"><span class="eyebrow">Java</span><span class="done-mark" aria-hidden="true">✓</span></div>
+  <h3>Explain the Java Collections hierarchy and when to use each</h3><p class="muted">List vs Set vs Queue vs Map and the most common implementations.</p><div class="q-badges"><span class="badge theory">Theory</span><span class="badge lvl lvl-beginner">Beginner</span></div></a><a class="card q-card reveal" href="../topics/java/how-do-streams-and-lambdas-work-show-common-operations.html" data-type="coding" data-url="java/how-do-streams-and-lambdas-work-show-common-operations">
+  <div class="q-top"><span class="eyebrow">Java</span><span class="done-mark" aria-hidden="true">✓</span></div>
+  <h3>How do Streams and lambdas work? Show common operations</h3><p class="muted">Functional interfaces, intermediate vs terminal operations and typical stream code questions.</p><div class="q-badges"><span class="badge coding"></> Coding</span><span class="badge lvl lvl-intermediate">Intermediate</span></div></a><a class="card q-card reveal" href="../topics/java/explain-synchronized-volatile-and-executorservice-in-java-co.html" data-type="theory" data-url="java/explain-synchronized-volatile-and-executorservice-in-java-co">
+  <div class="q-top"><span class="eyebrow">Java</span><span class="done-mark" aria-hidden="true">✓</span></div>
+  <h3>Explain synchronized, volatile and ExecutorService in Java concurrency</h3><p class="muted">Visibility vs atomicity, locks, thread pools and how to avoid deadlocks.</p><div class="q-badges"><span class="badge theory">Theory</span><span class="badge lvl lvl-advanced">Advanced</span></div></a><a class="card q-card reveal" href="../topics/java/coding-reverse-a-string-check-palindrome-and-find-first-non-.html" data-type="coding" data-url="java/coding-reverse-a-string-check-palindrome-and-find-first-non-">
+  <div class="q-top"><span class="eyebrow">Java</span><span class="done-mark" aria-hidden="true">✓</span></div>
+  <h3>Coding: Reverse a string, check palindrome and find first non-repeating character</h3><p class="muted">Three classic string problems with clean O(n) solutions.</p><div class="q-badges"><span class="badge coding"></> Coding</span><span class="badge lvl lvl-beginner">Beginner</span></div></a><a class="card q-card reveal" href="../topics/java/coding-implement-an-lru-cache.html" data-type="coding" data-url="java/coding-implement-an-lru-cache">
+  <div class="q-top"><span class="eyebrow">Java</span><span class="done-mark" aria-hidden="true">✓</span></div>
+  <h3>Coding: Implement an LRU cache</h3><p class="muted">Two solutions – LinkedHashMap in 10 lines, and the HashMap + doubly linked list version interviewers want.</p><div class="q-badges"><span class="badge coding"></> Coding</span><span class="badge lvl lvl-intermediate">Intermediate</span></div></a></div></section></main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a href="../index.html" class="brand"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+      <p class="muted small">Detailed theory answers, hands-on coding solutions and diagrams for developers preparing for Java, Spring Boot, Angular, React, Microservices, Kafka and AWS interviews.</p></div>
+    <div><h4>Topics</h4><a href="../topics/java.html">Java</a><a href="../topics/spring-boot.html">Spring Boot</a><a href="../topics/angular.html">Angular</a><a href="../topics/react.html">React</a><a href="../topics/microservices.html">Microservices</a><a href="../topics/kafka.html">Kafka</a><a href="../topics/aws.html">AWS</a></div>
+    <div><h4>Company</h4><a href="../about.html">About Us</a><a href="../contact.html">Contact Us</a><a href="../search.html">Search</a><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms of Use</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 InterviewPrep Hub. All rights reserved.</span><span class="muted">Built as a fast, static site — no tracking.</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

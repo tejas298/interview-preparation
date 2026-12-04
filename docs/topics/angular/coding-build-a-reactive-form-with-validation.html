@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding: Build a reactive form with validation – Angular Interview Question | InterviewPrep Hub</title>
+<meta name="description" content="FormBuilder, built-in and custom validators, cross-field validation and submit handling.">
+<link rel="canonical" href="https://example.com/topics/angular/coding-build-a-reactive-form-with-validation.html">
+<meta property="og:title" content="Coding: Build a reactive form with validation – Angular Interview Question | InterviewPrep Hub"><meta property="og:description" content="FormBuilder, built-in and custom validators, cross-field validation and submit handling."><meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>try{if(localStorage.theme==='dark'||(!localStorage.theme&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-root="../../">
+<header class="site-header">
+  <div class="glass-panel header-bar">
+    <a href="../../index.html" class="brand" aria-label="InterviewPrep Hub home"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+    <nav class="nav-desktop" aria-label="Main"><a href="../../index.html" class="nav-link">Home</a><a href="../../topics.html" class="nav-link">Topics</a><a href="../../about.html" class="nav-link">About Us</a><a href="../../search.html" class="nav-link">Search</a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
+      <a href="../../contact.html" class="btn btn-primary btn-sm">CONTACT</a>
+    </nav>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+  <div class="glass-panel mobile-menu" id="mobile-menu" hidden>
+    <a href="../../index.html" class="nav-link">Home</a><a href="../../topics.html" class="nav-link">Topics</a><a href="../../about.html" class="nav-link">About Us</a><a href="../../search.html" class="nav-link">Search</a><a href="../../contact.html" class="nav-link">Contact</a>
+    <button class="nav-link" id="theme-toggle-m" type="button">Toggle theme</button>
+  </div>
+</header>
+<main id="main"><section class="page-hero compact" style="--tc:#dd0031"><div class="container">
+        <nav class="crumbs"><a href="../../index.html">Home</a> / <a href="../../topics/angular.html">Angular</a> / <span>Q6</span></nav>
+        <div class="q-badges"><span class="badge coding"></> Coding</span><span class="badge lvl lvl-intermediate">Intermediate</span></div><h1 class="q-title">Coding: Build a reactive form with validation</h1><p class="lead">FormBuilder, built-in and custom validators, cross-field validation and submit handling.</p></div></section>
+      <section class="section tight"><div class="container q-layout">
+        <aside class="q-side"><h4>Angular</h4><nav><a href="../../topics/angular/explain-angular-data-binding-and-the-component-template-rela.html" class="" data-url="angular/explain-angular-data-binding-and-the-component-template-rela"><span class="num">1</span><span>Explain Angular data binding and the component-template relationship</span></a><a href="../../topics/angular/what-are-angular-lifecycle-hooks-and-in-what-order-do-they-r.html" class="" data-url="angular/what-are-angular-lifecycle-hooks-and-in-what-order-do-they-r"><span class="num">2</span><span>What are Angular lifecycle hooks and in what order do they run?</span></a><a href="../../topics/angular/how-does-angular-dependency-injection-work.html" class="" data-url="angular/how-does-angular-dependency-injection-work"><span class="num">3</span><span>How does Angular dependency injection work?</span></a><a href="../../topics/angular/explain-change-detection-zone-js-and-onpush.html" class="" data-url="angular/explain-change-detection-zone-js-and-onpush"><span class="num">4</span><span>Explain change detection, Zone.js and OnPush</span></a><a href="../../topics/angular/observable-vs-promise-and-when-to-use-switchmap-mergemap-con.html" class="" data-url="angular/observable-vs-promise-and-when-to-use-switchmap-mergemap-con"><span class="num">5</span><span>Observable vs Promise, and when to use switchMap, mergeMap, concatMap and exhaustMap</span></a><a href="../../topics/angular/coding-build-a-reactive-form-with-validation.html" class="active" data-url="angular/coding-build-a-reactive-form-with-validation"><span class="num">6</span><span>Coding: Build a reactive form with validation</span></a><a href="../../topics/angular/coding-create-an-http-interceptor-and-a-route-guard.html" class="" data-url="angular/coding-create-an-http-interceptor-and-a-route-guard"><span class="num">7</span><span>Coding: Create an HTTP interceptor and a route guard</span></a></nav></aside>
+        <article class="prose"><div class="code"><div class="code-bar"><span>typescript</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-typescript"><span class="tk-k">import</span> { <span class="tk-t">Component</span>, inject } <span class="tk-k">from</span> <span class="tk-s">'@angular/core'</span>;
+<span class="tk-k">import</span> { <span class="tk-t">AbstractControl</span>, <span class="tk-t">FormBuilder</span>, <span class="tk-t">ReactiveFormsModule</span>, <span class="tk-t">ValidationErrors</span>, <span class="tk-t">Validators</span> } <span class="tk-k">from</span> <span class="tk-s">'@angular/forms'</span>;
+
+<span class="tk-c">// Custom validator: no spaces allowed</span>
+<span class="tk-k">function</span> noSpaces(c: <span class="tk-t">AbstractControl</span>): <span class="tk-t">ValidationErrors</span> | <span class="tk-k">null</span> {
+  <span class="tk-k">return</span> /\s/.test(c.value ?? <span class="tk-s">''</span>) ? { hasSpaces: <span class="tk-k">true</span> } : <span class="tk-k">null</span>;
+}
+
+<span class="tk-c">// Cross-field validator applied to the group</span>
+<span class="tk-k">function</span> passwordsMatch(g: <span class="tk-t">AbstractControl</span>): <span class="tk-t">ValidationErrors</span> | <span class="tk-k">null</span> {
+  <span class="tk-k">return</span> g.get(<span class="tk-s">'password'</span>)?.value === g.get(<span class="tk-s">'confirm'</span>)?.value ? <span class="tk-k">null</span> : { mismatch: <span class="tk-k">true</span> };
+}
+
+<span class="tk-a">@Component</span>({
+  selector: <span class="tk-s">'app-register'</span>,
+  standalone: <span class="tk-k">true</span>,
+  imports: [<span class="tk-t">ReactiveFormsModule</span>],
+  template: <span class="tk-s">`
+    &lt;form [formGroup]=&quot;form&quot; (ngSubmit)=&quot;submit()&quot; novalidate&gt;
+      &lt;label&gt;Username
+        &lt;input formControlName=&quot;username&quot;&gt;
+      &lt;/label&gt;
+      @if (f.username.touched &amp;&amp; f.username.errors) {
+        &lt;small class=&quot;error&quot;&gt;
+          @if (f.username.errors['required']) { Username is required }
+          @if (f.username.errors['minlength']) { Minimum 4 characters }
+          @if (f.username.errors['hasSpaces']) { No spaces allowed }
+        &lt;/small&gt;
+      }
+
+      &lt;label&gt;Email &lt;input type=&quot;email&quot; formControlName=&quot;email&quot;&gt;&lt;/label&gt;
+      &lt;label&gt;Password &lt;input type=&quot;password&quot; formControlName=&quot;password&quot;&gt;&lt;/label&gt;
+      &lt;label&gt;Confirm &lt;input type=&quot;password&quot; formControlName=&quot;confirm&quot;&gt;&lt;/label&gt;
+      @if (form.errors?.['mismatch'] &amp;&amp; f.confirm.touched) { &lt;small class=&quot;error&quot;&gt;Passwords differ&lt;/small&gt; }
+
+      &lt;button type=&quot;submit&quot; [disabled]=&quot;form.invalid&quot;&gt;Register&lt;/button&gt;
+    &lt;/form&gt;
+  `</span>
+})
+<span class="tk-k">export</span> <span class="tk-k">class</span> <span class="tk-t">RegisterComponent</span> {
+  <span class="tk-k">private</span> fb = inject(<span class="tk-t">FormBuilder</span>);
+
+  form = <span class="tk-k">this</span>.fb.nonNullable.<span class="tk-k">group</span>({
+    username: [<span class="tk-s">''</span>, [<span class="tk-t">Validators</span>.required, <span class="tk-t">Validators</span>.minLength(<span class="tk-n">4</span>), noSpaces]],
+    email: [<span class="tk-s">''</span>, [<span class="tk-t">Validators</span>.required, <span class="tk-t">Validators</span>.email]],
+    password: [<span class="tk-s">''</span>, [<span class="tk-t">Validators</span>.required, <span class="tk-t">Validators</span>.minLength(<span class="tk-n">8</span>)]],
+    confirm: [<span class="tk-s">''</span>, <span class="tk-t">Validators</span>.required],
+  }, { validators: passwordsMatch });
+
+  get f() { <span class="tk-k">return</span> <span class="tk-k">this</span>.form.controls; }
+
+  submit() {
+    <span class="tk-k">if</span> (<span class="tk-k">this</span>.form.invalid) { <span class="tk-k">this</span>.form.markAllAsTouched(); <span class="tk-k">return</span>; }
+    console.log(<span class="tk-k">this</span>.form.getRawValue());     <span class="tk-c">// send to API</span>
+  }
+}</code></pre></div>
+<h2 id="key-points">Key points</h2>
+<ul><li><strong>Reactive forms</strong> (model in the class, testable, scalable) vs <strong>template-driven</strong> (<code>ngModel</code>, simple forms).</li><li><code>FormControl</code> = one field, <code>FormGroup</code> = object, <code>FormArray</code> = dynamic list.</li><li>Async validators (e.g. &quot;is username taken?&quot;) return an observable and run only after sync validators pass.</li><li><code>valueChanges</code> and <code>statusChanges</code> are observables for reacting to input.</li></ul>
+          <div class="q-actions"><button class="btn btn-primary" id="mark-done" type="button" data-url="angular/coding-build-a-reactive-form-with-validation">✓ MARK AS COMPLETED</button><a class="btn btn-ghost" href="../../topics/angular.html">ALL ANGULAR QUESTIONS</a></div>
+          <div class="pager"><a href="../../topics/angular/observable-vs-promise-and-when-to-use-switchmap-mergemap-con.html"><small>← Previous</small><span>Observable vs Promise, and when to use switchMap, mergeMap, concatMap and exhaustMap</span></a><a class="next" href="../../topics/angular/coding-create-an-http-interceptor-and-a-route-guard.html"><small>Next →</small><span>Coding: Create an HTTP interceptor and a route guard</span></a></div>
+        </article></div></section></main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a href="../../index.html" class="brand"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+      <p class="muted small">Detailed theory answers, hands-on coding solutions and diagrams for developers preparing for Java, Spring Boot, Angular, React, Microservices, Kafka and AWS interviews.</p></div>
+    <div><h4>Topics</h4><a href="../../topics/java.html">Java</a><a href="../../topics/spring-boot.html">Spring Boot</a><a href="../../topics/angular.html">Angular</a><a href="../../topics/react.html">React</a><a href="../../topics/microservices.html">Microservices</a><a href="../../topics/kafka.html">Kafka</a><a href="../../topics/aws.html">AWS</a></div>
+    <div><h4>Company</h4><a href="../../about.html">About Us</a><a href="../../contact.html">Contact Us</a><a href="../../search.html">Search</a><a href="../../privacy.html">Privacy Policy</a><a href="../../terms.html">Terms of Use</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 InterviewPrep Hub. All rights reserved.</span><span class="muted">Built as a fast, static site — no tracking.</span></div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How do Streams and lambdas work? Show common operations – Java Interview Question | InterviewPrep Hub</title>
+<meta name="description" content="Functional interfaces, intermediate vs terminal operations and typical stream code questions.">
+<link rel="canonical" href="https://example.com/topics/java/how-do-streams-and-lambdas-work-show-common-operations.html">
+<meta property="og:title" content="How do Streams and lambdas work? Show common operations – Java Interview Question | InterviewPrep Hub"><meta property="og:description" content="Functional interfaces, intermediate vs terminal operations and typical stream code questions."><meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>try{if(localStorage.theme==='dark'||(!localStorage.theme&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-root="../../">
+<header class="site-header">
+  <div class="glass-panel header-bar">
+    <a href="../../index.html" class="brand" aria-label="InterviewPrep Hub home"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+    <nav class="nav-desktop" aria-label="Main"><a href="../../index.html" class="nav-link">Home</a><a href="../../topics.html" class="nav-link">Topics</a><a href="../../about.html" class="nav-link">About Us</a><a href="../../search.html" class="nav-link">Search</a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
+      <a href="../../contact.html" class="btn btn-primary btn-sm">CONTACT</a>
+    </nav>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+  <div class="glass-panel mobile-menu" id="mobile-menu" hidden>
+    <a href="../../index.html" class="nav-link">Home</a><a href="../../topics.html" class="nav-link">Topics</a><a href="../../about.html" class="nav-link">About Us</a><a href="../../search.html" class="nav-link">Search</a><a href="../../contact.html" class="nav-link">Contact</a>
+    <button class="nav-link" id="theme-toggle-m" type="button">Toggle theme</button>
+  </div>
+</header>
+<main id="main"><section class="page-hero compact" style="--tc:#e76f00"><div class="container">
+        <nav class="crumbs"><a href="../../index.html">Home</a> / <a href="../../topics/java.html">Java</a> / <span>Q7</span></nav>
+        <div class="q-badges"><span class="badge coding"></> Coding</span><span class="badge lvl lvl-intermediate">Intermediate</span></div><h1 class="q-title">How do Streams and lambdas work? Show common operations</h1><p class="lead">Functional interfaces, intermediate vs terminal operations and typical stream code questions.</p></div></section>
+      <section class="section tight"><div class="container q-layout">
+        <aside class="q-side"><h4>Java</h4><nav><a href="../../topics/java/what-is-the-difference-between-jdk-jre-and-jvm.html" class="" data-url="java/what-is-the-difference-between-jdk-jre-and-jvm"><span class="num">1</span><span>What is the difference between JDK, JRE and JVM?</span></a><a href="../../topics/java/explain-the-jvm-memory-model-and-how-garbage-collection-work.html" class="" data-url="java/explain-the-jvm-memory-model-and-how-garbage-collection-work"><span class="num">2</span><span>Explain the JVM memory model and how garbage collection works</span></a><a href="../../topics/java/how-does-hashmap-work-internally.html" class="" data-url="java/how-does-hashmap-work-internally"><span class="num">3</span><span>How does HashMap work internally?</span></a><a href="../../topics/java/explain-the-equals-and-hashcode-contract.html" class="" data-url="java/explain-the-equals-and-hashcode-contract"><span class="num">4</span><span>Explain the equals() and hashCode() contract</span></a><a href="../../topics/java/why-is-string-immutable-and-what-is-the-string-pool.html" class="" data-url="java/why-is-string-immutable-and-what-is-the-string-pool"><span class="num">5</span><span>Why is String immutable and what is the String pool?</span></a><a href="../../topics/java/explain-the-java-collections-hierarchy-and-when-to-use-each.html" class="" data-url="java/explain-the-java-collections-hierarchy-and-when-to-use-each"><span class="num">6</span><span>Explain the Java Collections hierarchy and when to use each</span></a><a href="../../topics/java/how-do-streams-and-lambdas-work-show-common-operations.html" class="active" data-url="java/how-do-streams-and-lambdas-work-show-common-operations"><span class="num">7</span><span>How do Streams and lambdas work? Show common operations</span></a><a href="../../topics/java/explain-synchronized-volatile-and-executorservice-in-java-co.html" class="" data-url="java/explain-synchronized-volatile-and-executorservice-in-java-co"><span class="num">8</span><span>Explain synchronized, volatile and ExecutorService in Java concurrency</span></a><a href="../../topics/java/coding-reverse-a-string-check-palindrome-and-find-first-non-.html" class="" data-url="java/coding-reverse-a-string-check-palindrome-and-find-first-non-"><span class="num">9</span><span>Coding: Reverse a string, check palindrome and find first non-repeating character</span></a><a href="../../topics/java/coding-implement-an-lru-cache.html" class="" data-url="java/coding-implement-an-lru-cache"><span class="num">10</span><span>Coding: Implement an LRU cache</span></a></nav></aside>
+        <article class="prose"><h2 id="lambdas-and-functional-interfaces">Lambdas and functional interfaces</h2>
+<p>A lambda is a concise implementation of a <strong>functional interface</strong> (one abstract method): <code>Predicate&lt;T&gt;</code>, <code>Function&lt;T,R&gt;</code>, <code>Consumer&lt;T&gt;</code>, <code>Supplier&lt;T&gt;</code>, <code>BiFunction</code>, <code>UnaryOperator</code>.</p>
+<div class="code"><div class="code-bar"><span>java</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-java"><span class="tk-t">Predicate</span>&lt;<span class="tk-t">String</span>&gt; isEmpty = s -&gt; s.isEmpty();
+<span class="tk-t">Function</span>&lt;<span class="tk-t">String</span>, <span class="tk-t">Integer</span>&gt; length = <span class="tk-t">String</span>::length;   <span class="tk-c">// method reference</span></code></pre></div>
+<h2 id="stream-pipeline">Stream pipeline</h2>
+<p>A stream = <strong>source → intermediate operations (lazy) → terminal operation</strong>. Nothing runs until the terminal operation is called.</p>
+<div class="code"><div class="code-bar"><span>java</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-java"><span class="tk-k">record</span> <span class="tk-t">Employee</span>(<span class="tk-t">String</span> name, <span class="tk-t">String</span> dept, <span class="tk-k">double</span> salary) {}
+
+<span class="tk-t">List</span>&lt;<span class="tk-t">Employee</span>&gt; emps = <span class="tk-t">List</span>.<span class="tk-k">of</span>(
+    <span class="tk-k">new</span> <span class="tk-t">Employee</span>(<span class="tk-s">&quot;Asha&quot;</span>, <span class="tk-s">&quot;IT&quot;</span>, <span class="tk-n">90_000</span>),
+    <span class="tk-k">new</span> <span class="tk-t">Employee</span>(<span class="tk-s">&quot;Ravi&quot;</span>, <span class="tk-s">&quot;IT&quot;</span>, <span class="tk-n">75_000</span>),
+    <span class="tk-k">new</span> <span class="tk-t">Employee</span>(<span class="tk-s">&quot;Meera&quot;</span>, <span class="tk-s">&quot;HR&quot;</span>, <span class="tk-n">60_000</span>),
+    <span class="tk-k">new</span> <span class="tk-t">Employee</span>(<span class="tk-s">&quot;John&quot;</span>, <span class="tk-s">&quot;HR&quot;</span>, <span class="tk-n">65_000</span>));
+
+<span class="tk-c">// 1. Names of IT employees earning &gt; 80k, sorted</span>
+<span class="tk-t">List</span>&lt;<span class="tk-t">String</span>&gt; names = emps.stream()
+    .filter(e -&gt; e.dept().equals(<span class="tk-s">&quot;IT&quot;</span>) &amp;&amp; e.salary() &gt; <span class="tk-n">80_000</span>)
+    .map(<span class="tk-t">Employee</span>::name)
+    .sorted()
+    .toList();
+
+<span class="tk-c">// 2. Average salary per department</span>
+<span class="tk-t">Map</span>&lt;<span class="tk-t">String</span>, <span class="tk-t">Double</span>&gt; avg = emps.stream()
+    .collect(<span class="tk-t">Collectors</span>.groupingBy(<span class="tk-t">Employee</span>::dept,
+             <span class="tk-t">Collectors</span>.averagingDouble(<span class="tk-t">Employee</span>::salary)));
+
+<span class="tk-c">// 3. Highest paid employee</span>
+<span class="tk-t">Optional</span>&lt;<span class="tk-t">Employee</span>&gt; top = emps.stream()
+    .max(<span class="tk-t">Comparator</span>.comparingDouble(<span class="tk-t">Employee</span>::salary));
+
+<span class="tk-c">// 4. Second highest salary</span>
+<span class="tk-k">double</span> second = emps.stream()
+    .map(<span class="tk-t">Employee</span>::salary).distinct()
+    .sorted(<span class="tk-t">Comparator</span>.reverseOrder())
+    .skip(<span class="tk-n">1</span>).findFirst().orElseThrow();</code></pre></div>
+<h2 id="map-vs-flatmap">map vs flatMap</h2>
+<p><code>map</code> transforms 1 → 1; <code>flatMap</code> transforms 1 → many and flattens: <code>lists.stream().flatMap(List::stream)</code>.</p>
+<h2 id="gotchas">Gotchas</h2>
+<ul><li>Streams are <strong>single use</strong>.</li><li>Avoid side effects in lambdas; don't mutate shared state in <code>parallelStream()</code>.</li><li>Parallel streams use the common ForkJoinPool — only worthwhile for large, CPU-bound, stateless work.</li></ul>
+          <div class="q-actions"><button class="btn btn-primary" id="mark-done" type="button" data-url="java/how-do-streams-and-lambdas-work-show-common-operations">✓ MARK AS COMPLETED</button><a class="btn btn-ghost" href="../../topics/java.html">ALL JAVA QUESTIONS</a></div>
+          <div class="pager"><a href="../../topics/java/explain-the-java-collections-hierarchy-and-when-to-use-each.html"><small>← Previous</small><span>Explain the Java Collections hierarchy and when to use each</span></a><a class="next" href="../../topics/java/explain-synchronized-volatile-and-executorservice-in-java-co.html"><small>Next →</small><span>Explain synchronized, volatile and ExecutorService in Java concurrency</span></a></div>
+        </article></div></section></main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a href="../../index.html" class="brand"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+      <p class="muted small">Detailed theory answers, hands-on coding solutions and diagrams for developers preparing for Java, Spring Boot, Angular, React, Microservices, Kafka and AWS interviews.</p></div>
+    <div><h4>Topics</h4><a href="../../topics/java.html">Java</a><a href="../../topics/spring-boot.html">Spring Boot</a><a href="../../topics/angular.html">Angular</a><a href="../../topics/react.html">React</a><a href="../../topics/microservices.html">Microservices</a><a href="../../topics/kafka.html">Kafka</a><a href="../../topics/aws.html">AWS</a></div>
+    <div><h4>Company</h4><a href="../../about.html">About Us</a><a href="../../contact.html">Contact Us</a><a href="../../search.html">Search</a><a href="../../privacy.html">Privacy Policy</a><a href="../../terms.html">Terms of Use</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 InterviewPrep Hub. All rights reserved.</span><span class="muted">Built as a fast, static site — no tracking.</span></div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

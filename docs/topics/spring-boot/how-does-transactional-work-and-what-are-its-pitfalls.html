@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How does @Transactional work and what are its pitfalls? – Spring Boot Interview Question | InterviewPrep Hub</title>
+<meta name="description" content="Proxies, propagation, rollback rules and the self-invocation trap.">
+<link rel="canonical" href="https://example.com/topics/spring-boot/how-does-transactional-work-and-what-are-its-pitfalls.html">
+<meta property="og:title" content="How does @Transactional work and what are its pitfalls? – Spring Boot Interview Question | InterviewPrep Hub"><meta property="og:description" content="Proxies, propagation, rollback rules and the self-invocation trap."><meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>try{if(localStorage.theme==='dark'||(!localStorage.theme&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-root="../../">
+<header class="site-header">
+  <div class="glass-panel header-bar">
+    <a href="../../index.html" class="brand" aria-label="InterviewPrep Hub home"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+    <nav class="nav-desktop" aria-label="Main"><a href="../../index.html" class="nav-link">Home</a><a href="../../topics.html" class="nav-link">Topics</a><a href="../../about.html" class="nav-link">About Us</a><a href="../../search.html" class="nav-link">Search</a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
+      <a href="../../contact.html" class="btn btn-primary btn-sm">CONTACT</a>
+    </nav>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+  <div class="glass-panel mobile-menu" id="mobile-menu" hidden>
+    <a href="../../index.html" class="nav-link">Home</a><a href="../../topics.html" class="nav-link">Topics</a><a href="../../about.html" class="nav-link">About Us</a><a href="../../search.html" class="nav-link">Search</a><a href="../../contact.html" class="nav-link">Contact</a>
+    <button class="nav-link" id="theme-toggle-m" type="button">Toggle theme</button>
+  </div>
+</header>
+<main id="main"><section class="page-hero compact" style="--tc:#16a34a"><div class="container">
+        <nav class="crumbs"><a href="../../index.html">Home</a> / <a href="../../topics/spring-boot.html">Spring Boot</a> / <span>Q6</span></nav>
+        <div class="q-badges"><span class="badge theory">Theory</span><span class="badge lvl lvl-advanced">Advanced</span></div><h1 class="q-title">How does @Transactional work and what are its pitfalls?</h1><p class="lead">Proxies, propagation, rollback rules and the self-invocation trap.</p></div></section>
+      <section class="section tight"><div class="container q-layout">
+        <aside class="q-side"><h4>Spring Boot</h4><nav><a href="../../topics/spring-boot/how-does-spring-boot-auto-configuration-work.html" class="" data-url="spring-boot/how-does-spring-boot-auto-configuration-work"><span class="num">1</span><span>How does Spring Boot auto-configuration work?</span></a><a href="../../topics/spring-boot/walk-through-the-lifecycle-of-an-http-request-in-spring-boot.html" class="" data-url="spring-boot/walk-through-the-lifecycle-of-an-http-request-in-spring-boot"><span class="num">2</span><span>Walk through the lifecycle of an HTTP request in Spring Boot</span></a><a href="../../topics/spring-boot/explain-inversion-of-control-dependency-injection-and-bean-s.html" class="" data-url="spring-boot/explain-inversion-of-control-dependency-injection-and-bean-s"><span class="num">3</span><span>Explain Inversion of Control, Dependency Injection and bean scopes</span></a><a href="../../topics/spring-boot/coding-build-a-rest-api-with-validation-and-global-exception.html" class="" data-url="spring-boot/coding-build-a-rest-api-with-validation-and-global-exception"><span class="num">4</span><span>Coding: Build a REST API with validation and global exception handling</span></a><a href="../../topics/spring-boot/what-is-the-n-1-problem-in-spring-data-jpa-and-how-do-you-fi.html" class="" data-url="spring-boot/what-is-the-n-1-problem-in-spring-data-jpa-and-how-do-you-fi"><span class="num">5</span><span>What is the N+1 problem in Spring Data JPA and how do you fix it?</span></a><a href="../../topics/spring-boot/how-does-transactional-work-and-what-are-its-pitfalls.html" class="active" data-url="spring-boot/how-does-transactional-work-and-what-are-its-pitfalls"><span class="num">6</span><span>How does @Transactional work and what are its pitfalls?</span></a><a href="../../topics/spring-boot/how-do-you-manage-configuration-with-profiles-and-applicatio.html" class="" data-url="spring-boot/how-do-you-manage-configuration-with-profiles-and-applicatio"><span class="num">7</span><span>How do you manage configuration with profiles and application.yml?</span></a><a href="../../topics/spring-boot/what-is-spring-boot-actuator-and-how-do-you-secure-a-rest-ap.html" class="" data-url="spring-boot/what-is-spring-boot-actuator-and-how-do-you-secure-a-rest-ap"><span class="num">8</span><span>What is Spring Boot Actuator and how do you secure a REST API with JWT?</span></a></nav></aside>
+        <article class="prose"><h2 id="how-it-works">How it works</h2>
+<p>Spring wraps your bean in an <strong>AOP proxy</strong>. When a method annotated with <code>@Transactional</code> is called <em>through the proxy</em>, the interceptor opens a transaction (via <code>PlatformTransactionManager</code>), calls your method, then <strong>commits</strong>, or <strong>rolls back</strong> on exception.</p>
+<h2 id="propagation-most-common">Propagation (most common)</h2>
+<div class="table-wrap"><table><thead><tr><th>Propagation</th><th>Behaviour</th></tr></thead><tbody><tr><td><code>REQUIRED</code> (default)</td><td>Join the existing transaction, or start one</td></tr><tr><td><code>REQUIRES_NEW</code></td><td>Suspend the current one and start an independent transaction (e.g. audit log that must persist even on failure)</td></tr><tr><td><code>SUPPORTS</code> / <code>NOT_SUPPORTED</code> / <code>NEVER</code></td><td>Optional / suspend / error if a tx exists</td></tr><tr><td><code>MANDATORY</code></td><td>Must already be inside a transaction</td></tr><tr><td><code>NESTED</code></td><td>Savepoint inside the current transaction</td></tr></tbody></table></div>
+<h2 id="isolation-levels">Isolation levels</h2>
+<p><code>READ_COMMITTED</code> (typical default) prevents dirty reads; <code>REPEATABLE_READ</code> also prevents non-repeatable reads; <code>SERIALIZABLE</code> prevents phantom reads at a high cost.</p>
+<h2 id="pitfalls-interviewers-love">Pitfalls interviewers love</h2>
+<ol><li><strong>Self-invocation</strong> – calling <code>this.otherTxMethod()</code> inside the same class bypasses the proxy, so the annotation is ignored. Fix: move the method to another bean.</li><li><strong>Private/final methods</strong> – proxies can't intercept them. Use <code>public</code> methods.</li><li><strong>Checked exceptions don't roll back</strong> by default – only <code>RuntimeException</code> and <code>Error</code>. Use <code>@Transactional(rollbackFor = Exception.class)</code>.</li><li><strong>Swallowed exceptions</strong> – catching the exception inside the method means the proxy never sees it, so it commits.</li><li><strong>LazyInitializationException</strong> – accessing lazy associations after the transaction (and session) ended. Fetch what you need inside the transaction or use DTOs.</li><li><strong>Long transactions</strong> – don't call remote HTTP services inside a transaction; it holds DB connections.</li><li>Use <code>@Transactional(readOnly = true)</code> for queries – enables optimisations.</li></ol>
+          <div class="q-actions"><button class="btn btn-primary" id="mark-done" type="button" data-url="spring-boot/how-does-transactional-work-and-what-are-its-pitfalls">✓ MARK AS COMPLETED</button><a class="btn btn-ghost" href="../../topics/spring-boot.html">ALL SPRING BOOT QUESTIONS</a></div>
+          <div class="pager"><a href="../../topics/spring-boot/what-is-the-n-1-problem-in-spring-data-jpa-and-how-do-you-fi.html"><small>← Previous</small><span>What is the N+1 problem in Spring Data JPA and how do you fix it?</span></a><a class="next" href="../../topics/spring-boot/how-do-you-manage-configuration-with-profiles-and-applicatio.html"><small>Next →</small><span>How do you manage configuration with profiles and application.yml?</span></a></div>
+        </article></div></section></main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a href="../../index.html" class="brand"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+      <p class="muted small">Detailed theory answers, hands-on coding solutions and diagrams for developers preparing for Java, Spring Boot, Angular, React, Microservices, Kafka and AWS interviews.</p></div>
+    <div><h4>Topics</h4><a href="../../topics/java.html">Java</a><a href="../../topics/spring-boot.html">Spring Boot</a><a href="../../topics/angular.html">Angular</a><a href="../../topics/react.html">React</a><a href="../../topics/microservices.html">Microservices</a><a href="../../topics/kafka.html">Kafka</a><a href="../../topics/aws.html">AWS</a></div>
+    <div><h4>Company</h4><a href="../../about.html">About Us</a><a href="../../contact.html">Contact Us</a><a href="../../search.html">Search</a><a href="../../privacy.html">Privacy Policy</a><a href="../../terms.html">Terms of Use</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 InterviewPrep Hub. All rights reserved.</span><span class="muted">Built as a fast, static site — no tracking.</span></div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Us | InterviewPrep Hub</title>
+<meta name="description" content="Contact InterviewPrep Hub — suggest a topic, report a mistake or say hello.">
+<link rel="canonical" href="https://example.com/contact.html">
+<meta property="og:title" content="Contact Us | InterviewPrep Hub"><meta property="og:description" content="Contact InterviewPrep Hub — suggest a topic, report a mistake or say hello."><meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{if(localStorage.theme==='dark'||(!localStorage.theme&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-root="">
+<header class="site-header">
+  <div class="glass-panel header-bar">
+    <a href="index.html" class="brand" aria-label="InterviewPrep Hub home"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+    <nav class="nav-desktop" aria-label="Main"><a href="index.html" class="nav-link">Home</a><a href="topics.html" class="nav-link">Topics</a><a href="about.html" class="nav-link">About Us</a><a href="search.html" class="nav-link">Search</a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
+      <a href="contact.html" class="btn btn-primary btn-sm">CONTACT</a>
+    </nav>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+  <div class="glass-panel mobile-menu" id="mobile-menu" hidden>
+    <a href="index.html" class="nav-link">Home</a><a href="topics.html" class="nav-link">Topics</a><a href="about.html" class="nav-link">About Us</a><a href="search.html" class="nav-link">Search</a><a href="contact.html" class="nav-link">Contact</a>
+    <button class="nav-link" id="theme-toggle-m" type="button">Toggle theme</button>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="container"><span class="eyebrow">Contact Us</span><h1>Let's talk.</h1><p class="lead">Suggest a topic, report an error in an answer, or just tell us what helped you land the job.</p></div></section>
+<section class="section tight"><div class="container contact-grid">
+  <form class="card contact-form" id="contact-form" action="mailto:hello@example.com" method="POST" enctype="text/plain" data-mailto="hello@example.com">
+    <label>Name<input name="name" required autocomplete="name" placeholder="Your name"></label>
+    <label>Email<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
+    <label>Subject<select name="subject"><option>Suggest a topic / question</option><option>Report a mistake</option><option>Feedback</option><option>Other</option></select></label>
+    <label>Message<textarea name="message" rows="6" required placeholder="How can we help?"></textarea></label>
+    <button class="btn btn-primary" type="submit">SEND MESSAGE</button>
+    <p class="muted small" id="form-note">This opens your email app with the message pre-filled.</p>
+  </form>
+  <div class="contact-info">
+    <div class="card"><h3>Email</h3><p class="muted"><a href="mailto:hello@example.com">hello@example.com</a></p></div>
+    <div class="card"><h3>Response time</h3><p class="muted">We read every message and usually reply within 2–3 working days.</p></div>
+    <div class="card"><h3>Corrections</h3><p class="muted">Quote the question title and what you believe is wrong. We fix verified errors quickly.</p></div>
+  </div></div></section></main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a href="index.html" class="brand"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+      <p class="muted small">Detailed theory answers, hands-on coding solutions and diagrams for developers preparing for Java, Spring Boot, Angular, React, Microservices, Kafka and AWS interviews.</p></div>
+    <div><h4>Topics</h4><a href="topics/java.html">Java</a><a href="topics/spring-boot.html">Spring Boot</a><a href="topics/angular.html">Angular</a><a href="topics/react.html">React</a><a href="topics/microservices.html">Microservices</a><a href="topics/kafka.html">Kafka</a><a href="topics/aws.html">AWS</a></div>
+    <div><h4>Company</h4><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="search.html">Search</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 InterviewPrep Hub. All rights reserved.</span><span class="muted">Built as a fast, static site — no tracking.</span></div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding: Kafka producer and consumer with Spring Boot (spring-kafka) – Kafka Interview Question | InterviewPrep Hub</title>
+<meta name="description" content="Configuration, KafkaTemplate, @KafkaListener, manual acks, retries and a dead-letter topic.">
+<link rel="canonical" href="https://example.com/topics/kafka/coding-kafka-producer-and-consumer-with-spring-boot-spring-k.html">
+<meta property="og:title" content="Coding: Kafka producer and consumer with Spring Boot (spring-kafka) – Kafka Interview Question | InterviewPrep Hub"><meta property="og:description" content="Configuration, KafkaTemplate, @KafkaListener, manual acks, retries and a dead-letter topic."><meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>try{if(localStorage.theme==='dark'||(!localStorage.theme&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-root="../../">
+<header class="site-header">
+  <div class="glass-panel header-bar">
+    <a href="../../index.html" class="brand" aria-label="InterviewPrep Hub home"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+    <nav class="nav-desktop" aria-label="Main"><a href="../../index.html" class="nav-link">Home</a><a href="../../topics.html" class="nav-link">Topics</a><a href="../../about.html" class="nav-link">About Us</a><a href="../../search.html" class="nav-link">Search</a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
+      <a href="../../contact.html" class="btn btn-primary btn-sm">CONTACT</a>
+    </nav>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+  <div class="glass-panel mobile-menu" id="mobile-menu" hidden>
+    <a href="../../index.html" class="nav-link">Home</a><a href="../../topics.html" class="nav-link">Topics</a><a href="../../about.html" class="nav-link">About Us</a><a href="../../search.html" class="nav-link">Search</a><a href="../../contact.html" class="nav-link">Contact</a>
+    <button class="nav-link" id="theme-toggle-m" type="button">Toggle theme</button>
+  </div>
+</header>
+<main id="main"><section class="page-hero compact" style="--tc:#475569"><div class="container">
+        <nav class="crumbs"><a href="../../index.html">Home</a> / <a href="../../topics/kafka.html">Kafka</a> / <span>Q4</span></nav>
+        <div class="q-badges"><span class="badge coding"></> Coding</span><span class="badge lvl lvl-intermediate">Intermediate</span></div><h1 class="q-title">Coding: Kafka producer and consumer with Spring Boot (spring-kafka)</h1><p class="lead">Configuration, KafkaTemplate, @KafkaListener, manual acks, retries and a dead-letter topic.</p></div></section>
+      <section class="section tight"><div class="container q-layout">
+        <aside class="q-side"><h4>Kafka</h4><nav><a href="../../topics/kafka/what-is-apache-kafka-and-how-is-its-architecture-organised.html" class="" data-url="kafka/what-is-apache-kafka-and-how-is-its-architecture-organised"><span class="num">1</span><span>What is Apache Kafka and how is its architecture organised?</span></a><a href="../../topics/kafka/explain-partitions-consumer-groups-and-rebalancing.html" class="" data-url="kafka/explain-partitions-consumer-groups-and-rebalancing"><span class="num">2</span><span>Explain partitions, consumer groups and rebalancing</span></a><a href="../../topics/kafka/kafka-delivery-semantics-at-most-once-at-least-once-and-exac.html" class="" data-url="kafka/kafka-delivery-semantics-at-most-once-at-least-once-and-exac"><span class="num">3</span><span>Kafka delivery semantics: at-most-once, at-least-once and exactly-once</span></a><a href="../../topics/kafka/coding-kafka-producer-and-consumer-with-spring-boot-spring-k.html" class="active" data-url="kafka/coding-kafka-producer-and-consumer-with-spring-boot-spring-k"><span class="num">4</span><span>Coding: Kafka producer and consumer with Spring Boot (spring-kafka)</span></a><a href="../../topics/kafka/kafka-vs-rabbitmq-vs-sqs-when-would-you-choose-each.html" class="" data-url="kafka/kafka-vs-rabbitmq-vs-sqs-when-would-you-choose-each"><span class="num">5</span><span>Kafka vs RabbitMQ vs SQS – when would you choose each?</span></a></nav></aside>
+        <article class="prose"><h2 id="application-yml">application.yml</h2>
+<div class="code"><div class="code-bar"><span>yaml</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-yaml">spring:
+  kafka:
+    bootstrap-servers: localhost:<span class="tk-n">9092</span>
+    producer:
+      <span class="tk-k">key</span>-serializer: org.apache.kafka.common.serialization.<span class="tk-t">StringSerializer</span>
+      value-serializer: org.springframework.kafka.support.serializer.<span class="tk-t">JsonSerializer</span>
+      acks: all
+      properties:
+        enable.idempotence: <span class="tk-k">true</span>
+    consumer:
+      <span class="tk-k">group</span>-id: notification-service
+      auto-offset-reset: earliest
+      enable-auto-commit: <span class="tk-k">false</span>
+      <span class="tk-k">key</span>-deserializer: org.apache.kafka.common.serialization.<span class="tk-t">StringDeserializer</span>
+      value-deserializer: org.springframework.kafka.support.serializer.<span class="tk-t">JsonDeserializer</span>
+      properties:
+        spring.json.trusted.packages: com.example.events
+    listener:
+      ack-mode: manual</code></pre></div>
+<h2 id="event-and-topic">Event and topic</h2>
+<div class="code"><div class="code-bar"><span>java</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-java"><span class="tk-k">public</span> <span class="tk-k">record</span> <span class="tk-t">OrderCreated</span>(<span class="tk-t">String</span> orderId, <span class="tk-t">String</span> customerId, <span class="tk-k">double</span> amount) {}
+
+<span class="tk-a">@Configuration</span>
+<span class="tk-k">public</span> <span class="tk-k">class</span> <span class="tk-t">KafkaTopics</span> {
+    <span class="tk-a">@Bean</span> <span class="tk-t">NewTopic</span> orders() {
+        <span class="tk-k">return</span> <span class="tk-t">TopicBuilder</span>.name(<span class="tk-s">&quot;orders&quot;</span>).partitions(<span class="tk-n">6</span>).replicas(<span class="tk-n">3</span>).build();
+    }
+}</code></pre></div>
+<h2 id="producer">Producer</h2>
+<div class="code"><div class="code-bar"><span>java</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-java"><span class="tk-a">@Service</span>
+<span class="tk-a">@RequiredArgsConstructor</span>
+<span class="tk-a">@Slf4j</span>
+<span class="tk-k">public</span> <span class="tk-k">class</span> <span class="tk-t">OrderEventPublisher</span> {
+    <span class="tk-k">private</span> <span class="tk-k">final</span> <span class="tk-t">KafkaTemplate</span>&lt;<span class="tk-t">String</span>, <span class="tk-t">OrderCreated</span>&gt; kafka;
+
+    <span class="tk-k">public</span> <span class="tk-k">void</span> publish(<span class="tk-t">OrderCreated</span> event) {
+        <span class="tk-c">// key = orderId → all events of one order go to the same partition (ordering)</span>
+        kafka.send(<span class="tk-s">&quot;orders&quot;</span>, event.orderId(), event)
+             .whenComplete((result, ex) -&gt; {
+                 <span class="tk-k">if</span> (ex != <span class="tk-k">null</span>) log.error(<span class="tk-s">&quot;Publish failed for {}&quot;</span>, event.orderId(), ex);
+                 <span class="tk-k">else</span> log.info(<span class="tk-s">&quot;Sent to partition {} offset {}&quot;</span>,
+                         result.getRecordMetadata().partition(), result.getRecordMetadata().offset());
+             });
+    }
+}</code></pre></div>
+<h2 id="consumer-with-manual-acknowledgement">Consumer with manual acknowledgement</h2>
+<div class="code"><div class="code-bar"><span>java</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-java"><span class="tk-a">@Component</span>
+<span class="tk-a">@Slf4j</span>
+<span class="tk-k">public</span> <span class="tk-k">class</span> <span class="tk-t">OrderListener</span> {
+
+    <span class="tk-a">@KafkaListener</span>(topics = <span class="tk-s">&quot;orders&quot;</span>, groupId = <span class="tk-s">&quot;notification-service&quot;</span>, concurrency = <span class="tk-s">&quot;3&quot;</span>)
+    <span class="tk-k">public</span> <span class="tk-k">void</span> onOrder(<span class="tk-t">OrderCreated</span> event, <span class="tk-t">Acknowledgment</span> ack) {
+        log.info(<span class="tk-s">&quot;Received {}&quot;</span>, event);
+        notify(event);        <span class="tk-c">// must be idempotent – delivery is at-least-once</span>
+        ack.acknowledge();    <span class="tk-c">// commit the offset only after successful processing</span>
+    }
+}</code></pre></div>
+<h2 id="retry-and-dead-letter-topic">Retry and dead-letter topic</h2>
+<div class="code"><div class="code-bar"><span>java</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-java"><span class="tk-a">@Bean</span>
+<span class="tk-t">DefaultErrorHandler</span> errorHandler(<span class="tk-t">KafkaTemplate</span>&lt;<span class="tk-t">Object</span>, <span class="tk-t">Object</span>&gt; template) {
+    <span class="tk-k">var</span> recoverer = <span class="tk-k">new</span> <span class="tk-t">DeadLetterPublishingRecoverer</span>(template);          <span class="tk-c">// sends to &quot;orders.DLT&quot;</span>
+    <span class="tk-k">return</span> <span class="tk-k">new</span> <span class="tk-t">DefaultErrorHandler</span>(recoverer, <span class="tk-k">new</span> <span class="tk-t">FixedBackOff</span>(<span class="tk-n">1000L</span>, <span class="tk-n">3</span>)); <span class="tk-c">// 3 retries, 1s apart</span>
+}</code></pre></div>
+<p>Poison messages that keep failing are moved to the <strong>DLT</strong> so a bad record doesn't block the partition. Monitor consumer <strong>lag</strong> (<code>kafka-consumer-groups.sh --describe</code>) to detect slow consumers.</p>
+          <div class="q-actions"><button class="btn btn-primary" id="mark-done" type="button" data-url="kafka/coding-kafka-producer-and-consumer-with-spring-boot-spring-k">✓ MARK AS COMPLETED</button><a class="btn btn-ghost" href="../../topics/kafka.html">ALL KAFKA QUESTIONS</a></div>
+          <div class="pager"><a href="../../topics/kafka/kafka-delivery-semantics-at-most-once-at-least-once-and-exac.html"><small>← Previous</small><span>Kafka delivery semantics: at-most-once, at-least-once and exactly-once</span></a><a class="next" href="../../topics/kafka/kafka-vs-rabbitmq-vs-sqs-when-would-you-choose-each.html"><small>Next →</small><span>Kafka vs RabbitMQ vs SQS – when would you choose each?</span></a></div>
+        </article></div></section></main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a href="../../index.html" class="brand"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+      <p class="muted small">Detailed theory answers, hands-on coding solutions and diagrams for developers preparing for Java, Spring Boot, Angular, React, Microservices, Kafka and AWS interviews.</p></div>
+    <div><h4>Topics</h4><a href="../../topics/java.html">Java</a><a href="../../topics/spring-boot.html">Spring Boot</a><a href="../../topics/angular.html">Angular</a><a href="../../topics/react.html">React</a><a href="../../topics/microservices.html">Microservices</a><a href="../../topics/kafka.html">Kafka</a><a href="../../topics/aws.html">AWS</a></div>
+    <div><h4>Company</h4><a href="../../about.html">About Us</a><a href="../../contact.html">Contact Us</a><a href="../../search.html">Search</a><a href="../../privacy.html">Privacy Policy</a><a href="../../terms.html">Terms of Use</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 InterviewPrep Hub. All rights reserved.</span><span class="muted">Built as a fast, static site — no tracking.</span></div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding: Build a REST API with validation and global exception handling – Spring Boot Interview Question | InterviewPrep Hub</title>
+<meta name="description" content="A complete CRUD controller, DTO validation and a @RestControllerAdvice returning RFC 7807 errors.">
+<link rel="canonical" href="https://example.com/topics/spring-boot/coding-build-a-rest-api-with-validation-and-global-exception.html">
+<meta property="og:title" content="Coding: Build a REST API with validation and global exception handling – Spring Boot Interview Question | InterviewPrep Hub"><meta property="og:description" content="A complete CRUD controller, DTO validation and a @RestControllerAdvice returning RFC 7807 errors."><meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>try{if(localStorage.theme==='dark'||(!localStorage.theme&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-root="../../">
+<header class="site-header">
+  <div class="glass-panel header-bar">
+    <a href="../../index.html" class="brand" aria-label="InterviewPrep Hub home"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+    <nav class="nav-desktop" aria-label="Main"><a href="../../index.html" class="nav-link">Home</a><a href="../../topics.html" class="nav-link">Topics</a><a href="../../about.html" class="nav-link">About Us</a><a href="../../search.html" class="nav-link">Search</a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
+      <a href="../../contact.html" class="btn btn-primary btn-sm">CONTACT</a>
+    </nav>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+  <div class="glass-panel mobile-menu" id="mobile-menu" hidden>
+    <a href="../../index.html" class="nav-link">Home</a><a href="../../topics.html" class="nav-link">Topics</a><a href="../../about.html" class="nav-link">About Us</a><a href="../../search.html" class="nav-link">Search</a><a href="../../contact.html" class="nav-link">Contact</a>
+    <button class="nav-link" id="theme-toggle-m" type="button">Toggle theme</button>
+  </div>
+</header>
+<main id="main"><section class="page-hero compact" style="--tc:#16a34a"><div class="container">
+        <nav class="crumbs"><a href="../../index.html">Home</a> / <a href="../../topics/spring-boot.html">Spring Boot</a> / <span>Q4</span></nav>
+        <div class="q-badges"><span class="badge coding"></> Coding</span><span class="badge lvl lvl-intermediate">Intermediate</span></div><h1 class="q-title">Coding: Build a REST API with validation and global exception handling</h1><p class="lead">A complete CRUD controller, DTO validation and a @RestControllerAdvice returning RFC 7807 errors.</p></div></section>
+      <section class="section tight"><div class="container q-layout">
+        <aside class="q-side"><h4>Spring Boot</h4><nav><a href="../../topics/spring-boot/how-does-spring-boot-auto-configuration-work.html" class="" data-url="spring-boot/how-does-spring-boot-auto-configuration-work"><span class="num">1</span><span>How does Spring Boot auto-configuration work?</span></a><a href="../../topics/spring-boot/walk-through-the-lifecycle-of-an-http-request-in-spring-boot.html" class="" data-url="spring-boot/walk-through-the-lifecycle-of-an-http-request-in-spring-boot"><span class="num">2</span><span>Walk through the lifecycle of an HTTP request in Spring Boot</span></a><a href="../../topics/spring-boot/explain-inversion-of-control-dependency-injection-and-bean-s.html" class="" data-url="spring-boot/explain-inversion-of-control-dependency-injection-and-bean-s"><span class="num">3</span><span>Explain Inversion of Control, Dependency Injection and bean scopes</span></a><a href="../../topics/spring-boot/coding-build-a-rest-api-with-validation-and-global-exception.html" class="active" data-url="spring-boot/coding-build-a-rest-api-with-validation-and-global-exception"><span class="num">4</span><span>Coding: Build a REST API with validation and global exception handling</span></a><a href="../../topics/spring-boot/what-is-the-n-1-problem-in-spring-data-jpa-and-how-do-you-fi.html" class="" data-url="spring-boot/what-is-the-n-1-problem-in-spring-data-jpa-and-how-do-you-fi"><span class="num">5</span><span>What is the N+1 problem in Spring Data JPA and how do you fix it?</span></a><a href="../../topics/spring-boot/how-does-transactional-work-and-what-are-its-pitfalls.html" class="" data-url="spring-boot/how-does-transactional-work-and-what-are-its-pitfalls"><span class="num">6</span><span>How does @Transactional work and what are its pitfalls?</span></a><a href="../../topics/spring-boot/how-do-you-manage-configuration-with-profiles-and-applicatio.html" class="" data-url="spring-boot/how-do-you-manage-configuration-with-profiles-and-applicatio"><span class="num">7</span><span>How do you manage configuration with profiles and application.yml?</span></a><a href="../../topics/spring-boot/what-is-spring-boot-actuator-and-how-do-you-secure-a-rest-ap.html" class="" data-url="spring-boot/what-is-spring-boot-actuator-and-how-do-you-secure-a-rest-ap"><span class="num">8</span><span>What is Spring Boot Actuator and how do you secure a REST API with JWT?</span></a></nav></aside>
+        <article class="prose"><h2 id="dto-with-validation">DTO with validation</h2>
+<div class="code"><div class="code-bar"><span>java</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-java"><span class="tk-k">public</span> <span class="tk-k">record</span> <span class="tk-t">CreateUserRequest</span>(
+        <span class="tk-a">@NotBlank</span> <span class="tk-t">String</span> name,
+        <span class="tk-a">@Email</span> <span class="tk-a">@NotBlank</span> <span class="tk-t">String</span> email,
+        <span class="tk-a">@Min</span>(<span class="tk-n">18</span>) <span class="tk-k">int</span> age) {}
+
+<span class="tk-k">public</span> <span class="tk-k">record</span> <span class="tk-t">UserResponse</span>(<span class="tk-t">Long</span> id, <span class="tk-t">String</span> name, <span class="tk-t">String</span> email) {}</code></pre></div>
+<h2 id="entity-and-repository">Entity and repository</h2>
+<div class="code"><div class="code-bar"><span>java</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-java"><span class="tk-a">@Entity</span>
+<span class="tk-k">public</span> <span class="tk-k">class</span> <span class="tk-t">User</span> {
+    <span class="tk-a">@Id</span> <span class="tk-a">@GeneratedValue</span>(strategy = <span class="tk-t">GenerationType</span>.<span class="tk-t">IDENTITY</span>) <span class="tk-k">private</span> <span class="tk-t">Long</span> id;
+    <span class="tk-k">private</span> <span class="tk-t">String</span> name;
+    <span class="tk-a">@Column</span>(unique = <span class="tk-k">true</span>) <span class="tk-k">private</span> <span class="tk-t">String</span> email;
+    <span class="tk-k">private</span> <span class="tk-k">int</span> age;
+    <span class="tk-c">// getters / setters</span>
+}
+
+<span class="tk-k">public</span> <span class="tk-k">interface</span> <span class="tk-t">UserRepository</span> <span class="tk-k">extends</span> <span class="tk-t">JpaRepository</span>&lt;<span class="tk-t">User</span>, <span class="tk-t">Long</span>&gt; {
+    <span class="tk-t">Optional</span>&lt;<span class="tk-t">User</span>&gt; findByEmail(<span class="tk-t">String</span> email);
+    <span class="tk-k">boolean</span> existsByEmail(<span class="tk-t">String</span> email);
+}</code></pre></div>
+<h2 id="service">Service</h2>
+<div class="code"><div class="code-bar"><span>java</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-java"><span class="tk-a">@Service</span>
+<span class="tk-a">@RequiredArgsConstructor</span>           <span class="tk-c">// Lombok: generates the constructor</span>
+<span class="tk-k">public</span> <span class="tk-k">class</span> <span class="tk-t">UserService</span> {
+    <span class="tk-k">private</span> <span class="tk-k">final</span> <span class="tk-t">UserRepository</span> repo;
+
+    <span class="tk-a">@Transactional</span>
+    <span class="tk-k">public</span> <span class="tk-t">UserResponse</span> <span class="tk-k">create</span>(<span class="tk-t">CreateUserRequest</span> r) {
+        <span class="tk-k">if</span> (repo.existsByEmail(r.email()))
+            <span class="tk-k">throw</span> <span class="tk-k">new</span> <span class="tk-t">DuplicateResourceException</span>(<span class="tk-s">&quot;Email already registered: &quot;</span> + r.email());
+        <span class="tk-t">User</span> u = <span class="tk-k">new</span> <span class="tk-t">User</span>();
+        u.setName(r.name()); u.setEmail(r.email()); u.setAge(r.age());
+        <span class="tk-t">User</span> saved = repo.save(u);
+        <span class="tk-k">return</span> <span class="tk-k">new</span> <span class="tk-t">UserResponse</span>(saved.getId(), saved.getName(), saved.getEmail());
+    }
+
+    <span class="tk-a">@Transactional</span>(readOnly = <span class="tk-k">true</span>)
+    <span class="tk-k">public</span> <span class="tk-t">UserResponse</span> get(<span class="tk-t">Long</span> id) {
+        <span class="tk-k">return</span> repo.findById(id)
+            .map(u -&gt; <span class="tk-k">new</span> <span class="tk-t">UserResponse</span>(u.getId(), u.getName(), u.getEmail()))
+            .orElseThrow(() -&gt; <span class="tk-k">new</span> <span class="tk-t">ResourceNotFoundException</span>(<span class="tk-s">&quot;User &quot;</span> + id + <span class="tk-s">&quot; not found&quot;</span>));
+    }
+}</code></pre></div>
+<h2 id="controller">Controller</h2>
+<div class="code"><div class="code-bar"><span>java</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-java"><span class="tk-a">@RestController</span>
+<span class="tk-a">@RequestMapping</span>(<span class="tk-s">&quot;/api/users&quot;</span>)
+<span class="tk-a">@RequiredArgsConstructor</span>
+<span class="tk-k">public</span> <span class="tk-k">class</span> <span class="tk-t">UserController</span> {
+    <span class="tk-k">private</span> <span class="tk-k">final</span> <span class="tk-t">UserService</span> service;
+
+    <span class="tk-a">@PostMapping</span>
+    <span class="tk-k">public</span> <span class="tk-t">ResponseEntity</span>&lt;<span class="tk-t">UserResponse</span>&gt; <span class="tk-k">create</span>(<span class="tk-a">@Valid</span> <span class="tk-a">@RequestBody</span> <span class="tk-t">CreateUserRequest</span> req) {
+        <span class="tk-t">UserResponse</span> created = service.<span class="tk-k">create</span>(req);
+        <span class="tk-t">URI</span> location = <span class="tk-t">URI</span>.<span class="tk-k">create</span>(<span class="tk-s">&quot;/api/users/&quot;</span> + created.id());
+        <span class="tk-k">return</span> <span class="tk-t">ResponseEntity</span>.created(location).body(created);   <span class="tk-c">// 201 + Location header</span>
+    }
+
+    <span class="tk-a">@GetMapping</span>(<span class="tk-s">&quot;/{id}&quot;</span>)
+    <span class="tk-k">public</span> <span class="tk-t">UserResponse</span> get(<span class="tk-a">@PathVariable</span> <span class="tk-t">Long</span> id) { <span class="tk-k">return</span> service.get(id); }
+}</code></pre></div>
+<h2 id="global-exception-handler">Global exception handler</h2>
+<div class="code"><div class="code-bar"><span>java</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-java"><span class="tk-a">@RestControllerAdvice</span>
+<span class="tk-k">public</span> <span class="tk-k">class</span> <span class="tk-t">GlobalExceptionHandler</span> {
+
+    <span class="tk-a">@ExceptionHandler</span>(<span class="tk-t">ResourceNotFoundException</span>.<span class="tk-k">class</span>)
+    <span class="tk-t">ProblemDetail</span> notFound(<span class="tk-t">ResourceNotFoundException</span> ex) {
+        <span class="tk-k">return</span> <span class="tk-t">ProblemDetail</span>.forStatusAndDetail(<span class="tk-t">HttpStatus</span>.<span class="tk-t">NOT_FOUND</span>, ex.getMessage());
+    }
+
+    <span class="tk-a">@ExceptionHandler</span>(<span class="tk-t">DuplicateResourceException</span>.<span class="tk-k">class</span>)
+    <span class="tk-t">ProblemDetail</span> conflict(<span class="tk-t">DuplicateResourceException</span> ex) {
+        <span class="tk-k">return</span> <span class="tk-t">ProblemDetail</span>.forStatusAndDetail(<span class="tk-t">HttpStatus</span>.<span class="tk-t">CONFLICT</span>, ex.getMessage());
+    }
+
+    <span class="tk-a">@ExceptionHandler</span>(<span class="tk-t">MethodArgumentNotValidException</span>.<span class="tk-k">class</span>)
+    <span class="tk-t">ProblemDetail</span> invalid(<span class="tk-t">MethodArgumentNotValidException</span> ex) {
+        <span class="tk-t">ProblemDetail</span> pd = <span class="tk-t">ProblemDetail</span>.forStatus(<span class="tk-t">HttpStatus</span>.<span class="tk-t">BAD_REQUEST</span>);
+        pd.setTitle(<span class="tk-s">&quot;Validation failed&quot;</span>);
+        pd.setProperty(<span class="tk-s">&quot;errors&quot;</span>, ex.getBindingResult().getFieldErrors().stream()
+            .collect(<span class="tk-t">Collectors</span>.toMap(<span class="tk-t">FieldError</span>::getField,
+                     fe -&gt; <span class="tk-t">String</span>.valueOf(fe.getDefaultMessage()), (a, b) -&gt; a)));
+        <span class="tk-k">return</span> pd;
+    }
+}</code></pre></div>
+<p><code>ProblemDetail</code> (Spring 6 / Boot 3) implements <strong>RFC 7807</strong> <code>application/problem+json</code>.</p>
+<blockquote class="callout"><strong>Interview tip:</strong> Mention correct status codes — 201 on create, 404, 409 for conflicts, 400 for validation — and that entities are never exposed directly.</blockquote>
+          <div class="q-actions"><button class="btn btn-primary" id="mark-done" type="button" data-url="spring-boot/coding-build-a-rest-api-with-validation-and-global-exception">✓ MARK AS COMPLETED</button><a class="btn btn-ghost" href="../../topics/spring-boot.html">ALL SPRING BOOT QUESTIONS</a></div>
+          <div class="pager"><a href="../../topics/spring-boot/explain-inversion-of-control-dependency-injection-and-bean-s.html"><small>← Previous</small><span>Explain Inversion of Control, Dependency Injection and bean scopes</span></a><a class="next" href="../../topics/spring-boot/what-is-the-n-1-problem-in-spring-data-jpa-and-how-do-you-fi.html"><small>Next →</small><span>What is the N+1 problem in Spring Data JPA and how do you fix it?</span></a></div>
+        </article></div></section></main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a href="../../index.html" class="brand"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+      <p class="muted small">Detailed theory answers, hands-on coding solutions and diagrams for developers preparing for Java, Spring Boot, Angular, React, Microservices, Kafka and AWS interviews.</p></div>
+    <div><h4>Topics</h4><a href="../../topics/java.html">Java</a><a href="../../topics/spring-boot.html">Spring Boot</a><a href="../../topics/angular.html">Angular</a><a href="../../topics/react.html">React</a><a href="../../topics/microservices.html">Microservices</a><a href="../../topics/kafka.html">Kafka</a><a href="../../topics/aws.html">AWS</a></div>
+    <div><h4>Company</h4><a href="../../about.html">About Us</a><a href="../../contact.html">Contact Us</a><a href="../../search.html">Search</a><a href="../../privacy.html">Privacy Policy</a><a href="../../terms.html">Terms of Use</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 InterviewPrep Hub. All rights reserved.</span><span class="muted">Built as a fast, static site — no tracking.</span></div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
