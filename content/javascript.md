@@ -1407,3 +1407,693 @@ Browser/Node runtime: provides setTimeout, fetch, DOM events -- hands completed 
 ## Practical implication
 
 This is why the **same JavaScript language** (via V8) powers both browsers and Node.js, while `document`/`window` only exist in a browser and `fs`/`process` only exist in Node — they're host-provided APIs layered on top of the shared language engine, not part of JavaScript itself.
+
+# Coding: Implement debounce and throttle from scratch
+@ coding | Intermediate | Writing debounce and throttle as standalone higher-order functions, the most commonly asked JS coding implementation question. | Coding Practice
+
+## debounce — delay until calls stop arriving
+
+```javascript
+function debounce(fn, delay) {
+  let timeoutId;
+  return function (...args) {
+    clearTimeout(timeoutId);                    // cancel any pending call
+    timeoutId = setTimeout(() => fn.apply(this, args), delay);
+  };
+}
+
+const onResize = debounce(() => console.log('resized!'), 300);
+window.addEventListener('resize', onResize);   // only fires 300ms after resizing STOPS
+```
+
+## throttle — guarantee at most one call per interval
+
+```javascript
+function throttle(fn, interval) {
+  let lastCallTime = 0;
+  return function (...args) {
+    const now = Date.now();
+    if (now - lastCallTime >= interval) {
+      lastCallTime = now;
+      fn.apply(this, args);
+    }
+  };
+}
+
+const onScroll = throttle(() => console.log('scroll handled'), 200);
+window.addEventListener('scroll', onScroll);   // fires at most every 200ms, even during continuous scrolling
+```
+
+## The distinction interviewers probe for
+Debounce waits for a **pause** in activity before firing once; throttle guarantees a steady **rate** of firing regardless of how continuous the activity is — mixing them up is the most common wrong answer.
+
+# Coding: Implement a deep clone function
+@ coding | Intermediate | Recursively cloning nested objects and arrays, handling the pitfalls that a naive shallow copy or JSON trick misses. | Coding Practice
+
+## The problem with naive approaches
+
+```javascript
+const shallow = { ...original };            // only copies the TOP level; nested objects are shared
+const jsonClone = JSON.parse(JSON.stringify(original)); // loses functions, undefined, Dates become strings, breaks on circular refs
+```
+
+## A real deep clone implementation
+
+```javascript
+function deepClone(value, seen = new WeakMap()) {
+  if (value === null || typeof value !== 'object') return value;   // primitives: return as-is
+  if (seen.has(value)) return seen.get(value);                      // handle circular references
+
+  if (value instanceof Date) return new Date(value.getTime());
+  if (value instanceof Array) {
+    const clone = [];
+    seen.set(value, clone);
+    value.forEach((item, i) => { clone[i] = deepClone(item, seen); });
+    return clone;
+  }
+
+  const clone = {};
+  seen.set(value, clone);
+  for (const key of Object.keys(value)) {
+    clone[key] = deepClone(value[key], seen);
+  }
+  return clone;
+}
+```
+
+## Why the `seen` map is essential
+Without it, an object containing a reference back to itself (`a.self = a`) would recurse forever — tracking already-cloned objects in a `WeakMap` lets the clone correctly reproduce the same circular structure instead of stack-overflowing.
+
+# Coding: Flatten a nested array
+@ coding | Beginner | Flattening arbitrarily nested arrays both recursively and using the built-in flat(Infinity), plus an iterative version. | Coding Practice
+
+## Recursive solution
+
+```javascript
+function flatten(arr) {
+  return arr.reduce((flat, item) => {
+    return flat.concat(Array.isArray(item) ? flatten(item) : item);
+  }, []);
+}
+
+flatten([1, [2, [3, [4, 5]], 6]]);   // [1, 2, 3, 4, 5, 6]
+```
+
+## Iterative solution using a stack (avoids recursion depth limits)
+
+```javascript
+function flattenIterative(arr) {
+  const stack = [...arr];
+  const result = [];
+  while (stack.length) {
+    const next = stack.pop();
+    if (Array.isArray(next)) stack.push(...next);
+    else result.unshift(next);     // unshift preserves original order since we're popping from the end
+  }
+  return result;
+}
+```
+
+## The built-in (know it, but understand the manual version too)
+
+```javascript
+arr.flat(Infinity);   // flattens arbitrarily deep in one call
+```
+
+## Why interviewers still ask for the manual version
+They want to see whether you understand recursion over nested structures — `flat()` solves the problem, but doesn't demonstrate that understanding.
+
+# Coding: Implement Array.prototype.map, filter and reduce as polyfills
+@ coding | Advanced | Writing your own versions of map, filter and reduce to show you understand how they actually iterate and accumulate. | Coding Practice
+
+```javascript
+Array.prototype.myMap = function (callback) {
+  const result = [];
+  for (let i = 0; i < this.length; i++) {
+    result.push(callback(this[i], i, this));
+  }
+  return result;
+};
+
+Array.prototype.myFilter = function (callback) {
+  const result = [];
+  for (let i = 0; i < this.length; i++) {
+    if (callback(this[i], i, this)) result.push(this[i]);
+  }
+  return result;
+};
+
+Array.prototype.myReduce = function (callback, initialValue) {
+  let accumulator = initialValue;
+  let startIndex = 0;
+  if (accumulator === undefined) {
+    accumulator = this[0];     // no initial value: seed from the first element
+    startIndex = 1;
+  }
+  for (let i = startIndex; i < this.length; i++) {
+    accumulator = callback(accumulator, this[i], i, this);
+  }
+  return accumulator;
+};
+```
+
+## The detail that trips people up
+`reduce` without an initial value uses the array's **first element** as the seed and starts iterating from index 1 — forgetting this edge case (and throwing on an empty array with no initial value, which real `reduce` also does) is a common gap in a from-scratch implementation.
+
+# Coding: Implement a custom Promise.all
+@ coding | Advanced | Reimplementing Promise.all to show you understand how it tracks completion order and short-circuits on the first rejection. | Coding Practice
+
+## Solution
+
+```javascript
+function myPromiseAll(promises) {
+  return new Promise((resolve, reject) => {
+    const results = new Array(promises.length);
+    let completedCount = 0;
+
+    if (promises.length === 0) { resolve(results); return; }
+
+    promises.forEach((p, index) => {
+      Promise.resolve(p).then(
+        (value) => {
+          results[index] = value;         // preserve ORIGINAL order, not completion order
+          completedCount++;
+          if (completedCount === promises.length) resolve(results);
+        },
+        (error) => reject(error)           // short-circuit: first rejection rejects the whole thing
+      );
+    });
+  });
+}
+```
+
+## The two subtleties this tests
+1. Results must come back in the **input order**, not the order promises actually resolve in — hence storing by `index`, not pushing.
+2. A single rejection must reject the entire combined promise **immediately**, without waiting for the others to settle.
+
+# Coding: Implement a curry function
+@ coding | Advanced | Writing a generic curry() that transforms any function into one callable with arguments split across multiple calls. | Coding Practice
+
+## Solution
+
+```javascript
+function curry(fn) {
+  return function curried(...args) {
+    if (args.length >= fn.length) {
+      return fn.apply(this, args);         // enough arguments collected -> invoke
+    }
+    return (...nextArgs) => curried.apply(this, [...args, ...nextArgs]);  // not enough yet -> collect more
+  };
+}
+
+function add3(a, b, c) { return a + b + c; }
+const curriedAdd = curry(add3);
+
+curriedAdd(1)(2)(3);     // 6
+curriedAdd(1, 2)(3);     // 6
+curriedAdd(1, 2, 3);     // 6
+```
+
+## Why `fn.length` is the mechanism
+`fn.length` reports a function's declared **arity** (how many named parameters it has) — comparing accumulated argument count against it is what lets `curried` decide "do I have enough yet, or do I need to return another function to collect more?"
+
+# Coding: Implement a memoize function
+@ coding | Intermediate | A generic memoization wrapper that caches results by serialized argument key, with a note on its limitations. | Coding Practice
+
+## Solution
+
+```javascript
+function memoize(fn) {
+  const cache = new Map();
+  return function (...args) {
+    const key = JSON.stringify(args);
+    if (cache.has(key)) return cache.get(key);
+    const result = fn.apply(this, args);
+    cache.set(key, result);
+    return result;
+  };
+}
+
+const slowSquare = (n) => { for (let i = 0; i < 1e8; i++); return n * n; };
+const fastSquare = memoize(slowSquare);
+fastSquare(5);   // slow the first time
+fastSquare(5);   // instant on repeat — served from cache
+```
+
+## Limitations worth mentioning
+`JSON.stringify` as a cache key fails for arguments containing functions, `undefined`, or circular references, and is order-sensitive for object key order — fine for primitive arguments, but a production memoizer (like Lodash's) handles these cases more carefully.
+
+# Coding: Check if a string is a palindrome
+@ coding | Beginner | A two-pointer palindrome check that ignores case and non-alphanumeric characters, a common string-manipulation warm-up. | Coding Practice
+
+## Solution — O(n) time, O(1) extra space
+
+```javascript
+function isPalindrome(str) {
+  const cleaned = str.toLowerCase().replace(/[^a-z0-9]/g, '');
+  let left = 0, right = cleaned.length - 1;
+  while (left < right) {
+    if (cleaned[left] !== cleaned[right]) return false;
+    left++;
+    right--;
+  }
+  return true;
+}
+
+isPalindrome('A man, a plan, a canal: Panama');   // true
+```
+
+## Why clean the string first
+Interviewers often specify "ignoring punctuation, spaces and case" — stripping those up front with a regex lets the core two-pointer comparison stay simple, rather than tangling character-skipping logic into the comparison loop itself.
+
+# Coding: Two Sum in JavaScript
+@ coding | Beginner | The hash-map Two Sum pattern in JavaScript, using a Map for O(n) lookup instead of nested loops. | Coding Practice
+
+```javascript
+function twoSum(nums, target) {
+  const seen = new Map();    // value -> index
+  for (let i = 0; i < nums.length; i++) {
+    const complement = target - nums[i];
+    if (seen.has(complement)) {
+      return [seen.get(complement), i];
+    }
+    seen.set(nums[i], i);
+  }
+  return [];
+}
+
+twoSum([2, 7, 11, 15], 9);   // [0, 1]
+```
+
+## Why a Map, not a plain object
+A `Map` correctly handles numeric keys without the implicit string coercion plain objects apply to keys, and has clean `has`/`get`/`set` semantics with predictable performance — the better default for value-based lookups in modern JS.
+
+# Coding: Find duplicate values in an array
+@ coding | Beginner | Using a Set to find duplicates in a single pass, the idiomatic JavaScript approach. | Coding Practice
+
+```javascript
+function findDuplicates(arr) {
+  const seen = new Set();
+  const duplicates = new Set();
+  for (const item of arr) {
+    if (seen.has(item)) duplicates.add(item);
+    else seen.add(item);
+  }
+  return [...duplicates];
+}
+
+findDuplicates([1, 2, 3, 2, 4, 1]);   // [2, 1]
+```
+
+## A one-liner using the array itself
+
+```javascript
+const findDuplicatesTerse = (arr) =>
+  arr.filter((item, index) => arr.indexOf(item) !== index);
+```
+
+## Why the one-liner is worse, not just shorter
+`arr.indexOf()` inside `filter` makes this O(n²) — the `Set`-based version is O(n). It's worth volunteering this trade-off rather than just presenting the shorter code as if it were strictly better.
+
+# Coding: Group an array of objects by a key
+@ coding | Intermediate | Implementing a groupBy function (like Lodash's) using reduce, a very common real-world data-shaping utility. | Coding Practice
+
+```javascript
+function groupBy(array, keyFn) {
+  return array.reduce((groups, item) => {
+    const key = typeof keyFn === 'function' ? keyFn(item) : item[keyFn];
+    (groups[key] ??= []).push(item);    // nullish-coalescing assignment: create the array if missing
+    return groups;
+  }, {});
+}
+
+const people = [
+  { name: 'Asha', dept: 'Eng' },
+  { name: 'Ben', dept: 'Sales' },
+  { name: 'Cleo', dept: 'Eng' },
+];
+groupBy(people, 'dept');
+// { Eng: [{name:'Asha',...}, {name:'Cleo',...}], Sales: [{name:'Ben',...}] }
+```
+
+## The `??=` trick
+`(groups[key] ??= [])` reads as "if `groups[key]` is null/undefined, assign it `[]`, then use it either way" — it collapses the common "initialize on first use" pattern into one expression instead of a separate `if` check.
+
+# Coding: Implement a simple EventEmitter class
+@ coding | Intermediate | Building the on/off/emit pub-sub pattern found at the core of Node's EventEmitter and most UI event systems. | Coding Practice
+
+```javascript
+class EventEmitter {
+  constructor() {
+    this.listeners = {};   // eventName -> array of callbacks
+  }
+
+  on(eventName, callback) {
+    (this.listeners[eventName] ??= []).push(callback);
+    return this;    // allow chaining: emitter.on(...).on(...)
+  }
+
+  off(eventName, callback) {
+    if (!this.listeners[eventName]) return this;
+    this.listeners[eventName] = this.listeners[eventName].filter(cb => cb !== callback);
+    return this;
+  }
+
+  emit(eventName, ...args) {
+    (this.listeners[eventName] || []).forEach(callback => callback(...args));
+    return this;
+  }
+}
+
+const emitter = new EventEmitter();
+const onUserCreated = (user) => console.log('Created:', user);
+emitter.on('user:created', onUserCreated);
+emitter.emit('user:created', { name: 'Asha' });   // "Created: { name: 'Asha' }"
+emitter.off('user:created', onUserCreated);
+```
+
+## Why this pattern is everywhere
+This exact on/off/emit shape underlies Node's `EventEmitter`, DOM events, and most front-end state-management libraries — understanding how to build it demonstrates you understand decoupled, event-driven communication, not just how to use it.
+
+# Coding: Implement your own Function.prototype.bind
+@ coding | Advanced | Writing a bind polyfill that handles both normal calls and use with the `new` operator. | Coding Practice
+
+```javascript
+Function.prototype.myBind = function (context, ...boundArgs) {
+  const originalFn = this;
+  return function (...callArgs) {
+    // if called with `new`, `this` is the new object being constructed -- respect that instead of `context`
+    if (this instanceof boundFunction) {
+      return originalFn.apply(this, [...boundArgs, ...callArgs]);
+    }
+    return originalFn.apply(context, [...boundArgs, ...callArgs]);
+  };
+  function boundFunction() {}   // referenced above for the instanceof check
+};
+
+function greet(greeting, name) { console.log(`${greeting}, ${this.title} ${name}`); }
+const boundGreet = greet.myBind({ title: 'Dr.' }, 'Hello');
+boundGreet('Asha');   // "Hello, Dr. Asha"
+```
+
+## The subtlety most implementations miss
+A bound function can still be used as a constructor with `new` — in that case, `this` should be the newly created instance, **not** the originally bound context. A correct `bind` polyfill has to check for that case explicitly.
+
+# Coding: Implement a basic Promise from scratch
+@ coding | Advanced | A simplified Promise implementation covering the pending/fulfilled/rejected state machine and then() chaining. | Coding Practice
+
+```javascript
+class MyPromise {
+  constructor(executor) {
+    this.state = 'pending';
+    this.value = undefined;
+    this.callbacks = [];
+
+    const resolve = (value) => {
+      if (this.state !== 'pending') return;
+      this.state = 'fulfilled';
+      this.value = value;
+      this.callbacks.forEach(cb => cb.onFulfilled(value));
+    };
+    const reject = (reason) => {
+      if (this.state !== 'pending') return;
+      this.state = 'rejected';
+      this.value = reason;
+      this.callbacks.forEach(cb => cb.onRejected(reason));
+    };
+
+    try { executor(resolve, reject); } catch (e) { reject(e); }
+  }
+
+  then(onFulfilled, onRejected) {
+    return new MyPromise((resolve, reject) => {
+      const handleFulfilled = (value) => {
+        try { resolve(onFulfilled ? onFulfilled(value) : value); } catch (e) { reject(e); }
+      };
+      const handleRejected = (reason) => {
+        try {
+          if (onRejected) resolve(onRejected(reason)); else reject(reason);
+        } catch (e) { reject(e); }
+      };
+      if (this.state === 'fulfilled') handleFulfilled(this.value);
+      else if (this.state === 'rejected') handleRejected(this.value);
+      else this.callbacks.push({ onFulfilled: handleFulfilled, onRejected: handleRejected });
+    });
+  }
+}
+```
+
+## What this is really testing
+Not whether you can reproduce the full Promises/A+ spec (that includes microtask timing and thenable resolution this skips) — but whether you understand the state machine (`pending` → `fulfilled`/`rejected`, one-way, settled-once) that makes promises reliable.
+
+# Coding: Deep-compare two objects (deep equal)
+@ coding | Intermediate | Recursively comparing two objects for structural equality, going beyond the default reference comparison. | Coding Practice
+
+```javascript
+function deepEqual(a, b) {
+  if (a === b) return true;                              // same reference or primitive value
+  if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) return false;
+
+  const keysA = Object.keys(a);
+  const keysB = Object.keys(b);
+  if (keysA.length !== keysB.length) return false;
+
+  return keysA.every(key => Object.hasOwn(b, key) && deepEqual(a[key], b[key]));
+}
+
+deepEqual({ a: 1, b: { c: 2 } }, { a: 1, b: { c: 2 } });   // true
+deepEqual({ a: 1 }, { a: 1, b: 2 });                        // false
+```
+
+## Why `===` alone isn't enough
+`===` on two objects checks **reference identity**, not content — `{a:1} === {a:1}` is `false` even though they look the same, because they're two distinct objects in memory; deep equality has to recursively walk and compare their actual contents.
+
+# Coding: Implement array chunking
+@ coding | Beginner | Splitting an array into smaller arrays of a given size, a common data-pagination utility. | Coding Practice
+
+```javascript
+function chunk(array, size) {
+  const result = [];
+  for (let i = 0; i < array.length; i += size) {
+    result.push(array.slice(i, i + size));
+  }
+  return result;
+}
+
+chunk([1, 2, 3, 4, 5, 6, 7], 3);   // [[1,2,3], [4,5,6], [7]]
+```
+
+## Why `slice`, not a manual inner loop
+`Array.prototype.slice(start, end)` already handles the "don't run past the array's end" edge case automatically (the last chunk naturally comes back shorter) — reimplementing that boundary check by hand just adds surface area for an off-by-one bug.
+
+# Coding: Implement a simple rate limiter / throttling queue
+@ coding | Advanced | A token-bucket-style rate limiter that allows at most N calls per time window, queuing the rest. | Coding Practice
+
+```javascript
+class RateLimiter {
+  constructor(maxCalls, windowMs) {
+    this.maxCalls = maxCalls;
+    this.windowMs = windowMs;
+    this.callTimestamps = [];
+  }
+
+  tryAcquire() {
+    const now = Date.now();
+    // drop timestamps older than the current window
+    this.callTimestamps = this.callTimestamps.filter(t => now - t < this.windowMs);
+    if (this.callTimestamps.length < this.maxCalls) {
+      this.callTimestamps.push(now);
+      return true;    // allowed
+    }
+    return false;       // rate limit exceeded
+  }
+}
+
+const limiter = new RateLimiter(3, 1000);   // max 3 calls per second
+console.log(limiter.tryAcquire());   // true
+console.log(limiter.tryAcquire());   // true
+console.log(limiter.tryAcquire());   // true
+console.log(limiter.tryAcquire());   // false (4th call within the same second)
+```
+
+## Why this is called a "sliding window" rate limiter
+Rather than resetting a fixed counter every second (which can let through 2x the limit right at a window boundary), it tracks exact timestamps and only counts calls within the **trailing** `windowMs` milliseconds at the moment of each check — a more accurate, if slightly more memory-costly, approach.
+
+# Coding: Reverse a string without built-in reverse
+@ coding | Beginner | Reversing a string manually, both with a loop and recursively, since strings have no in-place reverse method in JS. | Coding Practice
+
+```javascript
+function reverseString(str) {
+  let result = '';
+  for (let i = str.length - 1; i >= 0; i--) {
+    result += str[i];
+  }
+  return result;
+}
+
+function reverseStringRecursive(str) {
+  if (str.length <= 1) return str;
+  return reverseStringRecursive(str.slice(1)) + str[0];
+}
+
+reverseString('hello');   // 'olleh'
+```
+
+## A common follow-up: do it in place on a char array
+```javascript
+function reverseInPlace(chars) {
+  let left = 0, right = chars.length - 1;
+  while (left < right) {
+    [chars[left], chars[right]] = [chars[right], chars[left]];   // array destructuring swap
+    left++; right--;
+  }
+  return chars;
+}
+```
+JS strings are immutable, so "in place" reversal is only meaningful on a mutable structure like a character array — worth clarifying that distinction if asked.
+
+# Coding: Implement a basic pub-sub pattern
+@ coding | Intermediate | A minimal publish-subscribe implementation distinct from EventEmitter, built around named "topics" with subscribe/publish/unsubscribe. | Coding Practice
+
+```javascript
+class PubSub {
+  constructor() {
+    this.topics = {};
+  }
+
+  subscribe(topic, callback) {
+    (this.topics[topic] ??= []).push(callback);
+    return () => this.unsubscribe(topic, callback);   // return an unsubscribe function directly
+  }
+
+  unsubscribe(topic, callback) {
+    if (this.topics[topic]) {
+      this.topics[topic] = this.topics[topic].filter(cb => cb !== callback);
+    }
+  }
+
+  publish(topic, data) {
+    (this.topics[topic] || []).forEach(callback => callback(data));
+  }
+}
+
+const bus = new PubSub();
+const unsubscribe = bus.subscribe('order:placed', (order) => console.log('New order:', order));
+bus.publish('order:placed', { id: 42 });
+unsubscribe();   // cleanly stop listening
+```
+
+## Why return an unsubscribe function
+Returning a ready-to-call cleanup function from `subscribe()` (rather than making the caller separately track and pass the original callback to `unsubscribe`) is the same ergonomic pattern React's `useEffect` cleanup and RxJS subscriptions use — worth mentioning as a design choice, not just an implementation detail.
+
+# Coding: Convert a flat object with dot-path keys into a nested object
+@ coding | Advanced | Expanding flattened keys like "user.address.city" back into proper nested object structure — a common data-transformation interview problem. | Coding Practice
+
+```javascript
+function unflatten(flatObj) {
+  const result = {};
+  for (const [path, value] of Object.entries(flatObj)) {
+    const keys = path.split('.');
+    let current = result;
+    keys.forEach((key, index) => {
+      if (index === keys.length - 1) {
+        current[key] = value;                 // last key in the path: assign the value
+      } else {
+        current[key] ??= {};                    // create the intermediate object if missing
+        current = current[key];
+      }
+    });
+  }
+  return result;
+}
+
+unflatten({ 'user.name': 'Asha', 'user.address.city': 'Pune', 'active': true });
+// { user: { name: 'Asha', address: { city: 'Pune' } }, active: true }
+```
+
+## The inverse problem, for completeness
+A "flatten" function would do the reverse walk — recursing into nested objects and joining keys with `.` as it goes — interviewers sometimes ask for both directions back to back.
+
+# Coding: Implement an Array.prototype.flat polyfill
+@ coding | Intermediate | Reproducing flat()'s depth-limited flattening behavior, including its default depth of 1. | Coding Practice
+
+```javascript
+Array.prototype.myFlat = function (depth = 1) {
+  const result = [];
+  for (const item of this) {
+    if (Array.isArray(item) && depth > 0) {
+      result.push(...item.myFlat(depth - 1));   // recurse with one less depth remaining
+    } else {
+      result.push(item);
+    }
+  }
+  return result;
+};
+
+[1, [2, [3, [4]]]].myFlat();        // [1, 2, [3, [4]]]  -- default depth 1
+[1, [2, [3, [4]]]].myFlat(Infinity); // [1, 2, 3, 4]       -- fully flattened
+```
+
+## The detail that's easy to miss
+The real `Array.prototype.flat()` defaults to a depth of **1**, not infinite — a from-scratch implementation that silently flattens everything regardless of the depth argument fails this specific, commonly-tested edge case.
+
+# Coding: Check balanced parentheses in JavaScript
+@ coding | Beginner | A stack-based bracket validator in JavaScript, the same core pattern as the Java version but using an array as the stack. | Coding Practice
+
+```javascript
+function isValid(s) {
+  const stack = [];
+  const pairs = { ')': '(', ']': '[', '}': '{' };
+  for (const char of s) {
+    if (char === '(' || char === '[' || char === '{') {
+      stack.push(char);
+    } else if (pairs[char]) {
+      if (stack.pop() !== pairs[char]) return false;
+    }
+  }
+  return stack.length === 0;
+}
+
+isValid('{[()]}');   // true
+isValid('{[(])}');   // false
+```
+
+## Why plain array push/pop is fine here
+JavaScript arrays natively support O(1) `push`/`pop` from the end, which is exactly the LIFO behavior a stack needs — there's no reason to reach for a dedicated "Stack" class in JS the way you might in a more strictly typed language.
+
+# Coding: Implement a basic LRU cache using Map
+@ coding | Advanced | Using JavaScript's Map (which preserves insertion order) to build an LRU cache with O(1) get/put. | Coding Practice
+
+```javascript
+class LRUCache {
+  constructor(capacity) {
+    this.capacity = capacity;
+    this.cache = new Map();   // Map preserves insertion order -- the key property this relies on
+  }
+
+  get(key) {
+    if (!this.cache.has(key)) return -1;
+    const value = this.cache.get(key);
+    this.cache.delete(key);
+    this.cache.set(key, value);    // re-insert to move it to the "most recently used" end
+    return value;
+  }
+
+  put(key, value) {
+    if (this.cache.has(key)) this.cache.delete(key);
+    else if (this.cache.size >= this.capacity) {
+      const oldestKey = this.cache.keys().next().value;   // Map iterates in insertion order
+      this.cache.delete(oldestKey);                          // evict the least-recently-used entry
+    }
+    this.cache.set(key, value);
+  }
+}
+
+const lru = new LRUCache(2);
+lru.put(1, 'a'); lru.put(2, 'b');
+lru.get(1);           // 'a' -- and moves key 1 to the "most recent" position
+lru.put(3, 'c');      // evicts key 2, the least recently used
+```
+
+## Why Map specifically, not a plain object
+`Map` guarantees iteration in insertion order and lets you cheaply delete-and-reinsert a key to update its position — a plain object's key ordering guarantees are murkier for non-string/non-integer-like keys, making `Map` the safer and more explicit choice here.

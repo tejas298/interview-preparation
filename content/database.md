@@ -1176,3 +1176,613 @@ This walks an arbitrarily deep management hierarchy (or a category tree, a bill-
 ## When to reach for it
 
 Any **tree or graph-shaped** data stored in a relational table via a self-referencing foreign key (`manager_id`, `parent_category_id`, `reply_to_id`) — a recursive CTE is the standard SQL way to traverse it, instead of fetching one level at a time in application code with a loop of queries.
+
+# Coding: Find the Nth highest salary
+@ coding | Beginner | The single most common SQL interview query, solved with DENSE_RANK (handles ties correctly) and a classic subquery fallback. | SQL Query Practice
+
+## Schema
+
+```sql
+CREATE TABLE employees (id NUMBER, name VARCHAR2(50), salary NUMBER, dept_id NUMBER);
+```
+
+## Modern solution — DENSE_RANK (handles duplicate salaries correctly)
+
+```sql
+SELECT salary
+FROM (
+    SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk
+    FROM employees
+)
+WHERE rnk = 3;   -- 3rd highest salary
+```
+
+## Classic subquery approach (works on older engines without window functions)
+
+```sql
+SELECT MIN(salary) AS third_highest
+FROM (
+    SELECT DISTINCT salary
+    FROM employees
+    ORDER BY salary DESC
+    FETCH FIRST 3 ROWS ONLY
+);
+```
+
+## Why DENSE_RANK, not RANK, and not ROW_NUMBER
+`ROW_NUMBER` gives every row a unique number even with tied salaries, silently skipping a "real" 3rd-highest value when two employees are tied for 2nd. `RANK` leaves a **gap** after a tie (1,2,2,4). `DENSE_RANK` (1,2,2,3) is what "Nth highest **distinct** value" actually means.
+
+# Coding: Find employees earning more than their manager
+@ coding | Intermediate | A self-join on the same table to compare each employee's salary against their manager's, using the employee table's own manager_id column. | SQL Query Practice
+
+## Schema
+
+```sql
+CREATE TABLE employees (id NUMBER, name VARCHAR2(50), salary NUMBER, manager_id NUMBER);
+```
+
+## Solution
+
+```sql
+SELECT e.name AS employee_name, e.salary AS employee_salary,
+       m.name AS manager_name, m.salary AS manager_salary
+FROM employees e
+JOIN employees m ON e.manager_id = m.id
+WHERE e.salary > m.salary;
+```
+
+## Why this is called a "self-join"
+The table is joined to **itself** — once playing the role of "employee" (alias `e`) and once as "manager" (alias `m`) — which is the standard technique whenever a table has a column that references another row in that same table (hierarchies, reporting chains, category trees).
+
+# Coding: Find duplicate rows in a table
+@ coding | Beginner | Grouping by every column that defines "duplicate" and filtering with HAVING COUNT > 1, the standard duplicate-detection query. | SQL Query Practice
+
+## Solution
+
+```sql
+SELECT email, COUNT(*) AS occurrences
+FROM customers
+GROUP BY email
+HAVING COUNT(*) > 1;
+```
+
+## Getting the full duplicate rows, not just the count
+
+```sql
+SELECT c.*
+FROM customers c
+WHERE c.email IN (
+    SELECT email FROM customers GROUP BY email HAVING COUNT(*) > 1
+);
+```
+
+## Why HAVING, not WHERE, for the count filter
+`WHERE` filters individual rows **before** grouping; `COUNT(*)` only exists as a value **after** grouping — so a condition on an aggregate like `COUNT(*) > 1` must go in `HAVING`, which filters groups after aggregation.
+
+# Coding: Delete duplicate rows keeping one copy
+@ coding | Intermediate | Removing duplicate rows while keeping exactly one, using ROWID and a correlated subquery — an Oracle-specific but very common cleanup query. | SQL Query Practice
+
+## Solution — using ROWID (Oracle-specific)
+
+```sql
+DELETE FROM customers c1
+WHERE c1.ROWID > (
+    SELECT MIN(c2.ROWID)
+    FROM customers c2
+    WHERE c2.email = c1.email
+);
+```
+
+## Portable version — using ROW_NUMBER
+
+```sql
+DELETE FROM customers
+WHERE ROWID IN (
+    SELECT rid FROM (
+        SELECT ROWID AS rid,
+               ROW_NUMBER() OVER (PARTITION BY email ORDER BY id) AS rn
+        FROM customers
+    )
+    WHERE rn > 1
+);
+```
+
+## Why ROWID instead of the primary key here
+`ROWID` is Oracle's internal physical row address — it's guaranteed unique even when a table has no usable primary key defined, making it a reliable tiebreaker for "keep exactly one of these identical-looking rows."
+
+# Coding: Department-wise highest salary
+@ coding | Beginner | Finding the highest-paid employee in each department using GROUP BY, then the full row using a join or window function. | SQL Query Practice
+
+## Just the max salary per department
+
+```sql
+SELECT dept_id, MAX(salary) AS highest_salary
+FROM employees
+GROUP BY dept_id;
+```
+
+## The full employee row(s) for each department's top earner
+
+```sql
+SELECT e.*
+FROM employees e
+JOIN (
+    SELECT dept_id, MAX(salary) AS max_salary
+    FROM employees
+    GROUP BY dept_id
+) top ON e.dept_id = top.dept_id AND e.salary = top.max_salary;
+```
+
+## Why the second query needs a join back
+`GROUP BY` collapses rows into one per group, discarding all the OTHER columns (name, id) that didn't participate in the aggregation — to recover the full row of the employee who achieved that max, you have to join the aggregated result back to the original table.
+
+# Coding: Employees with no department assigned
+@ coding | Beginner | Using a LEFT JOIN with a NULL check to find employees that don't match any department — the standard "find the missing side" pattern. | SQL Query Practice
+
+## Solution
+
+```sql
+SELECT e.id, e.name
+FROM employees e
+LEFT JOIN departments d ON e.dept_id = d.id
+WHERE d.id IS NULL;
+```
+
+## Why LEFT JOIN, not INNER JOIN
+An `INNER JOIN` only keeps rows that match on **both** sides — an employee with no matching department would simply vanish from the result. `LEFT JOIN` keeps every row from `employees` regardless of a match, filling unmatched department columns with `NULL`, which the `WHERE d.id IS NULL` then detects.
+
+# Coding: Second highest salary without LIMIT or TOP
+@ coding | Intermediate | A portable way to find the second-highest value using a correlated subquery, for engines without LIMIT/FETCH support or as a resilience exercise. | SQL Query Practice
+
+## Solution
+
+```sql
+SELECT MAX(salary) AS second_highest
+FROM employees
+WHERE salary < (SELECT MAX(salary) FROM employees);
+```
+
+## Generalizing to the Nth highest with a correlated subquery
+
+```sql
+SELECT DISTINCT e1.salary
+FROM employees e1
+WHERE (
+    SELECT COUNT(DISTINCT e2.salary)
+    FROM employees e2
+    WHERE e2.salary > e1.salary
+) = N - 1;   -- substitute N, e.g. 2 for second-highest
+```
+
+## Why this is still asked even though window functions exist
+It's a classic test of whether you can reason about SQL in pure set-logic terms ("the value that exactly N-1 other distinct values are greater than") — some interviewers specifically disallow `LIMIT`/`FETCH`/`ROW_NUMBER` to force this kind of thinking.
+
+# Coding: Count employees per department, including empty departments
+@ coding | Beginner | A LEFT JOIN plus GROUP BY to count employees per department while still showing departments with zero employees. | SQL Query Practice
+
+## Solution
+
+```sql
+SELECT d.name AS department, COUNT(e.id) AS employee_count
+FROM departments d
+LEFT JOIN employees e ON e.dept_id = d.id
+GROUP BY d.name;
+```
+
+## Why COUNT(e.id), not COUNT(*)
+`COUNT(*)` would count every joined row, including the single `NULL`-filled row a `LEFT JOIN` produces for a department with no matching employees — that would (wrongly) show a count of 1 instead of 0. `COUNT(e.id)` only counts **non-NULL** values of `e.id`, correctly reporting 0 for empty departments.
+
+# Coding: Find three or more consecutive numbers in a table
+@ coding | Advanced | A classic "gaps and islands" problem: finding rows whose numeric column forms a run of at least three consecutive values, using LAG/LEAD. | SQL Query Practice
+
+## Schema
+
+```sql
+CREATE TABLE logs (id NUMBER, num NUMBER);
+```
+
+## Solution — using LEAD to peek ahead two rows
+
+```sql
+SELECT DISTINCT l1.num
+FROM logs l1
+WHERE l1.num + 1 = (SELECT num FROM logs l2 WHERE l2.id = l1.id + 1)
+  AND l1.num + 2 = (SELECT num FROM logs l3 WHERE l3.id = l1.id + 2);
+```
+
+## Cleaner window-function version
+
+```sql
+SELECT num
+FROM (
+    SELECT num,
+           num - ROW_NUMBER() OVER (ORDER BY id) AS grp
+    FROM logs
+)
+GROUP BY grp, num
+HAVING COUNT(*) >= 3;
+```
+
+## The trick behind the window-function version
+For a truly consecutive run, `num - ROW_NUMBER()` produces the **same constant value** for every row in that run (since both increase by exactly 1 together) — grouping by that computed constant naturally clusters consecutive runs together, a classic "gaps and islands" technique.
+
+# Coding: Running total (cumulative sum) with a window function
+@ coding | Intermediate | Computing a running total per row using SUM() OVER(), the canonical window-function use case replacing manual self-joins. | SQL Query Practice
+
+## Solution
+
+```sql
+SELECT order_date, amount,
+       SUM(amount) OVER (ORDER BY order_date) AS running_total
+FROM orders
+ORDER BY order_date;
+```
+
+## Running total per customer (partitioned)
+
+```sql
+SELECT customer_id, order_date, amount,
+       SUM(amount) OVER (PARTITION BY customer_id ORDER BY order_date) AS customer_running_total
+FROM orders;
+```
+
+## Why window functions replaced the old self-join approach
+Before window functions, a running total required a self-join or correlated subquery comparing each row against all **earlier** rows — an O(n²) operation. `SUM() OVER (ORDER BY ...)` computes the same result in a single pass the database engine can optimize far better.
+
+# Coding: Top 3 salaries per department
+@ coding | Intermediate | Using RANK() or DENSE_RANK() partitioned by department to get the top N earners within each group, not just overall. | SQL Query Practice
+
+## Solution
+
+```sql
+SELECT *
+FROM (
+    SELECT e.*, DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rnk
+    FROM employees e
+)
+WHERE rnk <= 3;
+```
+
+## Why PARTITION BY is the key addition
+Without `PARTITION BY dept_id`, `DENSE_RANK()` would rank every employee against the **entire** table, giving a single company-wide top 3 — partitioning resets the ranking independently within each department, which is what "top 3 **per department**" actually requires.
+
+# Coding: Pivot rows into columns
+@ coding | Advanced | Transforming row-based category data into a wide, column-per-category report using Oracle's PIVOT clause. | SQL Query Practice
+
+## Source data (rows)
+
+```text
+dept_id | quarter | revenue
+1       | Q1      | 1000
+1       | Q2      | 1500
+2       | Q1      | 900
+```
+
+## Solution using Oracle's PIVOT clause
+
+```sql
+SELECT *
+FROM (
+    SELECT dept_id, quarter, revenue FROM department_revenue
+)
+PIVOT (
+    SUM(revenue)
+    FOR quarter IN ('Q1' AS Q1, 'Q2' AS Q2, 'Q3' AS Q3, 'Q4' AS Q4)
+);
+```
+
+## Manual equivalent using conditional aggregation
+
+```sql
+SELECT dept_id,
+       SUM(CASE WHEN quarter = 'Q1' THEN revenue END) AS Q1,
+       SUM(CASE WHEN quarter = 'Q2' THEN revenue END) AS Q2
+FROM department_revenue
+GROUP BY dept_id;
+```
+
+## When to use PIVOT vs the manual version
+`PIVOT` is cleaner when the target column set is known ahead of time (fixed quarters); the `CASE WHEN` + `GROUP BY` approach works on any database, including ones without a native `PIVOT` clause, and is easier to make dynamic in application code.
+
+# Coding: Find gaps in a sequence of IDs
+@ coding | Intermediate | Detecting missing IDs in a sequence using LEAD() to compare each row's ID against the next one's, finding where the gap exceeds 1. | SQL Query Practice
+
+## Solution
+
+```sql
+SELECT id AS gap_start, next_id - 1 AS gap_end
+FROM (
+    SELECT id, LEAD(id) OVER (ORDER BY id) AS next_id
+    FROM orders
+)
+WHERE next_id - id > 1;
+```
+
+## Why LEAD, not a self-join on id+1
+A self-join assumes IDs increase by exactly 1 with no gaps to begin with (a circular assumption when you're trying to find gaps) — `LEAD()` simply looks at the **actual** next row in sorted order, whatever its ID value is, making it robust to however large a gap might be.
+
+# Coding: Employees who joined in the last 30 days
+@ coding | Beginner | A date-range filter using Oracle's SYSDATE and interval arithmetic, a very common "recent activity" style query. | SQL Query Practice
+
+## Solution
+
+```sql
+SELECT id, name, hire_date
+FROM employees
+WHERE hire_date >= SYSDATE - 30
+ORDER BY hire_date DESC;
+```
+
+## Using ADD_MONTHS for a month-based window instead
+
+```sql
+SELECT id, name, hire_date
+FROM employees
+WHERE hire_date >= ADD_MONTHS(SYSDATE, -1);   -- last 1 month
+```
+
+## Why SYSDATE - 30, not a hardcoded date
+Subtracting a number of days from `SYSDATE` keeps the query correct indefinitely as time passes — a hardcoded literal date would need to be manually updated every time the report is re-run, a common red flag in query review.
+
+# Coding: Self-join to build an employee-manager report
+@ coding | Beginner | A LEFT JOIN self-join to list every employee alongside their manager's name, including top-level employees with no manager. | SQL Query Practice
+
+## Solution
+
+```sql
+SELECT e.name AS employee, m.name AS manager
+FROM employees e
+LEFT JOIN employees m ON e.manager_id = m.id
+ORDER BY m.name, e.name;
+```
+
+## Why LEFT JOIN, not INNER JOIN, here specifically
+The CEO (or any top-level employee) typically has a `NULL` `manager_id` — an `INNER JOIN` would silently drop that row entirely since it has no match on the right side; `LEFT JOIN` keeps it, showing `NULL` for "manager."
+
+# Coding: Customers who placed an order in every month
+@ coding | Advanced | Finding customers active in all 12 months of a year by counting DISTINCT months per customer and comparing to 12. | SQL Query Practice
+
+## Solution
+
+```sql
+SELECT customer_id
+FROM orders
+WHERE EXTRACT(YEAR FROM order_date) = 2025
+GROUP BY customer_id
+HAVING COUNT(DISTINCT EXTRACT(MONTH FROM order_date)) = 12;
+```
+
+## Why COUNT(DISTINCT ...), not COUNT(*)
+A customer could place **multiple** orders in the same month — `COUNT(*)` would count every individual order, overcounting; `COUNT(DISTINCT EXTRACT(MONTH FROM order_date))` counts how many **unique** months they were active in, which is the actual condition being tested ("every month," not "twelve orders").
+
+# Coding: Month-over-month growth percentage
+@ coding | Advanced | Computing percentage change between each month and the previous one using LAG(), a standard reporting/analytics query. | SQL Query Practice
+
+## Solution
+
+```sql
+SELECT month, revenue,
+       ROUND(
+         (revenue - LAG(revenue) OVER (ORDER BY month)) 
+         / LAG(revenue) OVER (ORDER BY month) * 100, 2
+       ) AS growth_pct
+FROM monthly_revenue
+ORDER BY month;
+```
+
+## Why LAG, and why the first row is NULL
+`LAG(revenue)` fetches the revenue value from the **previous** row in the ordered result — for the very first month, there is no previous row, so `LAG()` correctly returns `NULL`, and the growth percentage for that first row is undefined (also `NULL`), which is the mathematically honest answer.
+
+# Coding: Calculate the median salary
+@ coding | Advanced | Computing a true median (not approximated by AVG) using Oracle's MEDIAN function, plus the manual percentile-based fallback. | SQL Query Practice
+
+## Solution — Oracle's built-in MEDIAN function
+
+```sql
+SELECT dept_id, MEDIAN(salary) AS median_salary
+FROM employees
+GROUP BY dept_id;
+```
+
+## Manual fallback using PERCENTILE_CONT (portable to other engines)
+
+```sql
+SELECT dept_id,
+       PERCENTILE_CONT(0.5) OVER (PARTITION BY dept_id ORDER BY salary) AS median_salary
+FROM employees;
+```
+
+## Why AVG is the wrong answer here
+`AVG` is heavily skewed by outliers (one executive's enormous salary pulls the average far above what a "typical" employee earns) — the **median** (the middle value when sorted) is far more representative of a typical salary, which is exactly why interviewers ask for it specifically, not just a mean.
+
+# Coding: Conditional aggregation with CASE WHEN
+@ coding | Intermediate | Using CASE WHEN inside an aggregate function to compute multiple conditional counts/sums in a single query pass. | SQL Query Practice
+
+## Solution
+
+```sql
+SELECT dept_id,
+       COUNT(CASE WHEN salary > 100000 THEN 1 END) AS high_earners,
+       COUNT(CASE WHEN salary <= 100000 THEN 1 END) AS other_earners,
+       SUM(CASE WHEN gender = 'F' THEN salary ELSE 0 END) AS total_female_salary
+FROM employees
+GROUP BY dept_id;
+```
+
+## Why this beats running three separate queries
+Each separate query would require its own full table scan; a single query with conditional aggregation computes **all** these conditional metrics in **one pass** over the data — a significant performance win on large tables, and it returns everything in one result set that's easy to use directly in a report.
+
+# Coding: Find overlapping date ranges
+@ coding | Advanced | Detecting overlapping reservation/booking periods using a self-join with the classic "starts before the other ends, and ends after the other starts" condition. | SQL Query Practice
+
+## Schema
+
+```sql
+CREATE TABLE bookings (id NUMBER, room_id NUMBER, start_date DATE, end_date DATE);
+```
+
+## Solution
+
+```sql
+SELECT b1.id AS booking1, b2.id AS booking2
+FROM bookings b1
+JOIN bookings b2 ON b1.room_id = b2.room_id
+                 AND b1.id < b2.id                       -- avoid matching a booking with itself or double-counting pairs
+                 AND b1.start_date < b2.end_date
+                 AND b2.start_date < b1.end_date;
+```
+
+## Why that overlap condition, specifically
+Two ranges overlap exactly when **each one starts before the other ends** — any other combination (one entirely before or after the other) fails at least one of those two comparisons, which is why both conditions, combined with AND, correctly capture every overlap case including partial ones.
+
+# Coding: Recursive CTE to build an organization chart
+@ coding | Advanced | Walking a manager-employee hierarchy top-down with a recursive CTE, showing each employee's depth in the org chart. | SQL Query Practice
+
+## Solution
+
+```sql
+WITH org_chart (id, name, manager_id, depth) AS (
+    SELECT id, name, manager_id, 0
+    FROM employees
+    WHERE manager_id IS NULL             -- anchor: the top of the hierarchy (e.g. the CEO)
+
+    UNION ALL
+
+    SELECT e.id, e.name, e.manager_id, oc.depth + 1
+    FROM employees e
+    JOIN org_chart oc ON e.manager_id = oc.id   -- recursive step: find each level's direct reports
+)
+SELECT LPAD(' ', depth * 2) || name AS org_tree, depth
+FROM org_chart
+ORDER BY depth, name;
+```
+
+## How a recursive CTE actually executes
+The "anchor" part runs once to seed the starting rows; the "recursive" part then re-runs repeatedly, each time using the **previous** iteration's output as its own input (via the self-reference to `org_chart`), until a run produces no new rows — exactly mirroring how you'd walk the hierarchy level by level in code.
+
+# Coding: Find the Nth row using ROW_NUMBER
+@ coding | Beginner | Fetching an arbitrary Nth row from a result set by wrapping ROW_NUMBER() in a subquery, independent of any particular column's value. | SQL Query Practice
+
+## Solution
+
+```sql
+SELECT *
+FROM (
+    SELECT e.*, ROW_NUMBER() OVER (ORDER BY id) AS rn
+    FROM employees e
+)
+WHERE rn = 5;   -- the 5th row, by id order
+```
+
+## Why you can't just do `WHERE ROW_NUMBER() = 5` directly
+Window functions like `ROW_NUMBER()` are computed as part of the `SELECT` list, logically **after** the `WHERE` clause is evaluated — so you can't reference a window function's result directly in the same query's `WHERE`. Wrapping the whole thing in a subquery lets you filter on the already-computed `rn` column in the outer query's `WHERE`.
+
+# Coding: Employees who have never placed an order
+@ coding | Intermediate | Comparing NOT EXISTS against NOT IN for finding "anti-join" rows, and why NOT IN silently breaks when NULLs are present. | SQL Query Practice
+
+## NOT EXISTS — the safe, recommended approach
+
+```sql
+SELECT e.id, e.name
+FROM employees e
+WHERE NOT EXISTS (
+    SELECT 1 FROM orders o WHERE o.employee_id = e.id
+);
+```
+
+## NOT IN — looks equivalent, but has a trap
+
+```sql
+SELECT e.id, e.name
+FROM employees e
+WHERE e.id NOT IN (SELECT employee_id FROM orders);
+```
+
+## Why NOT IN can silently return zero rows
+If **any** row in the `orders` subquery has a `NULL` `employee_id`, the entire `NOT IN` comparison evaluates to `UNKNOWN` for every row, and the query returns **nothing at all** — a subtle, easy-to-miss correctness bug. `NOT EXISTS` has no such issue, which is why it's the generally preferred pattern for anti-joins.
+
+# Coding: Update a column based on a join
+@ coding | Intermediate | Updating one table's column using values looked up from a joined table, using Oracle's UPDATE...correlated-subquery pattern. | SQL Query Practice
+
+## Problem
+Set each order's `customer_tier` column based on the customer's current `tier` in the `customers` table.
+
+## Solution — correlated subquery (standard SQL, portable)
+
+```sql
+UPDATE orders o
+SET customer_tier = (
+    SELECT c.tier FROM customers c WHERE c.id = o.customer_id
+)
+WHERE EXISTS (
+    SELECT 1 FROM customers c WHERE c.id = o.customer_id
+);
+```
+
+## Oracle-specific MERGE alternative (often clearer for larger updates)
+
+```sql
+MERGE INTO orders o
+USING customers c ON (o.customer_id = c.id)
+WHEN MATCHED THEN UPDATE SET o.customer_tier = c.tier;
+```
+
+## Why the WHERE EXISTS guard matters
+Without it, an order whose `customer_id` doesn't match any row in `customers` would have its `customer_tier` subquery return no rows, which `UPDATE ... SET col = (subquery)` turns into `NULL` — silently wiping out any existing value instead of leaving it untouched.
+
+# Coding: Moving average over the last 3 rows
+@ coding | Advanced | Computing a trailing moving average using a window frame clause (ROWS BETWEEN), the window-function feature most people haven't used. | SQL Query Practice
+
+## Solution
+
+```sql
+SELECT order_date, revenue,
+       AVG(revenue) OVER (
+           ORDER BY order_date
+           ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+       ) AS moving_avg_3day
+FROM daily_revenue
+ORDER BY order_date;
+```
+
+## Why the ROWS BETWEEN clause is the key piece
+Without a frame clause, `AVG() OVER (ORDER BY ...)` defaults to `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` — a running average over **everything so far**, not a fixed trailing window. `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW` explicitly limits the window to exactly the current row plus the two immediately before it, which is what a genuine "3-row moving average" requires.
+
+# Coding: Find the Oracle-specific hierarchical query using CONNECT BY
+@ coding | Advanced | Oracle's native hierarchical-query syntax as an alternative to a recursive CTE, including LEVEL and SYS_CONNECT_BY_PATH. | SQL Query Practice
+
+## Solution
+
+```sql
+SELECT LPAD(' ', (LEVEL - 1) * 2) || name AS org_tree,
+       LEVEL,
+       SYS_CONNECT_BY_PATH(name, '/') AS full_path
+FROM employees
+START WITH manager_id IS NULL
+CONNECT BY PRIOR id = manager_id
+ORDER SIBLINGS BY name;
+```
+
+## CONNECT BY vs a recursive CTE
+`CONNECT BY` is Oracle's original, proprietary way to walk hierarchies (predating recursive CTEs in the SQL standard) — it comes with handy built-ins like `LEVEL` (depth) and `SYS_CONNECT_BY_PATH` (the full ancestor path as a string) that a standard recursive CTE has to compute manually, but it's not portable to other database engines the way a recursive CTE is.
+
+# Coding: Find the most frequently ordered product per category
+@ coding | Advanced | Combining GROUP BY, a window function, and a filter to find the top item per category — a frequent "top-N-per-group" variant. | SQL Query Practice
+
+## Solution
+
+```sql
+SELECT category, product_name, order_count
+FROM (
+    SELECT p.category, p.product_name,
+           COUNT(*) AS order_count,
+           RANK() OVER (PARTITION BY p.category ORDER BY COUNT(*) DESC) AS rnk
+    FROM order_items oi
+    JOIN products p ON p.id = oi.product_id
+    GROUP BY p.category, p.product_name
+)
+WHERE rnk = 1;
+```
+
+## Why GROUP BY and the window function coexist in one query
+`GROUP BY` first collapses raw order-item rows into one row per `(category, product_name)` pair with its `COUNT(*)`; the window function then operates **on top of** that already-aggregated result to rank those counts within each category — aggregation and windowing are two separate, sequential steps in the same query, not competing techniques.

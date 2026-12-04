@@ -13,6 +13,31 @@
   <url><loc>https://example.com/topics/java/explain-synchronized-volatile-and-executorservice-in-java-co.html</loc></url>
   <url><loc>https://example.com/topics/java/coding-reverse-a-string-check-palindrome-and-find-first-non-.html</loc></url>
   <url><loc>https://example.com/topics/java/coding-implement-an-lru-cache.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-reverse-a-singly-linked-list.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-detect-a-cycle-in-a-linked-list.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-find-the-middle-node-of-a-linked-list.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-merge-two-sorted-linked-lists.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-two-sum.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-find-duplicate-elements-in-an-array.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-first-non-repeating-character-in-a-string.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-check-if-two-strings-are-anagrams.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-implement-a-stack-using-an-array.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-implement-a-queue-using-two-stacks.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-maximum-subarray-sum-kadane-s-algorithm.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-binary-search-iterative-and-recursive.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-kth-largest-element-in-an-array.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-remove-duplicates-from-a-sorted-array-in-place.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-rotate-an-array-to-the-right-by-k-steps.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-implement-merge-sort.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-implement-quicksort.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-find-the-missing-number-in-1-n.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-check-if-a-binary-tree-is-height-balanced.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-level-order-bfs-traversal-of-a-binary-tree.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-lowest-common-ancestor-in-a-binary-search-tree.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-valid-parentheses-checker.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-merge-overlapping-intervals.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-longest-substring-without-repeating-characters.html</loc></url>
+  <url><loc>https://example.com/topics/java/coding-producer-consumer-using-wait-notify.html</loc></url>
   <url><loc>https://example.com/topics/java/what-are-the-main-features-of-java.html</loc></url>
   <url><loc>https://example.com/topics/java/jdk-vs-jre-vs-jvm.html</loc></url>
   <url><loc>https://example.com/topics/java/how-does-jvm-work.html</loc></url>
@@ -322,6 +347,33 @@
   <url><loc>https://example.com/topics/database/stored-procedures-vs-application-level-logic.html</loc></url>
   <url><loc>https://example.com/topics/database/query-optimization-checklist.html</loc></url>
   <url><loc>https://example.com/topics/database/ctes-common-table-expressions-and-recursive-queries.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-find-the-nth-highest-salary.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-find-employees-earning-more-than-their-manager.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-find-duplicate-rows-in-a-table.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-delete-duplicate-rows-keeping-one-copy.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-department-wise-highest-salary.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-employees-with-no-department-assigned.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-second-highest-salary-without-limit-or-top.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-count-employees-per-department-including-empty-depart.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-find-three-or-more-consecutive-numbers-in-a-table.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-running-total-cumulative-sum-with-a-window-function.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-top-3-salaries-per-department.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-pivot-rows-into-columns.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-find-gaps-in-a-sequence-of-ids.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-employees-who-joined-in-the-last-30-days.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-self-join-to-build-an-employee-manager-report.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-customers-who-placed-an-order-in-every-month.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-month-over-month-growth-percentage.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-calculate-the-median-salary.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-conditional-aggregation-with-case-when.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-find-overlapping-date-ranges.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-recursive-cte-to-build-an-organization-chart.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-find-the-nth-row-using-row-number.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-employees-who-have-never-placed-an-order.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-update-a-column-based-on-a-join.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-moving-average-over-the-last-3-rows.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-find-the-oracle-specific-hierarchical-query-using-con.html</loc></url>
+  <url><loc>https://example.com/topics/database/coding-find-the-most-frequently-ordered-product-per-category.html</loc></url>
   <url><loc>https://example.com/topics/javascript.html</loc></url>
   <url><loc>https://example.com/topics/javascript/var-vs-let-vs-const.html</loc></url>
   <url><loc>https://example.com/topics/javascript/hoisting.html</loc></url>
@@ -355,6 +407,29 @@
   <url><loc>https://example.com/topics/javascript/typeof-vs-instanceof.html</loc></url>
   <url><loc>https://example.com/topics/javascript/the-new-keyword-what-happens-under-the-hood.html</loc></url>
   <url><loc>https://example.com/topics/javascript/web-apis-vs-the-js-engine-what-does-the-browser-provide-vs-t.html</loc></url>
+  <url><loc>https://example.com/topics/javascript/coding-implement-debounce-and-throttle-from-scratch.html</loc></url>
+  <url><loc>https://example.com/topics/javascript/coding-implement-a-deep-clone-function.html</loc></url>
+  <url><loc>https://example.com/topics/javascript/coding-flatten-a-nested-array.html</loc></url>
+  <url><loc>https://example.com/topics/javascript/coding-implement-array-prototype-map-filter-and-reduce-as-po.html</loc></url>
+  <url><loc>https://example.com/topics/javascript/coding-implement-a-custom-promise-all.html</loc></url>
+  <url><loc>https://example.com/topics/javascript/coding-implement-a-curry-function.html</loc></url>
+  <url><loc>https://example.com/topics/javascript/coding-implement-a-memoize-function.html</loc></url>
+  <url><loc>https://example.com/topics/javascript/coding-check-if-a-string-is-a-palindrome.html</loc></url>
+  <url><loc>https://example.com/topics/javascript/coding-two-sum-in-javascript.html</loc></url>
+  <url><loc>https://example.com/topics/javascript/coding-find-duplicate-values-in-an-array.html</loc></url>
+  <url><loc>https://example.com/topics/javascript/coding-group-an-array-of-objects-by-a-key.html</loc></url>
+  <url><loc>https://example.com/topics/javascript/coding-implement-a-simple-eventemitter-class.html</loc></url>
+  <url><loc>https://example.com/topics/javascript/coding-implement-your-own-function-prototype-bind.html</loc></url>
+  <url><loc>https://example.com/topics/javascript/coding-implement-a-basic-promise-from-scratch.html</loc></url>
+  <url><loc>https://example.com/topics/javascript/coding-deep-compare-two-objects-deep-equal.html</loc></url>
+  <url><loc>https://example.com/topics/javascript/coding-implement-array-chunking.html</loc></url>
+  <url><loc>https://example.com/topics/javascript/coding-implement-a-simple-rate-limiter-throttling-queue.html</loc></url>
+  <url><loc>https://example.com/topics/javascript/coding-reverse-a-string-without-built-in-reverse.html</loc></url>
+  <url><loc>https://example.com/topics/javascript/coding-implement-a-basic-pub-sub-pattern.html</loc></url>
+  <url><loc>https://example.com/topics/javascript/coding-convert-a-flat-object-with-dot-path-keys-into-a-neste.html</loc></url>
+  <url><loc>https://example.com/topics/javascript/coding-implement-an-array-prototype-flat-polyfill.html</loc></url>
+  <url><loc>https://example.com/topics/javascript/coding-check-balanced-parentheses-in-javascript.html</loc></url>
+  <url><loc>https://example.com/topics/javascript/coding-implement-a-basic-lru-cache-using-map.html</loc></url>
   <url><loc>https://example.com/topics/android.html</loc></url>
   <url><loc>https://example.com/topics/android/activity-lifecycle.html</loc></url>
   <url><loc>https://example.com/topics/android/fragment-lifecycle-and-fragment-vs-activity.html</loc></url>
