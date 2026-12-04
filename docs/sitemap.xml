@@ -123,6 +123,48 @@
   <url><loc>https://example.com/topics/angular/observable-vs-promise-and-when-to-use-switchmap-mergemap-con.html</loc></url>
   <url><loc>https://example.com/topics/angular/coding-build-a-reactive-form-with-validation.html</loc></url>
   <url><loc>https://example.com/topics/angular/coding-create-an-http-interceptor-and-a-route-guard.html</loc></url>
+  <url><loc>https://example.com/topics/angular/what-is-angular-and-how-does-it-differ-from-angularjs.html</loc></url>
+  <url><loc>https://example.com/topics/angular/components-vs-directives-vs-pipes.html</loc></url>
+  <url><loc>https://example.com/topics/angular/structural-vs-attribute-directives.html</loc></url>
+  <url><loc>https://example.com/topics/angular/what-is-a-standalone-component.html</loc></url>
+  <url><loc>https://example.com/topics/angular/ngmodules-vs-standalone-apis-when-to-use-each.html</loc></url>
+  <url><loc>https://example.com/topics/angular/what-is-content-projection-ng-content.html</loc></url>
+  <url><loc>https://example.com/topics/angular/viewchild-vs-contentchild.html</loc></url>
+  <url><loc>https://example.com/topics/angular/input-vs-output.html</loc></url>
+  <url><loc>https://example.com/topics/angular/what-are-angular-signals.html</loc></url>
+  <url><loc>https://example.com/topics/angular/computed-and-effect-in-signals.html</loc></url>
+  <url><loc>https://example.com/topics/angular/signals-vs-rxjs-when-to-use-which.html</loc></url>
+  <url><loc>https://example.com/topics/angular/what-is-a-pure-pipe-vs-impure-pipe.html</loc></url>
+  <url><loc>https://example.com/topics/angular/custom-pipes-how-do-you-write-one.html</loc></url>
+  <url><loc>https://example.com/topics/angular/custom-directives-how-do-you-write-one.html</loc></url>
+  <url><loc>https://example.com/topics/angular/ngif-ngfor-vs-if-for-what-changed.html</loc></url>
+  <url><loc>https://example.com/topics/angular/trackby-function-why-is-it-important.html</loc></url>
+  <url><loc>https://example.com/topics/angular/what-is-angular-s-dependency-injection-hierarchy.html</loc></url>
+  <url><loc>https://example.com/topics/angular/multi-providers-injectiontoken.html</loc></url>
+  <url><loc>https://example.com/topics/angular/what-is-a-service-and-how-do-you-share-state-between-compone.html</loc></url>
+  <url><loc>https://example.com/topics/angular/angular-router-basic-setup-and-lazy-loading.html</loc></url>
+  <url><loc>https://example.com/topics/angular/route-resolvers.html</loc></url>
+  <url><loc>https://example.com/topics/angular/route-guard-types-canactivate-candeactivate-canmatch.html</loc></url>
+  <url><loc>https://example.com/topics/angular/what-is-angular-universal-ssr.html</loc></url>
+  <url><loc>https://example.com/topics/angular/hydration-in-angular.html</loc></url>
+  <url><loc>https://example.com/topics/angular/rxjs-operators-map-filter-debouncetime-distinctuntilchanged.html</loc></url>
+  <url><loc>https://example.com/topics/angular/subject-vs-behaviorsubject-vs-replaysubject-vs-asyncsubject.html</loc></url>
+  <url><loc>https://example.com/topics/angular/unsubscribing-from-observables-preventing-memory-leaks.html</loc></url>
+  <url><loc>https://example.com/topics/angular/httpclient-interceptor-chain-and-error-handling.html</loc></url>
+  <url><loc>https://example.com/topics/angular/template-driven-vs-reactive-forms.html</loc></url>
+  <url><loc>https://example.com/topics/angular/formarray-dynamic-forms.html</loc></url>
+  <url><loc>https://example.com/topics/angular/custom-validators-sync-and-async.html</loc></url>
+  <url><loc>https://example.com/topics/angular/angular-change-detection-strategies-default-vs-onpush-in-dep.html</loc></url>
+  <url><loc>https://example.com/topics/angular/zoneless-angular-can-you-get-rid-of-zone-js.html</loc></url>
+  <url><loc>https://example.com/topics/angular/ivy-what-changed-in-angular-s-rendering-engine.html</loc></url>
+  <url><loc>https://example.com/topics/angular/aot-vs-jit-compilation.html</loc></url>
+  <url><loc>https://example.com/topics/angular/what-is-tree-shaking-and-how-does-providedin-root-support-it.html</loc></url>
+  <url><loc>https://example.com/topics/angular/angular-cli-common-commands-and-schematics.html</loc></url>
+  <url><loc>https://example.com/topics/angular/state-management-ngrx-basics-store-actions-reducers-effects-.html</loc></url>
+  <url><loc>https://example.com/topics/angular/ngrx-vs-plain-services-rxjs-signals-when-do-you-need-it.html</loc></url>
+  <url><loc>https://example.com/topics/angular/testing-testbed-and-shallow-vs-deep-component-tests.html</loc></url>
+  <url><loc>https://example.com/topics/angular/testing-services-with-httptestingcontroller.html</loc></url>
+  <url><loc>https://example.com/topics/angular/performance-optimization-checklist-for-angular-apps.html</loc></url>
   <url><loc>https://example.com/topics/react.html</loc></url>
   <url><loc>https://example.com/topics/react/what-is-the-virtual-dom-and-how-does-reconciliation-work.html</loc></url>
   <url><loc>https://example.com/topics/react/explain-usestate-and-useeffect-including-the-dependency-arra.html</loc></url>
@@ -131,6 +173,47 @@
   <url><loc>https://example.com/topics/react/controlled-vs-uncontrolled-components-and-lifting-state-up.html</loc></url>
   <url><loc>https://example.com/topics/react/coding-write-a-usedebounce-custom-hook-and-a-debounced-searc.html</loc></url>
   <url><loc>https://example.com/topics/react/coding-fetch-data-with-a-reusable-usefetch-hook-loading-erro.html</loc></url>
+  <url><loc>https://example.com/topics/react/what-is-jsx-and-how-is-it-compiled.html</loc></url>
+  <url><loc>https://example.com/topics/react/functional-vs-class-components.html</loc></url>
+  <url><loc>https://example.com/topics/react/what-is-the-fiber-architecture.html</loc></url>
+  <url><loc>https://example.com/topics/react/reconciliation-and-keys-why-keys-matter.html</loc></url>
+  <url><loc>https://example.com/topics/react/useref-what-is-it-used-for.html</loc></url>
+  <url><loc>https://example.com/topics/react/usereducer-vs-usestate.html</loc></url>
+  <url><loc>https://example.com/topics/react/uselayouteffect-vs-useeffect.html</loc></url>
+  <url><loc>https://example.com/topics/react/rules-of-hooks-why-can-t-hooks-be-conditional.html</loc></url>
+  <url><loc>https://example.com/topics/react/what-causes-unnecessary-re-renders-and-how-do-you-prevent-th.html</loc></url>
+  <url><loc>https://example.com/topics/react/props-drilling-what-is-it-and-what-are-the-solutions.html</loc></url>
+  <url><loc>https://example.com/topics/react/context-api-deep-dive-performance-pitfalls.html</loc></url>
+  <url><loc>https://example.com/topics/react/redux-core-concepts-store-actions-reducers.html</loc></url>
+  <url><loc>https://example.com/topics/react/redux-toolkit-why-use-it-over-plain-redux.html</loc></url>
+  <url><loc>https://example.com/topics/react/redux-middleware-redux-thunk-vs-redux-saga.html</loc></url>
+  <url><loc>https://example.com/topics/react/zustand-recoil-jotai-alternatives-to-redux.html</loc></url>
+  <url><loc>https://example.com/topics/react/tanstack-query-react-query-why-use-it-over-useeffect-for-dat.html</loc></url>
+  <url><loc>https://example.com/topics/react/suspense-and-react-lazy.html</loc></url>
+  <url><loc>https://example.com/topics/react/error-boundaries.html</loc></url>
+  <url><loc>https://example.com/topics/react/portals-in-react.html</loc></url>
+  <url><loc>https://example.com/topics/react/fragments-why-use.html</loc></url>
+  <url><loc>https://example.com/topics/react/higher-order-components-hoc.html</loc></url>
+  <url><loc>https://example.com/topics/react/render-props-pattern.html</loc></url>
+  <url><loc>https://example.com/topics/react/compound-components-pattern.html</loc></url>
+  <url><loc>https://example.com/topics/react/react-router-nested-and-dynamic-routes.html</loc></url>
+  <url><loc>https://example.com/topics/react/useparams-usenavigate-uselocation.html</loc></url>
+  <url><loc>https://example.com/topics/react/server-side-rendering-with-react-next-js-basics.html</loc></url>
+  <url><loc>https://example.com/topics/react/hydration-mismatch-errors-what-causes-them.html</loc></url>
+  <url><loc>https://example.com/topics/react/react-server-components-what-are-they.html</loc></url>
+  <url><loc>https://example.com/topics/react/concurrent-rendering-starttransition-and-usedeferredvalue.html</loc></url>
+  <url><loc>https://example.com/topics/react/strict-mode-what-does-it-do.html</loc></url>
+  <url><loc>https://example.com/topics/react/typescript-vs-proptypes-for-type-checking.html</loc></url>
+  <url><loc>https://example.com/topics/react/testing-with-react-testing-library-the-philosophy.html</loc></url>
+  <url><loc>https://example.com/topics/react/mocking-api-calls-in-tests-msw.html</loc></url>
+  <url><loc>https://example.com/topics/react/performance-profiling-react-devtools-profiler.html</loc></url>
+  <url><loc>https://example.com/topics/react/code-splitting-strategies.html</loc></url>
+  <url><loc>https://example.com/topics/react/styling-approaches-css-modules-vs-styled-components-vs-tailw.html</loc></url>
+  <url><loc>https://example.com/topics/react/controlled-inputs-with-multiple-fields-and-file-uploads.html</loc></url>
+  <url><loc>https://example.com/topics/react/useid-hook.html</loc></url>
+  <url><loc>https://example.com/topics/react/usesyncexternalstore.html</loc></url>
+  <url><loc>https://example.com/topics/react/event-handling-and-synthetic-events.html</loc></url>
+  <url><loc>https://example.com/topics/react/memoization-pitfalls-when-do-memo-usememo-hurt-performance.html</loc></url>
   <url><loc>https://example.com/topics/microservices.html</loc></url>
   <url><loc>https://example.com/topics/microservices/monolith-vs-microservices-what-are-the-trade-offs-and-the-ke.html</loc></url>
   <url><loc>https://example.com/topics/microservices/what-is-an-api-gateway-and-how-do-service-discovery-and-load.html</loc></url>
