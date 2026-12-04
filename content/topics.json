@@ -42,6 +42,27 @@
   "intro": "Everything from partitions and offsets to exactly-once semantics, with producer and consumer code."
  },
  {
+  "id": "database",
+  "name": "Database & SQL",
+  "color": "#2563eb",
+  "blurb": "SQL fundamentals, indexing, transactions, normalization and SQL vs NoSQL.",
+  "intro": "Query writing, indexing and locking internals, ACID and isolation levels, and when to reach for NoSQL instead."
+ },
+ {
+  "id": "javascript",
+  "name": "JavaScript",
+  "color": "#eab308",
+  "blurb": "Closures, the event loop, async patterns, prototypes and ES6+ features.",
+  "intro": "The language fundamentals interviewers probe hardest: closures, this, the event loop, promises and prototypal inheritance."
+ },
+ {
+  "id": "android",
+  "name": "Android",
+  "color": "#3ddc84",
+  "blurb": "Activity/Fragment lifecycle, Jetpack Compose, coroutines, architecture and performance.",
+  "intro": "Modern Android development with Kotlin, Compose and coroutines, plus the architecture and lifecycle questions every Android interview asks."
+ },
+ {
   "id": "aws",
   "name": "AWS",
   "color": "#f59e0b",

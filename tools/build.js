@@ -164,7 +164,7 @@ for (const t of topics) {
 
 /* -------------------------------------------------------------------- layout */
 const NAV = [['index.html', 'Home'], ['topics.html', 'Topics'], ['about.html', 'About Us'], ['search.html', 'Search']];
-const ICONS = { java: '☕', 'spring-boot': '🍃', angular: '🅰️', react: '⚛️', microservices: '🧩', kafka: '📨', aws: '☁️', 'system-design': '🏗️', leadership: '🧭' };
+const ICONS = { java: '☕', 'spring-boot': '🍃', angular: '🅰️', react: '⚛️', microservices: '🧩', kafka: '📨', aws: '☁️', 'system-design': '🏗️', leadership: '🧭', database: '🗄️', javascript: '🟨', android: '🤖' };
 
 function layout({ title, desc, root, page, body, canonical }) {
   const fullTitle = page === 'index.html' ? `${CONFIG.name} – Java, Spring Boot, Angular, React, Kafka, AWS Interview Questions` : `${title} | ${CONFIG.name}`;

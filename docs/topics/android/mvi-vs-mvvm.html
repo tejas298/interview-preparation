@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MVI vs MVVM? – Android Interview Question | InterviewPrep Hub</title>
+<meta name="description" content="Unidirectional, single-state-object architecture versus MVVM's more flexible observable properties, with the trade-offs.">
+<link rel="canonical" href="https://example.com/topics/android/mvi-vs-mvvm.html">
+<meta property="og:title" content="MVI vs MVVM? – Android Interview Question | InterviewPrep Hub"><meta property="og:description" content="Unidirectional, single-state-object architecture versus MVVM's more flexible observable properties, with the trade-offs."><meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>try{if(localStorage.theme==='dark'||(!localStorage.theme&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-root="../../">
+<header class="site-header">
+  <div class="glass-panel header-bar">
+    <a href="../../index.html" class="brand" aria-label="InterviewPrep Hub home"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+    <nav class="nav-desktop" aria-label="Main"><a href="../../index.html" class="nav-link">Home</a><a href="../../topics.html" class="nav-link">Topics</a><a href="../../about.html" class="nav-link">About Us</a><a href="../../search.html" class="nav-link">Search</a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
+      <a href="../../contact.html" class="btn btn-primary btn-sm">CONTACT</a>
+    </nav>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+  <div class="glass-panel mobile-menu" id="mobile-menu" hidden>
+    <a href="../../index.html" class="nav-link">Home</a><a href="../../topics.html" class="nav-link">Topics</a><a href="../../about.html" class="nav-link">About Us</a><a href="../../search.html" class="nav-link">Search</a><a href="../../contact.html" class="nav-link">Contact</a>
+    <button class="nav-link" id="theme-toggle-m" type="button">Toggle theme</button>
+  </div>
+</header>
+<main id="main"><section class="section q-page"><div class="container q-layout">
+        <aside class="q-side"><h4>Android</h4><nav><a href="../../topics/android/activity-lifecycle.html" class="" data-url="android/activity-lifecycle"><span class="num">1</span><span>Activity lifecycle?</span></a><a href="../../topics/android/fragment-lifecycle-and-fragment-vs-activity.html" class="" data-url="android/fragment-lifecycle-and-fragment-vs-activity"><span class="num">2</span><span>Fragment lifecycle and Fragment vs Activity?</span></a><a href="../../topics/android/what-is-jetpack-compose-and-how-does-it-differ-from-the-view.html" class="" data-url="android/what-is-jetpack-compose-and-how-does-it-differ-from-the-view"><span class="num">3</span><span>What is Jetpack Compose and how does it differ from the View system?</span></a><a href="../../topics/android/state-management-in-compose-remember-mutablestateof-state-ho.html" class="" data-url="android/state-management-in-compose-remember-mutablestateof-state-ho"><span class="num">4</span><span>State management in Compose (remember, mutableStateOf, state hoisting)?</span></a><a href="../../topics/android/recomposition-what-triggers-it-and-how-do-you-avoid-unnecess.html" class="" data-url="android/recomposition-what-triggers-it-and-how-do-you-avoid-unnecess"><span class="num">5</span><span>Recomposition — what triggers it and how do you avoid unnecessary recomposition?</span></a><a href="../../topics/android/viewmodel-and-why-does-it-survive-configuration-changes.html" class="" data-url="android/viewmodel-and-why-does-it-survive-configuration-changes"><span class="num">6</span><span>ViewModel and why does it survive configuration changes?</span></a><a href="../../topics/android/livedata-vs-stateflow.html" class="" data-url="android/livedata-vs-stateflow"><span class="num">7</span><span>LiveData vs StateFlow?</span></a><a href="../../topics/android/kotlin-coroutines-basics.html" class="" data-url="android/kotlin-coroutines-basics"><span class="num">8</span><span>Kotlin Coroutines — basics?</span></a><a href="../../topics/android/coroutine-scopes-and-structured-concurrency.html" class="" data-url="android/coroutine-scopes-and-structured-concurrency"><span class="num">9</span><span>Coroutine scopes and structured concurrency?</span></a><a href="../../topics/android/dispatchers-main-io-default.html" class="" data-url="android/dispatchers-main-io-default"><span class="num">10</span><span>Dispatchers (Main, IO, Default)?</span></a><a href="../../topics/android/room-database-basics.html" class="" data-url="android/room-database-basics"><span class="num">11</span><span>Room database — basics?</span></a><a href="../../topics/android/retrofit-for-networking.html" class="" data-url="android/retrofit-for-networking"><span class="num">12</span><span>Retrofit for networking?</span></a><a href="../../topics/android/dependency-injection-with-hilt-dagger.html" class="" data-url="android/dependency-injection-with-hilt-dagger"><span class="num">13</span><span>Dependency Injection with Hilt/Dagger?</span></a><a href="../../topics/android/mvvm-architecture-in-android.html" class="" data-url="android/mvvm-architecture-in-android"><span class="num">14</span><span>MVVM architecture in Android?</span></a><a href="../../topics/android/mvi-vs-mvvm.html" class="active" data-url="android/mvi-vs-mvvm"><span class="num">15</span><span>MVI vs MVVM?</span></a><a href="../../topics/android/intent-explicit-vs-implicit.html" class="" data-url="android/intent-explicit-vs-implicit"><span class="num">16</span><span>Intent — explicit vs implicit?</span></a><a href="../../topics/android/services-foreground-vs-background-and-workmanager.html" class="" data-url="android/services-foreground-vs-background-and-workmanager"><span class="num">17</span><span>Services: Foreground vs Background, and WorkManager?</span></a><a href="../../topics/android/broadcast-receivers.html" class="" data-url="android/broadcast-receivers"><span class="num">18</span><span>Broadcast receivers?</span></a><a href="../../topics/android/content-providers.html" class="" data-url="android/content-providers"><span class="num">19</span><span>Content providers?</span></a><a href="../../topics/android/android-app-components-overview.html" class="" data-url="android/android-app-components-overview"><span class="num">20</span><span>Android app components overview?</span></a><a href="../../topics/android/jetpack-navigation-component.html" class="" data-url="android/jetpack-navigation-component"><span class="num">21</span><span>Jetpack Navigation component?</span></a><a href="../../topics/android/recyclerview-and-the-viewholder-pattern.html" class="" data-url="android/recyclerview-and-the-viewholder-pattern"><span class="num">22</span><span>RecyclerView and the ViewHolder pattern?</span></a><a href="../../topics/android/memory-leaks-in-android-common-causes-and-leakcanary.html" class="" data-url="android/memory-leaks-in-android-common-causes-and-leakcanary"><span class="num">23</span><span>Memory leaks in Android — common causes and LeakCanary?</span></a><a href="../../topics/android/anr-application-not-responding-causes-and-prevention.html" class="" data-url="android/anr-application-not-responding-causes-and-prevention"><span class="num">24</span><span>ANR (Application Not Responding) — causes and prevention?</span></a><a href="../../topics/android/app-permissions-runtime-permissions.html" class="" data-url="android/app-permissions-runtime-permissions"><span class="num">25</span><span>App permissions (runtime permissions)?</span></a><a href="../../topics/android/parcelable-vs-serializable.html" class="" data-url="android/parcelable-vs-serializable"><span class="num">26</span><span>Parcelable vs Serializable?</span></a><a href="../../topics/android/sharedpreferences-vs-datastore.html" class="" data-url="android/sharedpreferences-vs-datastore"><span class="num">27</span><span>SharedPreferences vs DataStore?</span></a><a href="../../topics/android/android-build-process-gradle-apk-vs-aab.html" class="" data-url="android/android-build-process-gradle-apk-vs-aab"><span class="num">28</span><span>Android build process (Gradle, APK vs AAB)?</span></a><a href="../../topics/android/proguard-r8-code-shrinking-and-obfuscation.html" class="" data-url="android/proguard-r8-code-shrinking-and-obfuscation"><span class="num">29</span><span>ProGuard/R8 — code shrinking and obfuscation?</span></a><a href="../../topics/android/multithreading-in-android-handler-looper-from-asynctask-to-c.html" class="" data-url="android/multithreading-in-android-handler-looper-from-asynctask-to-c"><span class="num">30</span><span>Multithreading in Android (Handler/Looper, from AsyncTask to Coroutines)?</span></a><a href="../../topics/android/jetpack-compose-side-effects-launchedeffect-disposableeffect.html" class="" data-url="android/jetpack-compose-side-effects-launchedeffect-disposableeffect"><span class="num">31</span><span>Jetpack Compose side effects (LaunchedEffect, DisposableEffect, SideEffect)?</span></a><a href="../../topics/android/testing-in-android-espresso-junit-mockito.html" class="" data-url="android/testing-in-android-espresso-junit-mockito"><span class="num">32</span><span>Testing in Android (Espresso, JUnit, Mockito)?</span></a><a href="../../topics/android/app-startup-optimization.html" class="" data-url="android/app-startup-optimization"><span class="num">33</span><span>App startup optimization?</span></a><a href="../../topics/android/deep-links-and-app-linking.html" class="" data-url="android/deep-links-and-app-linking"><span class="num">34</span><span>Deep links and app linking?</span></a><a href="../../topics/android/security-best-practices-in-android-apps.html" class="" data-url="android/security-best-practices-in-android-apps"><span class="num">35</span><span>Security best practices in Android apps?</span></a></nav></aside>
+        <div class="q-main"><header class="q-head" style="--tc:#3ddc84"><nav class="crumbs"><a href="../../index.html">Home</a> / <a href="../../topics/android.html">Android</a> / <span>Q15</span></nav>
+        <div class="q-badges"><span class="badge theory">Theory</span><span class="badge lvl lvl-advanced">Advanced</span></div><h1 class="q-title">MVI vs MVVM?</h1><p class="lead">Unidirectional, single-state-object architecture versus MVVM's more flexible observable properties, with the trade-offs.</p></header>
+        <article class="prose"><h2 id="mvvm-viewmodel-exposes-separate-observable-properties">MVVM — ViewModel exposes separate observable properties</h2>
+<div class="code"><div class="code-bar"><span>kotlin</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-kotlin"><span class="tk-k">class</span> <span class="tk-t">UserViewModel</span> : <span class="tk-t">ViewModel</span>() {
+    <span class="tk-k">val</span> user: <span class="tk-t">StateFlow</span>&lt;<span class="tk-t">User</span>?&gt; = ...
+    <span class="tk-k">val</span> isLoading: <span class="tk-t">StateFlow</span>&lt;<span class="tk-t">Boolean</span>&gt; = ...
+    <span class="tk-k">val</span> error: <span class="tk-t">StateFlow</span>&lt;<span class="tk-t">String</span>?&gt; = ...
+}</code></pre></div>
+<p>Multiple independent streams — flexible, but the View must coordinate reading all of them together, and invalid combinations (loading=true AND error=&quot;something&quot; at once) are possible unless carefully guarded.</p>
+<h2 id="mvi-model-view-intent-one-single-state-object-unidirectional-flow">MVI — Model-View-Intent: one single state object, unidirectional flow</h2>
+<div class="code"><div class="code-bar"><span>kotlin</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-kotlin">data <span class="tk-k">class</span> <span class="tk-t">UserUiState</span>(
+    <span class="tk-k">val</span> user: <span class="tk-t">User</span>? = <span class="tk-k">null</span>,
+    <span class="tk-k">val</span> isLoading: <span class="tk-t">Boolean</span> = <span class="tk-k">false</span>,
+    <span class="tk-k">val</span> error: <span class="tk-t">String</span>? = <span class="tk-k">null</span>
+)
+
+<span class="tk-k">sealed</span> <span class="tk-k">class</span> <span class="tk-t">UserIntent</span> {
+    data <span class="tk-k">class</span> <span class="tk-t">LoadUser</span>(<span class="tk-k">val</span> id: <span class="tk-t">String</span>) : <span class="tk-t">UserIntent</span>()
+    object <span class="tk-t">Retry</span> : <span class="tk-t">UserIntent</span>()
+}
+
+<span class="tk-k">class</span> <span class="tk-t">UserViewModel</span> : <span class="tk-t">ViewModel</span>() {
+    <span class="tk-k">private</span> <span class="tk-k">val</span> _state = <span class="tk-t">MutableStateFlow</span>(<span class="tk-t">UserUiState</span>())
+    <span class="tk-k">val</span> state: <span class="tk-t">StateFlow</span>&lt;<span class="tk-t">UserUiState</span>&gt; = _state
+
+    <span class="tk-k">fun</span> handleIntent(intent: <span class="tk-t">UserIntent</span>) {
+        when (intent) {
+            <span class="tk-k">is</span> <span class="tk-t">UserIntent</span>.<span class="tk-t">LoadUser</span> -&gt; loadUser(intent.id)
+            <span class="tk-k">is</span> <span class="tk-t">UserIntent</span>.<span class="tk-t">Retry</span> -&gt; loadUser(lastId)
+        }
+    }
+
+    <span class="tk-k">private</span> <span class="tk-k">fun</span> loadUser(id: <span class="tk-t">String</span>) {
+        _state.<span class="tk-k">update</span> { it.copy(isLoading = <span class="tk-k">true</span>, error = <span class="tk-k">null</span>) }
+        viewModelScope.launch {
+            _state.<span class="tk-k">update</span> {
+                <span class="tk-k">try</span> { it.copy(isLoading = <span class="tk-k">false</span>, user = repository.getUser(id)) }
+                <span class="tk-k">catch</span> (e: <span class="tk-t">Exception</span>) { it.copy(isLoading = <span class="tk-k">false</span>, error = e.message) }
+            }
+        }
+    }
+}</code></pre></div>
+<h2 id="comparison">Comparison</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>MVVM</th><th>MVI</th></tr></thead><tbody><tr><td>State shape</td><td>Several independent properties</td><td><strong>One</strong> immutable state object</td></tr><tr><td>Invalid state combinations</td><td>Possible unless carefully managed</td><td>Prevented — the whole state is replaced atomically</td></tr><tr><td>User actions</td><td>Direct method calls on the ViewModel</td><td>Explicit <code>Intent</code>/<code>Action</code> objects, dispatched through one entry point</td></tr><tr><td>Predictability/debuggability</td><td>Good</td><td><strong>Excellent</strong> — every state is a single snapshot, easy to log/replay</td></tr><tr><td>Boilerplate</td><td>Less</td><td>More (sealed classes for every intent/state)</td></tr></tbody></table></div>
+<h2 id="guidance">Guidance</h2>
+<p>MVI's single-state-object discipline shines for <strong>complex screens</strong> with many interdependent pieces of state (forms, multi-step flows) where invalid combinations are a real risk. For simpler screens, plain MVVM with a few <code>StateFlow</code> properties is often simpler and sufficient.</p>
+          <div class="q-actions"><button class="btn btn-primary" id="mark-done" type="button" data-url="android/mvi-vs-mvvm">✓ MARK AS COMPLETED</button><a class="btn btn-ghost" href="../../topics/android.html">ALL ANDROID QUESTIONS</a></div>
+          <div class="pager"><a href="../../topics/android/mvvm-architecture-in-android.html"><small>← Previous</small><span>MVVM architecture in Android?</span></a><a class="next" href="../../topics/android/intent-explicit-vs-implicit.html"><small>Next →</small><span>Intent — explicit vs implicit?</span></a></div>
+        </article></div></div></section></main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a href="../../index.html" class="brand"><span class="brand-mark">IP</span><span class="brand-name">Interview<b>Prep</b></span></a>
+      <p class="muted small">Detailed theory answers, hands-on coding solutions and diagrams for developers preparing for Java, Spring Boot, Angular, React, Microservices, Kafka and AWS interviews.</p></div>
+    <div><h4>Topics</h4><a href="../../topics/java.html">Java</a><a href="../../topics/spring-boot.html">Spring Boot</a><a href="../../topics/angular.html">Angular</a><a href="../../topics/react.html">React</a><a href="../../topics/microservices.html">Microservices</a><a href="../../topics/kafka.html">Kafka</a><a href="../../topics/database.html">Database & SQL</a><a href="../../topics/javascript.html">JavaScript</a><a href="../../topics/android.html">Android</a><a href="../../topics/aws.html">AWS</a><a href="../../topics/system-design.html">System Design & APIs</a><a href="../../topics/leadership.html">Team Lead & Leadership</a></div>
+    <div><h4>Company</h4><a href="../../about.html">About Us</a><a href="../../contact.html">Contact Us</a><a href="../../search.html">Search</a><a href="../../privacy.html">Privacy Policy</a><a href="../../terms.html">Terms of Use</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 InterviewPrep Hub. All rights reserved.</span><span class="muted">Built as a fast, static site — no tracking.</span></div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
