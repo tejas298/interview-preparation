@@ -596,7 +596,7 @@ try {
 - `throw null;` compiles but throws a `NullPointerException`.
 
 # Can we have multiple catch blocks?
-@ theory | Beginner | Several catch blocks for one try, ordering rules (specific before general), multi-catch with |, and what happens when none match.
+@ theory | Beginner | Several catch blocks for one try, ordering rules (specific before general), multi-catch with a pipe, and what happens when none match.
 
 ## Yes
 
