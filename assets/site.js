@@ -119,10 +119,26 @@
   }
 })();
 
-/* keep the active question visible in long sidebars */
+/* sidebar list: keep its scroll position across question-to-question navigation.
+   Each question is a separate page load, so without this the list would snap
+   back to the top every time a question is clicked. */
 (function () {
-  var side = document.querySelector('.q-side'), a = side && side.querySelector('a.active');
-  if (side && a) side.scrollTop = 0; /* list always starts from the first question */
-  if (a && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
-  if (a) window.scrollTo(0, 0); /* every question opens at the top */
+  var side = document.querySelector('.q-side');
+  if (!side) return;
+  var a = side.querySelector('a.active');
+  var key = 'q-side-scroll:' + (a ? a.getAttribute('data-url').split('/')[0] : location.pathname);
+
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0); /* every question's own content still opens at the top */
+
+  var saved = sessionStorage.getItem(key);
+  side.scrollTop = saved !== null ? parseFloat(saved) : 0; /* first visit: start from the top */
+
+  side.addEventListener('click', function (e) {
+    var link = e.target.closest('a');
+    if (link) sessionStorage.setItem(key, side.scrollTop); /* remember position before leaving the page */
+  });
+  side.addEventListener('scroll', function () {
+    sessionStorage.setItem(key, side.scrollTop);
+  });
 })();
